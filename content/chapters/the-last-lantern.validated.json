@@ -1,0 +1,20 @@
+{
+  "chapterId": "the-last-lantern",
+  "note": "Written by scripts/check-content.ts. A plan whose planHash matches, under the same rules and validator version (proof), was proved for every build.",
+  "plans": {
+    "boy": {
+      "hash": "8df63e83cc047166fdf2f1dbd534521ccada177efd3005a35c4cd31ff0a4c661",
+      "proof": "3820fe57c07060942eff66bacffe9cda0f98d19f7e7d37b2475a6ced3aa61678",
+      "builds": 19,
+      "states": 592282,
+      "maxBuild": 31366
+    },
+    "girl": {
+      "hash": "cb3b3e5424ec28ab58cf39ed1f5ee625777a17e0d0831d5c1758fa2bb57ea933",
+      "proof": "3820fe57c07060942eff66bacffe9cda0f98d19f7e7d37b2475a6ced3aa61678",
+      "builds": 19,
+      "states": 592282,
+      "maxBuild": 31366
+    }
+  }
+}

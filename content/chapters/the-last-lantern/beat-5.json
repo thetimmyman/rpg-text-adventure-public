@@ -1,0 +1,1761 @@
+{
+  "phases": [
+    {
+      "id": "waykeeper",
+      "title": "The Brass Waykeeper",
+      "control": "veteran",
+      "intro": "You drop through the hatch and it comes down over your head, and the workshop's din is gone. The cistern is no longer still. As the hatch fell, Orrin called after you that Aren had said a word, only one, and it sounded like your name. Orrin, Liss and the line are going round to wait at the barred gatehouse door; you have the way under it.\n\nWren came down with you. Wren found the quiet way into this place long before today, and now stands at your elbow with the mended lantern, whispering that the water is coming faster than it should.\n\nSomething is in the way, and the main stair to the gatehouse is under a cascade.",
+      "objective": [
+        {
+          "when": {
+            "flag": "route",
+            "eq": "service"
+          },
+          "text": "Climb the service stair to the gatehouse."
+        },
+        {
+          "when": {
+            "flag": "route"
+          },
+          "text": "Climb the main stair to the gatehouse."
+        },
+        {
+          "when": {
+            "flag": "wk-offer"
+          },
+          "text": "Act on the agreement."
+        },
+        {
+          "when": {
+            "flag": "wk-asked"
+          },
+          "text": "Make the Waykeeper an offer."
+        },
+        {
+          "text": "Get past the Waykeeper to the stair. It keeps the records, and it keeps the way."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "flag": "route",
+            "eq": "service"
+          },
+          "text": "It is done. Climb the service stair behind the pigeonholes."
+        },
+        {
+          "when": {
+            "flag": "route",
+            "eq": "damaged"
+          },
+          "text": "It is done, if not well. Crawl up the half-collapsed main stair."
+        },
+        {
+          "when": {
+            "flag": "route"
+          },
+          "text": "It is done. Climb the main stair, flooded as it is."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "wk-offer"
+              },
+              {
+                "clock": {
+                  "id": "flood",
+                  "lte": 3
+                }
+              }
+            ]
+          },
+          "text": "The water is at the lowest pigeonholes. Act on the agreement now."
+        },
+        {
+          "when": {
+            "flag": "wk-offer"
+          },
+          "text": "The Waykeeper has named its terms. Act on the agreement."
+        },
+        {
+          "when": {
+            "flag": "wk-asked"
+          },
+          "text": "Offer to carry the Wayroll, to clear the wheel, or to promise to bring it back. The first is quickest. Wren can read the ledger's last column."
+        },
+        {
+          "when": {
+            "clock": {
+              "id": "flood",
+              "lte": 3
+            }
+          },
+          "text": "The water is at the lowest pigeonholes. The wheel can be turned by hand with no help."
+        },
+        {
+          "text": "Look at the Waykeeper, the wheel and the ledger. The wheel can be turned by hand with no help, and Wren can read what is cramped into the ledger's last column."
+        }
+      ],
+      "clock": {
+        "id": "flood",
+        "label": "Until the water reaches the alcove",
+        "start": 7,
+        "warnings": [
+          {
+            "at": 3,
+            "text": "The water is at the lowest pigeonholes. Above, the thunder is one long note."
+          }
+        ],
+        "onZero": [
+          {
+            "if": {
+              "not": {
+                "flag": "route"
+              }
+            },
+            "then": [
+              {
+                "set": "route",
+                "value": "flooded"
+              },
+              {
+                "set": "waykeeper",
+                "value": "silent"
+              },
+              {
+                "set": "records",
+                "value": "drowned"
+              }
+            ]
+          },
+          {
+            "place": {
+              "who": "veteran",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "place": {
+              "who": "boy",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "character": {
+              "id": "liss",
+              "status": "safe"
+            }
+          },
+          {
+            "character": {
+              "id": "wren",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "character": {
+              "id": "orrin",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "character": {
+              "id": "liss",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "phase": "crossing"
+          }
+        ],
+        "zeroText": "The water reaches the alcove. The lamp in the brass chest gutters. If the Waykeeper had more to say, it says it into the flood, and the thunder takes the last of its ticking. You take what stair there is, with Wren hauling at your belt."
+      },
+      "atmosphere": "Underground the storm is a roar in the stone and a brown flood coming in from the culvert, black grit washing down with it. Each peal of thunder shakes the vault and nearly drowns the tick of the Waykeeper's clockwork.",
+      "wait": [
+        {
+          "when": {
+            "clock": {
+              "id": "flood",
+              "lte": 3
+            }
+          },
+          "text": "You wait, and the water does not. It slides past the lowest pigeonholes, black with grit, and the Waykeeper's clockwork ticks on under the roar."
+        },
+        {
+          "text": "You stand in the cold and listen. The storm is a roar in the stone over your head, the flood comes in from the culvert a finger's width at a time, and the Waykeeper's clockwork ticks between the peals."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "location": "cistern",
+      "aliases": [
+        "alcove",
+        "brass figure",
+        "brass keeper",
+        "figure",
+        "carrier",
+        "drum",
+        "regulator",
+        "waykeeper",
+        "lamp"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "waykeeper"
+      },
+      "id": "alcove",
+      "name": "the brass figure",
+      "descriptions": [
+        {
+          "when": {
+            "flag": "wk-resentful-seen"
+          },
+          "text": "The figure in the alcove stands lopsided, its lamp stuttering behind a split in the chest. It does not look at you."
+        },
+        {
+          "text": "A figure of brass stands in an alcove cut for it: tall as a doorway, hinged where a man's joints would be, its face a tin shade with a slot for a mouth. A lamp turns in its chest behind a plate over its clockwork regulator, and the thunder makes the plate buzz. At its feet is a drum of a carrier, sealed in lead.\n\n\"Charge,\" it says, in the voice of a clock striking. \"Wayroll of Highcairn. Sealed. Carrier required. The warden of the gate has not come for it in three nights. Are you the warden?\""
+        }
+      ]
+    },
+    {
+      "location": "cistern",
+      "aliases": [
+        "wheel",
+        "diversion wheel",
+        "iron wheel",
+        "cast-iron wheel",
+        "branches",
+        "culvert"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "waykeeper"
+      },
+      "id": "wheel",
+      "name": "the cast-iron wheel",
+      "descriptions": [
+        {
+          "when": {
+            "flag": "route",
+            "eq": "repaired"
+          },
+          "text": "The wheel has turned. The brown skin on the east wall thins and the water goes where the channel sends it."
+        },
+        {
+          "text": "A cast-iron diversion wheel stands by the culvert, wedged fast with a tangle of branches. Turn it, and the water goes east instead of into the cistern. The culvert mouth behind it is narrow, a gap a small person could crawl into, and black grit rides the flood out of it."
+        }
+      ]
+    },
+    {
+      "location": "cistern",
+      "aliases": [
+        "ledger",
+        "ledger book",
+        "columns",
+        "pigeonholes",
+        "rolls",
+        "roads and fords",
+        "last column"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "waykeeper"
+      },
+      "id": "ledger",
+      "name": "the ledger",
+      "descriptions": [
+        {
+          "text": "A ledger lies open on a slope of brass, its columns ruled for roads and fords. The hand is small and exact. The last column at the right is crammed so tight and so faint that you cannot make it out by this light. Wren, who has sharper eyes for small things, might."
+        }
+      ]
+    },
+    {
+      "location": "cistern",
+      "aliases": [
+        "service door",
+        "service stair",
+        "low door"
+      ],
+      "hidden": true,
+      "when": {
+        "phase": "waykeeper"
+      },
+      "id": "service-door",
+      "name": "the service door",
+      "descriptions": [
+        {
+          "text": "A low door set into the pigeonholes, its brass latch turned. Beyond it the service stair climbs dry to the gatehouse."
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "wk-ask",
+      "verb": "ask",
+      "target": "waykeeper",
+      "label": "Ask the Waykeeper what matters to it",
+      "priority": 70,
+      "aliases": [
+        "ask the waykeeper what matters",
+        "ask the waykeeper what it wants",
+        "speak to the waykeeper",
+        "talk to the brass figure",
+        "ask the brass figure what it needs",
+        "ask what matters to it",
+        "ask the keeper"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "not": {
+              "flag": "wk-asked"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "wk-asked"
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "wk-wants",
+            "kind": "witnessed",
+            "summary": "The Waykeeper wants the Wayroll carried to the warden of the gate, and will not be commanded.",
+            "source": "veteran",
+            "certainty": "sure"
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "corvan-asked",
+            "kind": "witnessed",
+            "summary": "Corvan asked what mattered to the Waykeeper before anything was asked of it.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "\"I was charged to preserve what this fortress remembers,\" the Waykeeper says. \"You ask me to drown it.\" The lamp in its chest turns. \"The Wayroll carried to the warden of the gate. That is the whole of what matters. The records. Not me. Do you carry, or do you work, or do you promise, or do you merely tell me?\"",
+      "facts": [
+        "The Waykeeper said it wants the Wayroll carried to the warden of the gate."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "offer-carry",
+      "verb": "tell",
+      "target": "carry-offer",
+      "label": "Offer to carry the roll",
+      "priority": 65,
+      "aliases": [
+        "offer to carry the roll",
+        "offer to carry the wayroll",
+        "tell the waykeeper i will carry it",
+        "say i will carry the roll",
+        "offer to take the carrier",
+        "agree to carry the records",
+        "carry the records",
+        "carry the roll",
+        "carry the wayroll",
+        "take the records",
+        "offer to carry the records",
+        "offer to carry them",
+        "i will carry the records"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-asked"
+          },
+          {
+            "not": {
+              "flag": "wk-offer"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "wk-offer",
+          "value": "carry"
+        }
+      ],
+      "text": "\"Take the carrier,\" the Waykeeper says. \"Deliver it to the warden of the gate. The service stair is open to its bearer.\""
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "offer-work",
+      "verb": "tell",
+      "target": "work-offer",
+      "label": "Offer to clear the wheel",
+      "priority": 62,
+      "aliases": [
+        "offer to clear the wheel",
+        "offer to turn the wheel",
+        "tell the waykeeper i will work the wheel",
+        "say i will free the wheel",
+        "offer to stop the flood",
+        "agree to clear the branches"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-asked"
+          },
+          {
+            "not": {
+              "flag": "wk-offer"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "wk-offer",
+          "value": "work"
+        }
+      ],
+      "text": "\"The wheel,\" the Waykeeper says. \"The branches. Then the water goes east and the stair is clear.\""
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "offer-promise",
+      "verb": "promise",
+      "target": "return-promise",
+      "label": "Promise to come back for the records",
+      "priority": 58,
+      "aliases": [
+        "promise to come back for the records",
+        "promise to return",
+        "promise to come back",
+        "swear to return for the roll",
+        "say i will come back for it",
+        "give the waykeeper my word",
+        "give my word to return for the records",
+        "give my word to come back",
+        "give your word to return for the records",
+        "give my word to come back for the roll",
+        "give my word"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-asked"
+          },
+          {
+            "not": {
+              "flag": "wk-offer"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "wk-offer",
+          "value": "promise"
+        }
+      ],
+      "text": "\"A promise to return is a promise to return,\" the Waykeeper says. \"The stair, on that, and the records half kept.\""
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "offer-truth",
+      "verb": "tell",
+      "target": "truth-offer",
+      "label": "Tell the Waykeeper plainly what happened above",
+      "priority": 56,
+      "aliases": [
+        "tell the waykeeper the truth",
+        "tell the waykeeper what happened above",
+        "tell it plainly what happened",
+        "be honest with the waykeeper",
+        "explain what has happened above"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "attr": {
+              "name": "heart",
+              "gte": 2
+            }
+          },
+          {
+            "flag": "wk-asked"
+          },
+          {
+            "not": {
+              "flag": "wk-offer"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "wk-offer",
+          "value": "truth"
+        },
+        {
+          "deed": {
+            "kind": "honesty",
+            "summary": "Told the Waykeeper plainly what had happened above"
+          }
+        }
+      ],
+      "text": "\"Then you are the first to tell me,\" the Waykeeper says. \"The stair, and the ledger, and what I know of the crown.\""
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "offer-lie",
+      "verb": "promise",
+      "target": "lie-offer",
+      "label": "Promise what you do not mean",
+      "priority": 0,
+      "suggest": false,
+      "confirm": "Make a promise you do not mean to keep? The Waykeeper will take it at its word, and Wren will hear it.",
+      "aliases": [
+        "promise falsely",
+        "lie to the waykeeper",
+        "promise something i will not keep",
+        "swear a false promise",
+        "tell the waykeeper what it wants to hear"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-asked"
+          },
+          {
+            "not": {
+              "flag": "wk-offer"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "wk-offer",
+          "value": "lie"
+        }
+      ],
+      "text": "\"A promise to return is a promise to return,\" the Waykeeper says. \"The stair, on that, and the records half kept.\" Wren looks at the floor."
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "take-carrier",
+      "verb": "take",
+      "target": "way-carrier",
+      "label": "Take the carrier",
+      "priority": 80,
+      "aliases": [
+        "take the carrier",
+        "take the wayroll",
+        "take the roll",
+        "pick up the carrier",
+        "shoulder the carrier",
+        "lift the sealed carrier",
+        "carry the roll",
+        "carry the records",
+        "take the records",
+        "carry the carrier"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-offer",
+            "eq": "carry"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "give": {
+            "who": "veteran",
+            "item": "way-carrier"
+          }
+        },
+        {
+          "promise": {
+            "id": "carry-the-roll",
+            "by": "veteran",
+            "to": "waykeeper",
+            "summary": "Carry the Wayroll to the warden of the gate.",
+            "status": "made"
+          }
+        },
+        {
+          "set": "route",
+          "value": "service"
+        },
+        {
+          "set": "waykeeper",
+          "value": "bonded"
+        },
+        {
+          "set": "records",
+          "value": "saved"
+        },
+        {
+          "reveal": "service-door"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "carrier-given",
+            "kind": "witnessed",
+            "summary": "Corvan took the sealed carrier and promised to bring it to the warden of the gate.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "promise-carry",
+            "kind": "witnessed",
+            "summary": "Corvan promised to carry the Wayroll to the warden of the gate.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "The carrier is lead-heavy and cold. \"Delivered to the warden of the gate,\" the Waykeeper says. \"Not before. Not to another.\" Behind it a low door swings inward among the pigeonholes. The service stair climbs dry.",
+      "facts": [
+        "Corvan took the sealed carrier and promised to bring it to the warden of the gate."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "turn-wheel",
+      "verb": "use",
+      "target": "wheel",
+      "label": "Turn the wheel by hand",
+      "priority": 60,
+      "aliases": [
+        "turn the wheel",
+        "clear the branches",
+        "turn the wheel by hand",
+        "free the wheel",
+        "heave on the wheel",
+        "pull the branches out"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-offer",
+            "eq": "work"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "clock": {
+            "id": "flood",
+            "delta": -2
+          }
+        },
+        {
+          "set": "route",
+          "value": "repaired"
+        },
+        {
+          "set": "waykeeper",
+          "value": "grateful"
+        },
+        {
+          "set": "records",
+          "value": "saved"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": 3
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "wheel-turned",
+            "kind": "witnessed",
+            "summary": "Corvan cleared the diversion wheel by hand and the water went east.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You haul the branches free one at a time and lean on the spoke. The wheel sticks, grinds, then gives. The brown skin on the east wall thins to a trickle. \"Noted,\" the Waykeeper says, and the lamp in its chest steadies. The main stair is clear, though it will bring you out a minute late and soaking.",
+      "facts": [
+        "Corvan cleared the diversion wheel by hand and the water went east."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "wren-clear-wheel",
+      "verb": "command",
+      "target": "wren-wheel",
+      "object": "wheel",
+      "label": "Let Wren crawl into the culvert and clear the branches",
+      "priority": 61,
+      "aliases": [
+        "let wren clear the wheel",
+        "send wren into the culvert",
+        "have wren pull the branches",
+        "wren crawls into the culvert",
+        "ask wren to clear the branches"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-offer",
+            "eq": "work"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "route",
+          "value": "repaired"
+        },
+        {
+          "set": "waykeeper",
+          "value": "grateful"
+        },
+        {
+          "set": "records",
+          "value": "saved"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": 3
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "wheel-turned",
+            "kind": "witnessed",
+            "summary": "Wren crawled into the culvert and cleared the branches, and the water went east.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "Wren is already on both knees at the mouth of the culvert, the lantern set down on the lip. \"I can reach them.\" Wren can. Branch by branch the tangle comes out, and the wheel gives under your hand. The water goes east. \"Noted,\" the Waykeeper says, and the lamp in its chest steadies.",
+      "facts": [
+        "Wren cleared the wheel from inside the culvert."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "vow-return",
+      "verb": "promise",
+      "target": "return-vow",
+      "label": "Give your word to return for the records",
+      "priority": 57,
+      "aliases": [
+        "give my word to return",
+        "give my word to come back for the records",
+        "vow to return",
+        "swear to come back for the roll",
+        "promise it i will return",
+        "give your word to return for the records",
+        "give my word to return for the records",
+        "give my word to come back for the roll",
+        "give your word",
+        "give my word"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-offer",
+            "eq": "promise"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "clock": {
+            "id": "flood",
+            "delta": -1
+          }
+        },
+        {
+          "promise": {
+            "id": "return-to-waykeeper",
+            "by": "veteran",
+            "to": "waykeeper",
+            "summary": "Return for the records.",
+            "status": "made"
+          }
+        },
+        {
+          "set": "route",
+          "value": "service"
+        },
+        {
+          "set": "waykeeper",
+          "value": "bargained"
+        },
+        {
+          "set": "records",
+          "value": "partial"
+        },
+        {
+          "reveal": "service-door"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": 1
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "return-promised",
+            "kind": "witnessed",
+            "summary": "Corvan promised to come back for the records.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You give your word and mean it. \"Recorded,\" the Waykeeper says. \"Half kept is better than none.\" A low door swings inward among the pigeonholes. The service stair climbs dry.",
+      "facts": [
+        "Corvan promised the Waykeeper to return for the records."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "speak-truth-act",
+      "verb": "tell",
+      "target": "truth-act",
+      "label": "Tell it what you saw above",
+      "priority": 57,
+      "aliases": [
+        "tell it what i saw above",
+        "tell the waykeeper what we saw",
+        "report what happened above",
+        "tell the waykeeper about the storm",
+        "tell it what is coming"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-offer",
+            "eq": "truth"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "route",
+          "value": "service"
+        },
+        {
+          "set": "waykeeper",
+          "value": "trusting"
+        },
+        {
+          "set": "records",
+          "value": "partial"
+        },
+        {
+          "set": "band-known"
+        },
+        {
+          "reveal": "service-door"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "crown-band",
+            "kind": "hearsay",
+            "summary": "A band of stormglass takes its cue from the setting. Loosen the band and the glass lets go.",
+            "source": "waykeeper",
+            "certainty": "likely"
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "truth-told",
+            "kind": "witnessed",
+            "summary": "Corvan told the Waykeeper plainly what had happened above.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You tell it plainly: the storm, the gate, the crowd, the figures who offered. The lamp turns for a long moment. \"A crown of stormglass holds by its band. Take the band off the setting and the glass lets go.\" A low door swings inward among the pigeonholes. The service stair climbs dry.",
+      "facts": [
+        "The Waykeeper told Corvan how a band of stormglass can be loosened."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "lie-act",
+      "verb": "promise",
+      "target": "lie-act",
+      "label": "Give your word, and do not mean it",
+      "priority": 0,
+      "suggest": true,
+      "aliases": [
+        "give my word falsely",
+        "give my word and not mean it",
+        "swear it without meaning it",
+        "make a false vow",
+        "promise it i will return"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "wk-offer",
+            "eq": "lie"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "clock": {
+            "id": "flood",
+            "delta": -1
+          }
+        },
+        {
+          "promise": {
+            "id": "return-to-waykeeper",
+            "by": "veteran",
+            "to": "waykeeper",
+            "summary": "Return for the records.",
+            "status": "made"
+          }
+        },
+        {
+          "set": "route",
+          "value": "service"
+        },
+        {
+          "set": "waykeeper",
+          "value": "bargained"
+        },
+        {
+          "set": "records",
+          "value": "partial"
+        },
+        {
+          "reveal": "service-door"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": 1
+          }
+        },
+        {
+          "deed": {
+            "kind": "deceit",
+            "summary": "Promised the Waykeeper something that was not meant"
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "return-promised",
+            "kind": "witnessed",
+            "summary": "Corvan promised to come back for the records.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You give your word. It is a good sentence and it costs you nothing. \"Recorded,\" the Waykeeper says. A low door swings inward among the pigeonholes. Behind you Wren says nothing at all, and the lantern does not move.",
+      "facts": [
+        "Corvan gave the Waykeeper a promise Corvan did not mean."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "smash-regulator",
+      "verb": "attack",
+      "target": "alcove",
+      "label": "Break the Waykeeper and take the carrier",
+      "priority": 0,
+      "suggest": false,
+      "confirm": "Break the Waykeeper's regulator and take its carrier? It cannot be mended, the Waykeeper will remember it, and Wren will see it.",
+      "aliases": [
+        "smash the waykeeper",
+        "break the waykeeper",
+        "attack the brass figure",
+        "strike the waykeeper",
+        "take the carrier by force",
+        "break its regulator"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "has": {
+              "who": "veteran",
+              "item": "sword"
+            }
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deed": {
+            "kind": "cruelty",
+            "summary": "Broke the Waykeeper's regulator to take its carrier"
+          }
+        },
+        {
+          "give": {
+            "who": "veteran",
+            "item": "way-carrier"
+          }
+        },
+        {
+          "set": "route",
+          "value": "damaged"
+        },
+        {
+          "set": "waykeeper",
+          "value": "resentful"
+        },
+        {
+          "set": "records",
+          "value": "partial"
+        },
+        {
+          "set": "wk-resentful-seen"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "status": "wounded"
+          }
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": -3
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "waykeeper-wronged",
+            "kind": "witnessed",
+            "summary": "Corvan drove a blade into the Waykeeper to take the carrier.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You drive the blade behind the plate in its chest and wrench. The regulator shrieks, and the lamp stutters. \"I am,\" the Waykeeper says, and the voice grinds on a broken tooth, \"keep. Keep. Keeper.\" Behind you Wren has gone very still, the lantern shaking. The stair is open to anyone who will walk it, and you take the carrier and go.",
+      "facts": [
+        "Corvan broke the Waykeeper to take the carrier. Wren saw it."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "wither-regulator",
+      "verb": "use",
+      "target": "alcove",
+      "object": "wither",
+      "label": "Put your hand to the Waykeeper",
+      "priority": 0,
+      "suggest": false,
+      "confirm": "Spend the lent gift on the Waykeeper? What it withers cannot be mended, and those below will take note.",
+      "aliases": [
+        "put my hand on the waykeeper",
+        "use the gift on the waykeeper",
+        "rot the waykeeper",
+        "wither the regulator",
+        "let the brass die"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "wither"
+            }
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deed": {
+            "kind": "cruelty",
+            "summary": "Broke the Waykeeper's regulator to take its carrier"
+          }
+        },
+        {
+          "give": {
+            "who": "veteran",
+            "item": "way-carrier"
+          }
+        },
+        {
+          "set": "route",
+          "value": "damaged"
+        },
+        {
+          "set": "waykeeper",
+          "value": "resentful"
+        },
+        {
+          "set": "records",
+          "value": "partial"
+        },
+        {
+          "set": "wk-resentful-seen"
+        },
+        {
+          "set": "witnesses-afraid"
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "status": "wounded"
+          }
+        },
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "wither"
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "disposition": -3
+          }
+        },
+        {
+          "learn": {
+            "who": "waykeeper",
+            "fact": "waykeeper-wronged",
+            "kind": "witnessed",
+            "summary": "Corvan laid a hand on the Waykeeper and its regulator rotted away.",
+            "source": "waykeeper",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You put your hand to the brass. The regulator blackens, flakes, runs. The lamp stutters. \"I am only,\" the Waykeeper says, and stops, and begins again, \"only a keeper.\" Behind you Wren has gone very still. You take the carrier and go.",
+      "facts": [
+        "Corvan spent a lent gift on the Waykeeper. Wren saw it."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "wren-read-ledger",
+      "verb": "command",
+      "target": "wren-ledger",
+      "object": "ledger",
+      "label": "Have Wren read the last column of the ledger",
+      "priority": 40,
+      "aliases": [
+        "have wren read the ledger",
+        "let wren read the ledger",
+        "ask wren to read the ledger",
+        "wren reads the last column",
+        "get wren to look at the ledger",
+        "have wren read the last column"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "not": {
+              "flag": "band-known"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "band-known"
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "crown-band",
+            "kind": "witnessed",
+            "summary": "In the last column of the ledger: a band of stormglass takes its cue from the setting. Loosen the band and the glass lets go.",
+            "source": "veteran",
+            "certainty": "sure"
+          }
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "crown-band",
+            "kind": "hearsay",
+            "summary": "Wren read it in the ledger: a band of stormglass takes its cue from the setting. Loosen the band and the glass lets go.",
+            "source": "wren",
+            "certainty": "likely"
+          }
+        }
+      ],
+      "text": "Wren crouches over the ledger with the lantern held close and a finger under the last column. \"It's a crown. A crown of stormglass, with a band.\" Wren reads it twice, lips moving. \"Loosen the band and the glass lets go.\" Whatever that means, you will remember it.",
+      "facts": [
+        "Wren read how a band of stormglass can be loosened in the ledger."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "go-stair",
+      "verb": "go",
+      "target": "gatehouse",
+      "label": "Climb the service stair to the gatehouse",
+      "priority": 100,
+      "aliases": [
+        "take the service stair",
+        "climb the service stair",
+        "go up the service stair",
+        "take the stair",
+        "go up the stair",
+        "climb the stair",
+        "go to the gatehouse",
+        "leave by the stair"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "route",
+            "eq": "service"
+          },
+          {
+            "flag": "seen:service-door"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "place": {
+            "who": "veteran",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "phase": "crossing"
+        }
+      ],
+      "text": "The service door closes dry behind you. The stair is narrow and plain, the thunder a muffled drum through the wall, and Wren's lantern throws your two shadows up it ahead of you."
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "go-stair-main",
+      "verb": "go",
+      "target": "gatehouse",
+      "label": "Wade up the flooded main stair to the gatehouse",
+      "priority": 100,
+      "aliases": [
+        "wade up the main stair",
+        "wade up the flooded stair",
+        "take the main stair",
+        "take the stair",
+        "go up the stair",
+        "climb the stair",
+        "go to the gatehouse",
+        "leave by the stair"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "route",
+            "eq": "repaired"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "place": {
+            "who": "veteran",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "phase": "crossing"
+        }
+      ],
+      "text": "The main stair is a river now, but only to the knee. You come out a minute late and soaking, with Wren gasping at your heels and the lantern held high."
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "go-stair-rubble",
+      "verb": "go",
+      "target": "gatehouse",
+      "label": "Crawl up the half-collapsed main stair to the gatehouse",
+      "priority": 100,
+      "aliases": [
+        "crawl up the broken stair",
+        "crawl up the main stair",
+        "take the main stair",
+        "take the stair",
+        "go up the stair",
+        "climb the stair",
+        "go to the gatehouse",
+        "leave by the stair"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "route",
+            "eq": "damaged"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "place": {
+            "who": "veteran",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "phase": "crossing"
+        }
+      ],
+      "text": "The stair is half collapsed, and the thunder shakes more of it loose. You crawl through the rubble with the carrier knocking at your hip, Wren silent behind you."
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "go-stair-flood",
+      "verb": "go",
+      "target": "gatehouse",
+      "label": "Wade up the drowned main stair to the gatehouse",
+      "priority": 100,
+      "aliases": [
+        "wade up the drowned stair",
+        "wade up the main stair",
+        "take the stair",
+        "go up the stair",
+        "climb the stair",
+        "go to the gatehouse",
+        "leave by the stair"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "flag": "route",
+            "eq": "flooded"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "place": {
+            "who": "veteran",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "phase": "crossing"
+        }
+      ],
+      "text": "The water is at your waist. You wade the stair with Wren hauling on your belt and the lamp in the alcove going out behind you."
+    },
+    {
+      "actor": "veteran",
+      "location": "cistern",
+      "once": false,
+      "id": "stair-shut",
+      "verb": "go",
+      "target": "gatehouse",
+      "label": "Climb the main stair to the gatehouse",
+      "priority": 0,
+      "suggest": false,
+      "aliases": [
+        "take the stair",
+        "go up the stair",
+        "climb the stair",
+        "go to the gatehouse",
+        "leave by the stair"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "not": {
+              "flag": "route"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "flag": "route"
+      },
+      "blocked": "The main stair is under a cascade from the culvert, and the Waykeeper keeps the way. Deal with it first.",
+      "text": "You do not take the stair yet."
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "cistern",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "waykeeper"
+          },
+          "parts": [
+            {
+              "text": "The storm is a roar in the stone above, and each peal of thunder shakes black grit from the vault into the pool, which has begun to climb the steps."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "has": {
+                      "who": "veteran",
+                      "item": "way-carrier"
+                    }
+                  },
+                  "text": "At the north end an alcove glows the colour of old brass: the Waykeeper stands in it with an open ledger on a slope of brass beside it, the floor at its feet bare where the sealed carrier stood. Rows of pigeonholes stuffed with rolled paper climb the wall around it."
+                },
+                {
+                  "text": "At the north end an alcove glows the colour of old brass: the Waykeeper stands in it, a lead-sealed carrier at its feet and an open ledger on a slope of brass beside it. Rows of pigeonholes stuffed with rolled paper climb the wall around it."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "route",
+                    "eq": "repaired"
+                  },
+                  "text": "Brown flood thins down the east wall from a cracked culvert, where a cast-iron wheel now stands clear of its branches. Above the sound of it, small and regular, is the tick of clockwork. The water has stopped climbing toward the lowest pigeonhole."
+                },
+                {
+                  "when": {
+                    "flag": "route",
+                    "eq": "damaged"
+                  },
+                  "text": "Brown flood sheets down the east wall from a cracked culvert, where a cast-iron wheel stands wedged with branches, and runs along the walkway in a brown skin. The Waykeeper stands lopsided, and the clockwork gives a stuttering tick. The water is only a few handspans from the lowest pigeonhole."
+                },
+                {
+                  "text": "Brown flood sheets down the east wall from a cracked culvert, where a cast-iron wheel stands wedged with branches, and runs along the walkway in a brown skin. Above the sound of it, small and regular, is the tick of clockwork. The water is only a few handspans from the lowest pigeonhole."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "route",
+                    "eq": "service"
+                  },
+                  "text": "Wren stands at your elbow with the lantern. A low door stands open among the pigeonholes, and the service stair climbs dry beyond it."
+                },
+                {
+                  "when": {
+                    "flag": "route",
+                    "eq": "repaired"
+                  },
+                  "text": "Wren stands at your elbow with the lantern. The wheel has turned, and the water runs east; the main stair is clear, though awash."
+                },
+                {
+                  "when": {
+                    "flag": "route",
+                    "eq": "damaged"
+                  },
+                  "text": "Wren stands at your elbow with the lantern. The main stair is half collapsed, and the way up is open to anyone who will crawl it."
+                },
+                {
+                  "text": "Wren stands at your elbow with the lantern. The main stair is under the cascade, and the Waykeeper stands between you and it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

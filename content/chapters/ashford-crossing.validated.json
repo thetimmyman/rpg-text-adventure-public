@@ -1,0 +1,20 @@
+{
+  "chapterId": "ashford-crossing",
+  "note": "Written by scripts/check-content.ts. A plan whose planHash matches, under the same rules and validator version (proof), was proved for every build.",
+  "plans": {
+    "boy": {
+      "hash": "8f1e0b079f6d5c9e48b96b74bc763c3ade4b9fb5395bcc759a63336ead2707d7",
+      "proof": "3820fe57c07060942eff66bacffe9cda0f98d19f7e7d37b2475a6ced3aa61678",
+      "builds": 19,
+      "states": 180082,
+      "maxBuild": 9478
+    },
+    "girl": {
+      "hash": "60f030b7333dfaeb0c30a820c6916735abe5f3e6134b1eaf1e3ef3f351ff799d",
+      "proof": "3820fe57c07060942eff66bacffe9cda0f98d19f7e7d37b2475a6ced3aa61678",
+      "builds": 19,
+      "states": 180082,
+      "maxBuild": 9478
+    }
+  }
+}

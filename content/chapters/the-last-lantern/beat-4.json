@@ -1,0 +1,1907 @@
+{
+  "phases": [
+    {
+      "id": "gate",
+      "title": "The fallen gate",
+      "control": "veteran",
+      "intro": "Aren lies on the bed of a cart behind the workshop door, out cold, with a folded coat under {his} head. Wren, Liss and Orrin crowd round. Liss has two fingers at Aren's neck, and Orrin has taken off the hat to wring it in both hands.\n\nYou kneel and look. A lump the size of a plum is rising at {his} temple where the stone struck. {His} breathing is slow and even, and the eyelids flicker. You have seen soldiers take worse and wake by nightfall. \"Corvan,\" Liss says, not looking up. \"Will Aren wake?\"\n\n\"Aren will,\" you tell Liss. \"Keep Aren back from that gate.\"\n\nWren takes the mended lantern out of Aren's loose fingers, holds it close and nods once.\n\nThen you stand and turn to the yard. Two shapes in it are not mortal, and you know it the way you know a drawn blade. While you knelt, the tall one came down from the gate tower and the thin one left its dead fire. The grit that stings your face does not touch either of them.\n\nYour goal: get the people of the lower ward out from under the fallen gate before the fire reaches it. Look before you lift. Wren is at your elbow, and Liss and Orrin are a shout away. You have time for a few things. You do not have time for everything.",
+      "objective": [
+        {
+          "when": {
+            "flag": "pin-released"
+          },
+          "text": "Count them out."
+        },
+        {
+          "when": {
+            "flag": "stone-braced"
+          },
+          "text": "Free the pin."
+        },
+        {
+          "text": "Support the keystone, free the pin, get the people out."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "pin-released"
+              },
+              {
+                "flag": "human-choice"
+              }
+            ]
+          },
+          "text": "Count the lower ward out."
+        },
+        {
+          "when": {
+            "flag": "pin-released"
+          },
+          "text": "Hobb and the watchman are still pinned. Free one of them, or let Liss keep both steady while you lift. Then count the lower ward out."
+        },
+        {
+          "when": {
+            "flag": "stone-braced"
+          },
+          "text": "The stone is held. Free the pin: with the blade, or let Wren crawl under the tilted leaf where you cannot."
+        },
+        {
+          "when": {
+            "ability": {
+              "who": "veteran",
+              "id": "sanctuary"
+            }
+          },
+          "text": "You hold what the tall figure at the arch lent you. Lay your hand to the keystone and give the word, or save it and use your hands."
+        },
+        {
+          "when": {
+            "ability": {
+              "who": "veteran",
+              "id": "wither"
+            }
+          },
+          "text": "You hold what the thin figure at the grating lent you. Put your hand to the warped pin, or save it and use your hands."
+        },
+        {
+          "when": {
+            "clock": {
+              "id": "gate-fire",
+              "lte": 4
+            }
+          },
+          "text": "A mortal can do this with a jack and a blade. You do not have to ask anyone for anything."
+        },
+        {
+          "when": {
+            "clock": {
+              "id": "gate-fire",
+              "lte": 6
+            }
+          },
+          "text": "The tall figure at the arch and the thin one at the grating are watching you."
+        },
+        {
+          "text": "Look at the keystone over the leaf, the warped pin, the wrecked cart and the pinned men."
+        }
+      ],
+      "clock": {
+        "id": "gate-fire",
+        "label": "Until the stone moves",
+        "start": 9,
+        "warnings": [
+          {
+            "at": 5,
+            "text": "The fire has climbed the second cart's side-boards and licks the lower edge of the leaf. The iron there begins to tick as it heats, and the wind lays the smoke flat across the yard."
+          },
+          {
+            "at": 2,
+            "text": "The oil fire has reached the shadow of the keystone, and green lightning flattens every shadow in the yard. There is very little time left."
+          }
+        ],
+        "onZero": [
+          {
+            "if": {
+              "not": {
+                "flag": "rescue"
+              }
+            },
+            "then": [
+              {
+                "set": "rescue",
+                "value": "failed"
+              }
+            ]
+          },
+          {
+            "if": {
+              "not": {
+                "status": {
+                  "who": "hobb",
+                  "is": "safe"
+                }
+              }
+            },
+            "then": [
+              {
+                "if": {
+                  "flag": "stone-braced"
+                },
+                "then": [
+                  {
+                    "character": {
+                      "id": "hobb",
+                      "status": "separated"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "character": {
+                      "id": "hobb",
+                      "status": "lost"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "not": {
+                "status": {
+                  "who": "watchman",
+                  "is": "safe"
+                }
+              }
+            },
+            "then": [
+              {
+                "if": {
+                  "flag": "stone-braced"
+                },
+                "then": [
+                  {
+                    "character": {
+                      "id": "watchman",
+                      "status": "separated"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "character": {
+                      "id": "watchman",
+                      "status": "lost"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "rescue",
+              "eq": "failed"
+            },
+            "then": [
+              {
+                "character": {
+                  "id": "lower-ward",
+                  "status": "separated"
+                }
+              }
+            ],
+            "else": [
+              {
+                "character": {
+                  "id": "lower-ward",
+                  "status": "safe"
+                }
+              }
+            ]
+          },
+          {
+            "character": {
+              "id": "liss",
+              "status": "safe",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "character": {
+              "id": "waykeeper",
+              "status": "present"
+            }
+          },
+          {
+            "phase": "waykeeper"
+          },
+          {
+            "character": {
+              "id": "wren",
+              "location": "cistern"
+            }
+          },
+          {
+            "character": {
+              "id": "orrin",
+              "location": "gatehouse"
+            }
+          },
+          {
+            "place": {
+              "who": "veteran",
+              "location": "cistern"
+            }
+          },
+          {
+            "place": {
+              "who": "boy",
+              "location": "cistern"
+            }
+          }
+        ],
+        "zeroText": "You are out of time. The fire reaches the leaf, the gate groans over your head, and there is no more time to be careful. Wren hauls you back by the belt through the dust, in at the workshop door and down the hatch, and the cistern's cold closes over you, Wren still gripping your belt. Above, Orrin carries Aren round with Liss and the line toward the gatehouse door, and what you had not finished in the yard is finished without you."
+      },
+      "fade": {
+        "caption": "Corvan"
+      },
+      "atmosphere": "Black grit hisses down out of a green-lit sky and snuffs every fire it lands on except the lamp-oil carts, which burn on. Thunder comes up through the flagstones before the ear hears it. Green and silver lightning lights the whole yard from one side and throws the fallen leaf's shadow long across the cobbles. Smoke from the carts leans against the wind. The pin ticks as it heats.",
+      "wait": [
+        {
+          "when": {
+            "clock": {
+              "id": "gate-fire",
+              "lte": 2
+            }
+          },
+          "text": "You let a breath go by, and it costs you. The heat off the carts is on your face now, and the iron of the leaf ticks louder than the grit."
+        },
+        {
+          "when": {
+            "clock": {
+              "id": "gate-fire",
+              "lte": 5
+            }
+          },
+          "text": "You hold your ground and watch the fire climb. The grit puts out everything it touches except the oil, and each flash of lightning shows the flames a little higher on the leaf."
+        },
+        {
+          "text": "You stand a moment with the grit rattling on your shoulders. Lightning shows the yard from one side and takes it away, and the lamp-oil at the foot of the wall burns on where nothing else can."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "location": "courtyard",
+      "aliases": [
+        "pin",
+        "locking pin",
+        "warped pin",
+        "bent pin",
+        "keeper",
+        "latch",
+        "fitting",
+        "iron fitting"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "gate"
+      },
+      "id": "pin",
+      "name": "the warped pin",
+      "descriptions": [
+        {
+          "when": {
+            "flag": "gate-leaf",
+            "eq": "ruined"
+          },
+          "text": "The warped pin is a streak of rust-water down the leaf, a dark crumb in its keeper. The leaf has settled on the stump of its rotted bracket and will not be a hinge again."
+        },
+        {
+          "when": {
+            "flag": "gate-leaf",
+            "eq": "hung"
+          },
+          "text": "The leaf has swung clear on its warped pin, light as a door. The keystone above it is still, and a skin of brightness sits on the stone like frost on glass."
+        },
+        {
+          "when": {
+            "flag": "pin-released"
+          },
+          "text": "The pin hangs slack in its keeper and the leaf rests on the timber, a finger's width above the flagstones. Nothing about it ticks now."
+        },
+        {
+          "when": {
+            "knows": {
+              "who": "wren",
+              "fact": "lantern-lesson"
+            }
+          },
+          "text": "The locking pin is as thick as your wrist and bent like a green twig. It wants letting go, not breaking. If it lets go, the leaf drops.\n\nBehind you Wren says it low, the way Liss taught: \"Support the weight before you release the latch.\""
+        },
+        {
+          "text": "The locking pin is as thick as your wrist and bent like a green twig. It wants letting go, not breaking. If it lets go, the leaf drops."
+        }
+      ]
+    },
+    {
+      "location": "courtyard",
+      "aliases": [
+        "keystone",
+        "stone",
+        "cracked stone",
+        "cracked keystone",
+        "arch stone",
+        "weight"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "gate"
+      },
+      "id": "stone",
+      "name": "the cracked keystone",
+      "descriptions": [
+        {
+          "when": {
+            "flag": "gate-leaf",
+            "eq": "hung"
+          },
+          "text": "The keystone is still, held by nothing you can see. It no longer ticks."
+        },
+        {
+          "when": {
+            "flag": "gate-leaf",
+            "eq": "ruined"
+          },
+          "text": "The keystone has sunk onto the crumbled bracket and rests there, cracked and quiet."
+        },
+        {
+          "when": {
+            "flag": "stone-braced"
+          },
+          "text": "The keystone stands on the jack and timber, the jack bitten into the timber and the timber into the stone. It has stopped ticking."
+        },
+        {
+          "text": "The keystone is cracked through its middle. Its lower face sits on the top edge of the leaf, not on the arch. Hold the stone first. Then free the pin. Then the people. A stone that is held can be walked under."
+        }
+      ]
+    },
+    {
+      "location": "courtyard",
+      "aliases": [
+        "cart",
+        "wrecked cart",
+        "wreck",
+        "burnt cart",
+        "jack",
+        "screw-jack",
+        "screw jack",
+        "cart jack",
+        "timber",
+        "stall-timber",
+        "stall timber",
+        "plank"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "gate"
+      },
+      "id": "cart",
+      "name": "the wrecked cart",
+      "descriptions": [
+        {
+          "when": {
+            "flag": "stone-braced"
+          },
+          "text": "The cart is a char-black frame now. What was in it is under the stone, doing its work."
+        },
+        {
+          "when": {
+            "has": {
+              "who": "veteran",
+              "item": "brace-kit"
+            }
+          },
+          "text": "You have already dragged the jack and the timber out of the char. What is left is cinders and a missing wheel."
+        },
+        {
+          "text": "The cart nearest the wall has lost a wheel. Under its bed, bright against the char, is the carter's screw-jack, and beside it the stall-timber scattered when the bed tipped."
+        }
+      ]
+    },
+    {
+      "location": "courtyard",
+      "aliases": [
+        "pinned men",
+        "pinned pair",
+        "two men",
+        "trapped men",
+        "the pair",
+        "beam"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "gate"
+      },
+      "id": "pinned-pair",
+      "name": "the pinned men",
+      "descriptions": [
+        {
+          "when": {
+            "flag": "human-choice",
+            "eq": "hobb"
+          },
+          "text": "Hobb sits against the wall with the halberd stump across the knees, past swearing now. Under the lip of the leaf the watchman has stopped talking."
+        },
+        {
+          "when": {
+            "flag": "human-choice",
+            "eq": "watchman"
+          },
+          "text": "The watchman lies against the wall, grey and breathing, the bad shoulder strapped with a belt. Under the beam, Hobb is still giving orders to nobody."
+        },
+        {
+          "when": {
+            "flag": "human-choice",
+            "eq": "both"
+          },
+          "text": "Hobb and the watchman sit against the wall side by side, grey in the face and breathing. Neither is able to stand yet. Both are out."
+        },
+        {
+          "when": {
+            "flag": "human-choice",
+            "eq": "left"
+          },
+          "text": "Hobb's voice has gone hoarse. Under the lip of the leaf the watchman has stopped answering."
+        },
+        {
+          "text": "A beam lies across Hobb's legs and Hobb is still giving orders. Under the lip of the leaf a gate-watchman lies with a pinned shoulder. \"It ticks,\" the watchman says. \"When it ticks quick you've a breath left. It's ticking quick, friend. Don't stop for me.\" You can lift one beam alone, and the other man will not wait."
+        }
+      ]
+    },
+    {
+      "location": "courtyard",
+      "aliases": [
+        "tall figure",
+        "still figure",
+        "tall one",
+        "figure on the tower",
+        "figure at the arch",
+        "figure under the arch",
+        "untouched figure",
+        "tall untouched figure"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "gate"
+      },
+      "id": "still-figure",
+      "name": "the tall figure",
+      "descriptions": [
+        {
+          "text": "A tall figure stands at the foot of the arch, very still, in a long coat that hangs dry. The grit and the rain slide off the air around it as off a roof. It watches the gate as if it were counting something, and it is waiting for you to speak first."
+        }
+      ]
+    },
+    {
+      "location": "courtyard",
+      "aliases": [
+        "kneeling figure",
+        "kneeling one",
+        "figure at the grating",
+        "figure at the drain",
+        "figure by the grating",
+        "thin figure",
+        "thin kneeling figure",
+        "thin one"
+      ],
+      "hidden": false,
+      "when": {
+        "phase": "gate"
+      },
+      "id": "kneeling-figure",
+      "name": "the thin kneeling figure",
+      "descriptions": [
+        {
+          "text": "A thin figure kneels at the drain grating at the foot of the wall, bowed over the dark water, in a coat as dry as ash. The grit and the rain do not touch it, and the ash on the ground stops short of it. It watches the gate as if it were counting something, and it is waiting for you to speak first."
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "take-kit",
+      "verb": "take",
+      "target": "cart",
+      "label": "Drag the screw-jack and timber out of the wrecked cart",
+      "priority": 60,
+      "aliases": [
+        "search the wrecked cart",
+        "search the cart",
+        "search the wreck",
+        "dig out the jack",
+        "take the jack and timber",
+        "get the jack",
+        "pull the jack out of the cart",
+        "grab the timber",
+        "salvage the jack"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "has": {
+                "who": "veteran",
+                "item": "brace-kit"
+              }
+            }
+          },
+          {
+            "not": {
+              "flag": "stone-braced"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "give": {
+            "who": "veteran",
+            "item": "brace-kit"
+          }
+        }
+      ],
+      "text": "You drag the screw-jack and a length of stall-timber out of the char.",
+      "facts": [
+        "Corvan took the carter's screw-jack and a length of stall-timber from the wrecked cart."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "brace-stone",
+      "verb": "use",
+      "target": "stone",
+      "object": "brace-kit",
+      "label": "Jack the cracked keystone and wedge the timber under its lip",
+      "priority": 60,
+      "aliases": [
+        "jack the stone",
+        "jack up the stone",
+        "jack the keystone",
+        "wedge the stone",
+        "wedge the timber under the stone",
+        "prop the stone",
+        "prop up the keystone",
+        "brace the stone",
+        "brace the keystone",
+        "support the stone",
+        "hold the stone",
+        "wind the jack"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "has": {
+              "who": "veteran",
+              "item": "brace-kit"
+            }
+          },
+          {
+            "not": {
+              "flag": "stone-braced"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "stone-braced"
+        },
+        {
+          "take": {
+            "who": "veteran",
+            "item": "brace-kit"
+          }
+        }
+      ],
+      "text": "You wind the jack until the screw bites and wedge timber crosswise under the keystone's lip. The stone takes the weight with a long, bitter groan. The tick stops. Nothing falls.",
+      "facts": [
+        "The keystone was propped with a jack and timber, so it no longer rests on the leaf."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "brace-with-orrin",
+      "verb": "command",
+      "target": "orrin-brace",
+      "object": "stone",
+      "label": "Call Orrin to shoulder the timber beside you",
+      "priority": 55,
+      "aliases": [
+        "let orrin help brace the stone",
+        "have orrin help with the jack",
+        "orrin shoulders the timber",
+        "get orrin to push the timber",
+        "call orrin to the timber",
+        "orrin sets a shoulder to the stone",
+        "brace the stone with orrin"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "has": {
+              "who": "veteran",
+              "item": "brace-kit"
+            }
+          },
+          {
+            "not": {
+              "flag": "stone-braced"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "stone-braced"
+        },
+        {
+          "take": {
+            "who": "veteran",
+            "item": "brace-kit"
+          }
+        },
+        {
+          "clock": {
+            "id": "gate-fire",
+            "delta": 1
+          }
+        }
+      ],
+      "text": "You wind the jack until the screw bites and wedge the timber under the keystone's lip, then shout. Orrin comes across the yard at a run and puts the whole weight of a carter to the timber beside yours. The prop bites deeper than you could have driven it alone. The stone takes the weight with a long, bitter groan, and the tick stops.",
+      "facts": [
+        "Orrin shouldered the prop beside Corvan and bought time against the fire."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "release-pin-sword",
+      "verb": "use",
+      "target": "pin",
+      "object": "sword",
+      "label": "Work the warped pin free with your sword",
+      "priority": 55,
+      "aliases": [
+        "free the pin",
+        "work the pin free",
+        "work the pin free with the sword",
+        "slip the sword into the keeper",
+        "release the pin",
+        "let the pin go",
+        "lever the pin"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "stone-braced"
+          },
+          {
+            "not": {
+              "flag": "pin-released"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "clock": {
+            "id": "gate-fire",
+            "delta": -2
+          }
+        },
+        {
+          "set": "pin-released"
+        },
+        {
+          "set": "gate-leaf",
+          "value": "lifted"
+        }
+      ],
+      "text": "You work the blade into the keeper and lean. The pin complains, resists, then gives. The leaf drops a finger's width onto the timber and rests. The stone stays where you put it.",
+      "facts": [
+        "Corvan freed the locking pin with the blade of his sword, after the stone was held."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "release-pin-wren",
+      "verb": "command",
+      "target": "wren-pin",
+      "object": "pin",
+      "label": "Let Wren crawl under the tilted leaf and work the pin loose",
+      "priority": 58,
+      "aliases": [
+        "let wren free the pin",
+        "send wren under the leaf",
+        "have wren spring the catch",
+        "wren crawls under the slant",
+        "ask wren to work the pin",
+        "let wren try the catch",
+        "let wren crawl under the tilted leaf and spring the catch",
+        "let wren work the pin loose",
+        "wren works the pin loose"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "stone-braced"
+          },
+          {
+            "not": {
+              "flag": "pin-released"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "pin-released"
+        },
+        {
+          "set": "gate-leaf",
+          "value": "lifted"
+        }
+      ],
+      "text": "\"Let me.\" Before you can answer, Wren is flat on the flagstones and under the slant, small enough for the gap where you cannot go. \"It's only a pin in a keeper.\" It clicks. The leaf drops a finger's width onto the timber and rests. The stone stays where you put it.",
+      "facts": [
+        "Wren crawled under the leaf and worked the locking pin loose."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "pin-too-soon",
+      "verb": "use",
+      "target": "pin",
+      "object": "sword",
+      "label": "Work the warped pin free",
+      "priority": 0,
+      "suggest": false,
+      "aliases": [
+        "free the pin",
+        "work the pin free",
+        "work the pin free with the sword",
+        "slip the sword into the keeper",
+        "release the pin",
+        "let the pin go",
+        "lever the pin"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "stone-braced"
+            }
+          },
+          {
+            "not": {
+              "flag": "pin-released"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "flag": "stone-braced"
+      },
+      "blocked": "Not yet. The stone is still on the leaf. If the pin goes now, the stone goes with it. Support the weight before you release the latch.",
+      "text": "You test the pin and think better of it."
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "hear-above",
+      "verb": "talk",
+      "target": "still-figure",
+      "label": "Go and speak to the tall figure at the arch",
+      "priority": 45,
+      "npc": "envoy-host",
+      "aliases": [
+        "listen to the tall figure",
+        "speak to the tall figure",
+        "talk to the tall figure",
+        "hear the tall figure out",
+        "ask the tall figure what it wants",
+        "go to the figure at the arch",
+        "hear what the tall untouched figure offers",
+        "speak to the untouched figure",
+        "hear what the tall figure at the arch offers"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "gift"
+            }
+          },
+          {
+            "not": {
+              "flag": "heard-host"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "heard-host"
+        }
+      ],
+      "text": "You cross to the tall figure at the foot of the arch. Up close the smoke leans around it, and the grit falls away from it as water falls from a roof. It speaks without turning its head, patient as a hand held out. \"We can hold the stone, and what stands beneath, for as long as the stone needs holding. One trial and no longer. When it is done it ends, and it will not be lent again unless you ask. In return, those above will ask a thing of you, once, when we choose. Not tonight. Do you want it?\" The stone ticks.",
+      "facts": [
+        "The tall figure offered to hold the stone for one trial, in return for one favour asked later by those above."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "free": true,
+      "suggest": false,
+      "id": "rehear-above",
+      "verb": "talk",
+      "target": "still-figure",
+      "label": "Ask the tall figure at the arch to repeat its terms",
+      "priority": 44,
+      "npc": "envoy-host",
+      "aliases": [
+        "go and speak to the tall figure at the arch",
+        "listen to the tall figure",
+        "speak to the tall figure",
+        "talk to the tall figure",
+        "hear the tall figure out",
+        "ask the tall figure what it wants",
+        "go to the figure at the arch",
+        "hear what the tall untouched figure offers",
+        "speak to the untouched figure",
+        "hear what the tall figure at the arch offers",
+        "ask the tall figure again"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "heard-host"
+          },
+          {
+            "not": {
+              "flag": "gift"
+            }
+          }
+        ]
+      },
+      "effects": [],
+      "text": "The tall figure does not move. \"The terms do not change,\" it says, patient as before. \"We hold the stone for one trial, and then it ends. In return, those above ask one thing of you, once, when we choose. Take it, or work the stone with your own hands.\""
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "take-sanctuary",
+      "verb": "accept",
+      "target": "still-figure",
+      "label": "Accept what the tall figure at the arch offers",
+      "priority": 45,
+      "npc": "envoy-host",
+      "confirm": "Accept the offer of the tall figure at the arch? It will hold the stone for one trial and then end. In return, those above will ask one thing of you, once, when they choose. Hearing it and taking it each cost a moment, and the stone is already ticking.",
+      "aliases": [
+        "accept the tall figure's offer",
+        "take the offer from the tall figure",
+        "agree to the tall figure's terms",
+        "say yes to the tall figure",
+        "take what the still figure lends",
+        "accept the gift",
+        "take the gift",
+        "take sanctuary",
+        "take the sanctuary",
+        "accept sanctuary"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "heard-host"
+          },
+          {
+            "not": {
+              "flag": "gift"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "ability": {
+            "who": "veteran",
+            "id": "sanctuary",
+            "source": "host"
+          }
+        },
+        {
+          "set": "gift",
+          "value": "sanctuary"
+        },
+        {
+          "promise": {
+            "id": "host-debt",
+            "by": "veteran",
+            "to": "envoy-host",
+            "summary": "Do one thing for those above, once, when they ask.",
+            "status": "made",
+            "payoff": "dropped"
+          }
+        }
+      ],
+      "text": "You say yes. Nothing moves, but the smoke around you goes still, and you know the word you were given the way you know your own name. It will serve once.",
+      "facts": [
+        "Corvan accepted a lent gift from the tall figure and owes those above one favour."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "hear-below",
+      "verb": "talk",
+      "target": "kneeling-figure",
+      "label": "Kneel and speak to the thin figure at the grating",
+      "priority": 45,
+      "npc": "envoy-hollow",
+      "aliases": [
+        "listen to the kneeling figure",
+        "speak to the kneeling figure",
+        "talk to the kneeling figure",
+        "hear the kneeling one out",
+        "ask the kneeling figure what it wants",
+        "go to the grating",
+        "hear what the thin figure offers",
+        "speak to the thin figure",
+        "hear what the thin kneeling figure offers"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "gift"
+            }
+          },
+          {
+            "not": {
+              "flag": "heard-hollow"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "heard-hollow"
+        }
+      ],
+      "text": "You kneel on the wet stone beside the thin figure at the drain grating. The grating breathes out cold, and a voice comes with it, low and wet as the stone itself. \"The iron is the trouble. Wither it and the leaf lets go. What I wither stays withered. The iron will not be iron again, and those who see it will remember what they saw. You will owe those below a thing, once, when we ask. Take it, or take your own hands to the pin.\"",
+      "facts": [
+        "The kneeling figure offered to wither the iron fitting, in return for one favour asked later by those below."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "free": true,
+      "suggest": false,
+      "id": "rehear-below",
+      "verb": "talk",
+      "target": "kneeling-figure",
+      "label": "Ask the thin figure at the grating to repeat its terms",
+      "priority": 44,
+      "npc": "envoy-hollow",
+      "aliases": [
+        "kneel and speak to the thin figure at the grating",
+        "kneel and speak to the thin figure",
+        "listen to the kneeling figure",
+        "speak to the kneeling figure",
+        "talk to the kneeling figure",
+        "hear the kneeling one out",
+        "ask the kneeling figure what it wants",
+        "go to the grating",
+        "hear what the thin figure offers",
+        "speak to the thin figure",
+        "hear what the thin kneeling figure offers",
+        "ask the thin figure again"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "heard-hollow"
+          },
+          {
+            "not": {
+              "flag": "gift"
+            }
+          }
+        ]
+      },
+      "effects": [],
+      "text": "The thin figure does not look up from the grating. \"The terms stand,\" it says, low and wet as the stone. \"Wither the iron and it stays withered, and those who see it remember. In return, you owe those below one thing, once, when we ask. Take it, or take your own hands to the pin.\""
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "take-wither",
+      "verb": "accept",
+      "target": "kneeling-figure",
+      "label": "Accept what the thin kneeling figure offers",
+      "priority": 45,
+      "npc": "envoy-hollow",
+      "confirm": "Accept the offer of the thin kneeling figure? What it withers cannot be mended, and those who see it will remember. In return, those below will ask one thing of you, once, when they choose. Hearing it and taking it each cost a moment, and the stone is already ticking.",
+      "aliases": [
+        "accept the kneeling figure's offer",
+        "take the offer from the kneeling figure",
+        "agree to the kneeling figure's terms",
+        "say yes to the kneeling figure",
+        "take what the kneeling one lends",
+        "accept the gift",
+        "take the gift",
+        "take the wither",
+        "take wither",
+        "accept the wither"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "heard-hollow"
+          },
+          {
+            "not": {
+              "flag": "gift"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "ability": {
+            "who": "veteran",
+            "id": "wither",
+            "source": "hollow"
+          }
+        },
+        {
+          "set": "gift",
+          "value": "wither"
+        },
+        {
+          "promise": {
+            "id": "hollow-debt",
+            "by": "veteran",
+            "to": "envoy-hollow",
+            "summary": "Do one thing for those below, once, when they ask.",
+            "status": "made",
+            "payoff": "dropped"
+          }
+        }
+      ],
+      "text": "You say yes. The cold from the grating climbs your arm to the elbow and stays there, patient. You know what it will do, and what it will cost, and that it will be asked of you later.",
+      "facts": [
+        "Corvan accepted a lent gift from the kneeling figure and owes those below one favour."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "shelter-stone",
+      "verb": "use",
+      "target": "stone",
+      "object": "sanctuary",
+      "label": "Lay your hand to the cracked keystone and give the word you were lent",
+      "priority": 50,
+      "confirm": "Spend the lent gift on the keystone? It will hold the stone and free the pin at once, and then it is gone. Those above will have noticed.",
+      "aliases": [
+        "lay my hand on the stone and give the word",
+        "use the gift on the stone",
+        "give the word to the stone",
+        "put my hand to the keystone",
+        "shelter the stone",
+        "shelter the people under the stone"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "sanctuary"
+            }
+          },
+          {
+            "not": {
+              "flag": "pin-released"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "stone-braced"
+        },
+        {
+          "set": "pin-released"
+        },
+        {
+          "set": "rescue",
+          "value": "holy"
+        },
+        {
+          "set": "gate-leaf",
+          "value": "hung"
+        },
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "sanctuary"
+          }
+        },
+        {
+          "faction": {
+            "id": "host",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "rescue-holy",
+            "kind": "witnessed",
+            "summary": "Corvan laid a hand on the cracked keystone and a brightness like frost held it still while the people walked out under it.",
+            "source": "veteran",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You lay your hand against the stone and say the word you were given. The brightness at its edge sets like frost on glass. The stone stops ticking, and the leaf swings free as if it weighed nothing. You feel what was lent go out of you like breath.",
+      "facts": [
+        "Corvan spent a lent gift to hold the stone and free the pin; the crowd saw a roof of light."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "wither-fitting",
+      "verb": "use",
+      "target": "pin",
+      "object": "wither",
+      "label": "Put your hand to the warped pin and let the lent cold out",
+      "priority": 50,
+      "confirm": "Spend the lent gift on the warped pin? It will rot at once and cannot be mended, and the people will see it. Those below will have noticed.",
+      "aliases": [
+        "put my hand on the iron fitting",
+        "use the gift on the fitting",
+        "rot the iron fitting",
+        "let the iron die",
+        "wither the fitting",
+        "wither the pin",
+        "put your hand to the iron fitting and let the lent cold out",
+        "put my hand on the warped pin",
+        "use the gift on the pin"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "wither"
+            }
+          },
+          {
+            "not": {
+              "flag": "pin-released"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "stone-braced"
+        },
+        {
+          "set": "pin-released"
+        },
+        {
+          "set": "rescue",
+          "value": "hollow"
+        },
+        {
+          "set": "gate-leaf",
+          "value": "ruined"
+        },
+        {
+          "set": "witnesses-afraid"
+        },
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "wither"
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "fitting-withered",
+            "kind": "witnessed",
+            "summary": "Corvan put a hand to the gate fitting and the iron rotted to rust-water in a heartbeat.",
+            "source": "veteran",
+            "certainty": "sure"
+          }
+        },
+        {
+          "learn": {
+            "who": "hobb",
+            "fact": "fitting-withered",
+            "kind": "witnessed",
+            "summary": "Corvan put a hand to the gate fitting and the iron rotted to rust-water in a heartbeat.",
+            "source": "veteran",
+            "certainty": "sure"
+          }
+        }
+      ],
+      "text": "You put your hand on the warped pin. It is old in a heartbeat: it blackens, flakes, runs in rust-water down the leaf. The pin goes soft as wet bread, and the leaf settles on the stump of its rotted bracket, and the stone sinks onto it and rests there. The people see what it did to the iron, and not what you gave. A woman pulls her child's face into her coat. The pin is not coming back.",
+      "facts": [
+        "Corvan spent a lent gift to rot the iron fitting; the people saw it die and were afraid."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "free-hobb",
+      "verb": "take",
+      "target": "hobb",
+      "label": "Lift the beam off Hobb and leave the watchman",
+      "confirm": "Free Hobb and leave the watchman under the leaf? You cannot take it back.",
+      "priority": 50,
+      "aliases": [
+        "free hobb",
+        "lift the beam off hobb",
+        "get hobb out",
+        "pull hobb out",
+        "help hobb first",
+        "rescue hobb",
+        "save hobb"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "human-choice"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "human-choice",
+          "value": "hobb"
+        },
+        {
+          "set": "backup",
+          "value": 1
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "watchman",
+            "status": "lost"
+          }
+        }
+      ],
+      "text": "You put your shoulder under the beam and heave. Hobb drags clear on both elbows, cursing the beam, the gate and the sky in turn, and tries to stand and cannot. Behind you the watchman has stopped talking.",
+      "facts": [
+        "Corvan freed Hobb first; the gate-watchman was left under the leaf."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "free-watchman",
+      "verb": "take",
+      "target": "watchman",
+      "label": "Free the gate-watchman from under the leaf and leave Hobb",
+      "confirm": "Free the gate-watchman and leave Hobb under the beam? You cannot take it back.",
+      "priority": 50,
+      "aliases": [
+        "free the watchman",
+        "get the watchman out",
+        "pull the watchman out",
+        "help the watchman first",
+        "rescue the watchman",
+        "save the watchman"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "human-choice"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "clock": {
+            "id": "gate-fire",
+            "delta": -1
+          }
+        },
+        {
+          "set": "human-choice",
+          "value": "watchman"
+        },
+        {
+          "set": "backup",
+          "value": 1
+        },
+        {
+          "character": {
+            "id": "watchman",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "lost"
+          }
+        },
+        {
+          "deed": {
+            "kind": "mercy",
+            "summary": "Freed the gate-watchman first"
+          }
+        }
+      ],
+      "text": "You crouch under the lip of the leaf and take the watchman's good arm. \"It ticks quick. You'll not get—\" You get. The shoulder grates. The watchman faints in your arms. Behind you the beam over Hobb's legs shifts, and Hobb says a word that would curdle milk.",
+      "facts": [
+        "Corvan freed the gate-watchman first; Hobb was left under the beam."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "calm-both",
+      "verb": "command",
+      "target": "pinned-pair",
+      "label": "Let Liss keep both men steady while you lift",
+      "priority": 52,
+      "aliases": [
+        "let liss talk to the watchman",
+        "have liss keep them calm",
+        "liss steadies the watchman while i lift",
+        "free them both",
+        "get both men out",
+        "save them both"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "human-choice"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "clock": {
+            "id": "gate-fire",
+            "delta": -1
+          }
+        },
+        {
+          "set": "human-choice",
+          "value": "both"
+        },
+        {
+          "set": "backup",
+          "value": 2
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "watchman",
+            "status": "safe"
+          }
+        },
+        {
+          "deed": {
+            "kind": "mercy",
+            "summary": "Kept both pinned men alive"
+          }
+        }
+      ],
+      "text": "Liss is already down on the flagstones between the two men, talking in a low steady voice that has nothing in it but company. \"Stay with me. Corvan is going to lift and you are going to breathe.\" The watchman breathes. You lift. Both come out.",
+      "facts": [
+        "Liss kept the watchman steady while Corvan lifted; both pinned men came out alive."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "leave-them",
+      "verb": "refuse",
+      "target": "pinned-pair",
+      "label": "Leave them",
+      "priority": 0,
+      "suggest": false,
+      "confirm": "Leave both men under the leaf? You cannot take it back, and Wren and Liss will see it.",
+      "aliases": [
+        "leave them",
+        "leave them there",
+        "leave the men",
+        "turn my back on them",
+        "turn away from the men",
+        "abandon the men",
+        "there is no time for them"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "flag": "human-choice"
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": "human-choice",
+          "value": "left"
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "lost"
+          }
+        },
+        {
+          "character": {
+            "id": "watchman",
+            "status": "lost"
+          }
+        },
+        {
+          "deed": {
+            "kind": "cruelty",
+            "summary": "Turned away from two pinned people after the watchman's clear warning"
+          }
+        }
+      ],
+      "text": "You turn your back and tell yourself it is arithmetic. Behind you Hobb's voice goes high and furious, saying your name. Liss looks at you from the cart and says nothing at all. Wren looks at the ground. You will carry both silences a long way.",
+      "facts": [
+        "Corvan left Hobb and the gate-watchman under the leaf. Wren and Liss saw it."
+      ]
+    },
+    {
+      "actor": "veteran",
+      "location": "courtyard",
+      "once": false,
+      "id": "coordinate-evac",
+      "verb": "lead",
+      "target": "lower-ward",
+      "label": "Count the lower ward out toward the gatehouse door",
+      "priority": 100,
+      "npc": "lower-ward",
+      "aliases": [
+        "count them out",
+        "count them into the workshop",
+        "count the lower ward out",
+        "count the lower rows out",
+        "get everyone out",
+        "lead the people out",
+        "send them to the workshop",
+        "get them moving",
+        "evacuate the courtyard",
+        "count the lower ward out through the workshop door"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "stone-braced"
+          },
+          {
+            "flag": "pin-released"
+          }
+        ]
+      },
+      "requires": {
+        "flag": "human-choice"
+      },
+      "blocked": "Hobb and the watchman are still pinned. Free one of them, let Liss keep both steady, or say you are leaving them.",
+      "effects": [
+        {
+          "if": {
+            "not": {
+              "flag": "rescue"
+            }
+          },
+          "then": [
+            {
+              "set": "rescue",
+              "value": "mortal"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "rescue",
+            "eq": "mortal"
+          },
+          "then": [
+            {
+              "deed": {
+                "kind": "courage",
+                "summary": "Stood under the gate to count the lower ward out"
+              }
+            },
+            {
+              "learn": {
+                "who": "liss",
+                "fact": "rescue-mortal",
+                "kind": "witnessed",
+                "summary": "Corvan held the keystone with a jack and timber and counted the lower ward out under it.",
+                "source": "veteran",
+                "certainty": "sure"
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "cistern"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "cistern"
+          }
+        },
+        {
+          "character": {
+            "id": "waykeeper",
+            "status": "present"
+          }
+        },
+        {
+          "phase": "waykeeper"
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "cistern"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "gatehouse"
+          }
+        }
+      ],
+      "text": "\"Mothers first. Then the little ones. Then the rest. Walk! Stay low, stay to the left of the leaf.\" They go in a ragged line, then a steadier one, past the workshop's low door and round the wall toward the gatehouse door. Not one of them runs. Orrin goes first with Aren gathered up like a sleeping child and Liss at the head of the line, and Wren stays at your elbow with the mended lantern. When the last has passed, you and Wren go down the workshop hatch into the cold under the yard and pull it shut behind you.",
+      "variants": [
+        {
+          "when": {
+            "flag": "rescue",
+            "eq": "holy"
+          },
+          "text": "\"Mothers first. Then the little ones. Then the rest. Walk! Keep under the brightness on the stone.\" They go in a ragged line, then a steadier one, past the workshop's low door and round the wall toward the gatehouse door, with the keystone's frost-bright skin above them and nobody looking up at it. Not one of them runs. Orrin goes first with Aren gathered up like a sleeping child and Liss at the head of the line, and Wren stays at your elbow with the mended lantern. When the last has passed, you and Wren go down the workshop hatch into the cold under the yard and pull it shut behind you."
+        },
+        {
+          "when": {
+            "flag": "rescue",
+            "eq": "hollow"
+          },
+          "text": "\"Mothers first. Then the little ones. Then the rest. Walk! Do not look at the leaf, and keep to the left.\" They go in a ragged line, then a steadier one, past the workshop's low door and round the wall toward the gatehouse door, some of them still staring at the rust-water running down the iron. Not one of them runs. Orrin goes first with Aren gathered up like a sleeping child and Liss at the head of the line, and Wren stays at your elbow with the mended lantern. When the last has passed, you and Wren go down the workshop hatch into the cold under the yard and pull it shut behind you."
+        }
+      ],
+      "facts": [
+        "The people of the lower ward were led out from under the fallen gate and round to the barred gatehouse door. Orrin carried Aren, still out cold, and Liss went with them; Corvan and Wren went down the workshop hatch into the cistern."
+      ]
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "courtyard",
+      "descriptions": [
+        {
+          "when": {
+            "all": [
+              {
+                "phase": "gate"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "human-choice",
+                    "eq": "hobb"
+                  },
+                  {
+                    "flag": "human-choice",
+                    "eq": "watchman"
+                  },
+                  {
+                    "flag": "human-choice",
+                    "eq": "both"
+                  },
+                  {
+                    "flag": "human-choice",
+                    "eq": "left"
+                  },
+                  {
+                    "not": {
+                      "flag": "human-choice"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "parts": [
+            {
+              "text": "Black grit hisses down out of the green-lit sky and puts out every fire it touches but the two carts of lamp-oil at the foot of the wall, which burn on. Thunder comes up through the flagstones before you hear it. The gatehouse door is barred from within."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "gate-leaf",
+                    "eq": "ruined"
+                  },
+                  "text": "The pin is a streak of rust-water down the leaf. The leaf has settled on the stump of its rotted bracket and the keystone has sunk onto it, cracked and quiet."
+                },
+                {
+                  "when": {
+                    "flag": "gate-leaf",
+                    "eq": "hung"
+                  },
+                  "text": "The leaf has swung clear on its warped pin, and the keystone above it is held still in a skin of brightness like frost."
+                },
+                {
+                  "when": {
+                    "flag": "pin-released"
+                  },
+                  "text": "The leaf has been lowered onto the timber and the cracked keystone above it is held."
+                },
+                {
+                  "when": {
+                    "flag": "stone-braced"
+                  },
+                  "text": "The cracked keystone stands on the jack and timber, but the leaf still hangs slantwise from its warped pin."
+                },
+                {
+                  "when": {
+                    "not": {
+                      "flag": "stone-braced"
+                    }
+                  },
+                  "text": "The gate leaf hangs slantwise from its warped pin, the cracked keystone resting on its top edge."
+                }
+              ]
+            },
+            {
+              "when": {
+                "all": [
+                  {
+                    "not": {
+                      "flag": "gate-leaf",
+                      "eq": "ruined"
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "gate-leaf",
+                      "eq": "hung"
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "pin-released"
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "stone-braced"
+                    }
+                  },
+                  {
+                    "not": {
+                      "has": {
+                        "who": "veteran",
+                        "item": "brace-kit"
+                      }
+                    }
+                  }
+                ]
+              },
+              "text": "Of the two, the wrecked cart is the nearer: it has lost a wheel, and under its bed a screw-jack and a length of stall-timber show bright against the char."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "human-choice",
+                    "eq": "hobb"
+                  },
+                  "text": "Hobb sits against the wall with one leg out straight. Under the lip of the leaf the watchman has stopped talking."
+                },
+                {
+                  "when": {
+                    "flag": "human-choice",
+                    "eq": "watchman"
+                  },
+                  "text": "The watchman lies against the wall, grey and breathing, the bad shoulder strapped with a belt. Under the beam Hobb is still giving orders to nobody."
+                },
+                {
+                  "when": {
+                    "flag": "human-choice",
+                    "eq": "both"
+                  },
+                  "text": "Hobb and the watchman sit against the wall side by side, grey in the face and breathing. Neither is able to stand yet."
+                },
+                {
+                  "when": {
+                    "flag": "human-choice",
+                    "eq": "left"
+                  },
+                  "text": "Under the beam Hobb's voice has gone hoarse. Under the lip of the leaf the watchman has stopped answering."
+                },
+                {
+                  "when": {
+                    "not": {
+                      "flag": "human-choice"
+                    }
+                  },
+                  "text": "A beam lies across Hobb's legs, and the watchman lies pinned beneath the lip of the leaf beside Hobb."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "storm-help"
+                  },
+                  "text": "The lower ward is packed into the workshop and its doorway, waiting to be counted out."
+                },
+                {
+                  "text": "The people of the lower ward press against the far wall, waiting to be counted out."
+                }
+              ]
+            },
+            {
+              "text": "At the foot of the arch the tall figure stands in a long coat that hangs dry; at the drain grating the thin one kneels. Both have turned their heads to you and wait, the way a stranger waits to be spoken to first."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

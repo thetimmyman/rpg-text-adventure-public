@@ -1,0 +1,11 @@
+{
+  "$comment": "Provisional allegiance and revocation rules. Change these numbers to tune how quickly repeated acceptance turns into a standing relationship. The engine falls back to the same defaults if this file is missing.",
+  "allegiance": {
+    "adviserAtStanding": 4,
+    "opposingHostileOnPact": true
+  },
+  "revocation": {
+    "covenantChargesPerChapter": 1,
+    "allowOneTimeReconciliation": true
+  }
+}

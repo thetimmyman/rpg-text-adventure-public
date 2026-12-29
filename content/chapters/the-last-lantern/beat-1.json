@@ -1,0 +1,619 @@
+{
+  "phases": [
+    {
+      "id": "among-friends",
+      "title": "Among friends",
+      "control": "boy",
+      "intro": "The day goes out of Highcairn the way it always does, slowly and then all at once. Smoke from the cookfires lies flat across the courtyard, because the air will not lift it, and the light has gone the colour of old copper. Beyond the east wall the old bell gives one low note for the changing of the watch, and the gate counterweight answers with a groan of chain. Far off over the mountains the sky mutters once and is still.\n\nYou carry the gate lantern in both hands. It is brass, older than you, and the frame is bent at the hinge so the little door hangs a finger's width open. You were trusted to carry it home to Liss, your sister, and you are carrying it carefully. In your coat pocket a little tin of her lamp-salve, the kind she makes for burnt fingers, knocks against your hip beside a bent screw.\n\nWren walks backwards in front of you, because Wren cannot walk any other way when there is a plan. \"Not the workshop door,\" Wren says. \"The door is boring. I have two better ideas.\" Wren points up at the awning rail that runs along the stall poles, and then across the yard at the gate arch.\n\nCorvan sits where he always sits, in the pine-green cloak he has worn since before you could read. The screw rolls out of your pocket and under his boot. He picks it up without being asked and holds it out, and as his hand comes into the failing light you see his knuckles: split and cracked by the cold, the skin gone white at the edges. He does not seem to notice. \"Mind the door on that lamp,\" he says, gruff, and goes back to his bread.",
+      "objective": [
+        {
+          "text": "Carry the damaged lantern home to Liss's workshop."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "all": [
+              {
+                "at": "courtyard"
+              },
+              {
+                "not": {
+                  "flag": "dare-offered"
+                }
+              }
+            ]
+          },
+          "text": "Ask Wren what the two better ideas are."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "at": "courtyard"
+              },
+              {
+                "flag": "dare-offered"
+              },
+              {
+                "not": {
+                  "flag": "dare-done"
+                }
+              }
+            ]
+          },
+          "text": "Take Wren's dare along the awning rail, turn it down, or go in through the workshop door."
+        },
+        {
+          "when": {
+            "at": "courtyard"
+          },
+          "text": "Go in through the workshop door."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "at": "gatehouse"
+              },
+              {
+                "knows": {
+                  "who": "boy",
+                  "fact": "lamp-rule"
+                }
+              }
+            ]
+          },
+          "text": "Go down the stone stair to the cistern."
+        },
+        {
+          "when": {
+            "at": "gatehouse"
+          },
+          "text": "Ask Hobb about the lamp, then go down the stone stair to the cistern."
+        },
+        {
+          "when": {
+            "at": "cistern"
+          },
+          "text": "Climb the iron ladder up to the workshop."
+        },
+        {
+          "when": {
+            "at": "workshop"
+          },
+          "text": "Show Liss the lantern."
+        },
+        {
+          "text": "Carry the lantern to Liss's workshop."
+        }
+      ],
+      "atmosphere": "Last light in Highcairn, gone the colour of old copper. Cookfire smoke lies flat across the courtyard because the air will not lift it, and far off over the mountains the sky mutters once and goes still.",
+      "wait": [
+        {
+          "when": {
+            "at": "workshop"
+          },
+          "text": "You stand a moment in the smell of lamp oil and brass polish. Liss's file pauses on the bench, and she waits for you to show her the lantern."
+        },
+        {
+          "when": {
+            "at": "gatehouse"
+          },
+          "text": "The counterweight chain groans once in its shaft. Hobb keeps a thumb on it and listens, and the empty lantern hook waits beside him."
+        },
+        {
+          "when": {
+            "at": "cistern"
+          },
+          "text": "The black water in the cistern does not move. Somewhere far above, the gate chain groans, and the smell of lamp oil drifts down from the hatch."
+        },
+        {
+          "text": "You hold still in the copper light. Cookfire smoke lies flat across the flagstones, the old bell's note fades past the east wall, and Wren shifts from foot to foot waiting for you to move."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "awning-rail",
+      "name": "the awning rail",
+      "location": "courtyard",
+      "aliases": [
+        "rail",
+        "awning rail",
+        "awnings",
+        "awning",
+        "fish stall",
+        "porch roof"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The awning poles are stripped and the canvas is gone. The rail still runs along them to the workshop porch, wet and black and not much wider than your foot."
+        },
+        {
+          "text": "A plank rail runs along the awning poles from the fish stall to the porch roof of Liss's workshop. It is dry and sound and not much wider than your foot. Wren has walked it twice, and talks about it as if it were a road."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "cistern-kerb",
+      "name": "the cistern kerb",
+      "location": "courtyard",
+      "aliases": [
+        "kerb",
+        "curb",
+        "stone kerb",
+        "the kerb",
+        "worn stone"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "Corvan is on his feet beside the kerb with the cloak gathered in one fist. He is looking at the east wall, and not at you."
+        },
+        {
+          "text": "A low ring of stone around the cistern's mouth, worn smooth by sitting. Corvan's bread is wrapped in a cloth beside him. A dozen people have asked him to move over in thirty years, and he has said no to every one."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "salt-cart",
+      "name": "the salt cart",
+      "location": "courtyard",
+      "aliases": [
+        "salt cart",
+        "salt sacks",
+        "sacks",
+        "orrins cart",
+        "orrin cart",
+        "cart bench"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The salt cart has been shoved against a stall, and a torn sack runs white across the black grit. Orrin is on his feet, hat in both hands, staring at the east wall."
+        },
+        {
+          "text": "A flat-bed cart stacked with salt sacks, the ox unyoked and chewing. Orrin is asleep on the bench with a hat pulled over his eyes. He has slept through three changes of the watch and plainly means to sleep through a fourth."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "counterweight",
+      "name": "the counterweight",
+      "location": "gatehouse",
+      "aliases": [
+        "counterweight",
+        "counter weight",
+        "weight",
+        "chain",
+        "gate chain",
+        "gate wheel"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The counterweight is swaying on its chain, and no hand is on the wheel. Every few breaths the whole room shudders, as if something large were leaning on the gate from outside."
+        },
+        {
+          "text": "A block of iron the size of a hearth, hung on a chain that runs down through the floor. When the gate-wheel turns it groans, and the whole room groans with it. A hook beside it stands empty: the gate lantern's place."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "floor-hatch",
+      "name": "the floor hatch",
+      "location": "workshop",
+      "aliases": [
+        "hatch",
+        "trapdoor",
+        "trap door",
+        "rag rug",
+        "rug",
+        "floor hatch"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The rug is thrown back and the hatch stands open, a square of dark and cold air. Someone has wedged it with a stool."
+        },
+        {
+          "text": "A square, iron-banded hatch under a rag rug, kept shut by habit. Below it an iron ladder drops to the cistern. Liss says it is for the lamp-oil barrels. Wren knows what it is really for."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "iron-ladder",
+      "name": "the iron ladder",
+      "location": "cistern",
+      "aliases": [
+        "ladder",
+        "iron ladder",
+        "rungs",
+        "iron rungs"
+      ],
+      "descriptions": [
+        {
+          "text": "Iron rungs bolted into the cistern wall, polished by a hundred hands, climbing to the workshop hatch above. Even down here you can smell lamp oil."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    }
+  ],
+  "affordances": [
+    {
+      "id": "talk-wren-plan",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "wren",
+      "label": "Ask Wren what the two better ideas are",
+      "aliases": [
+        "talk to wren",
+        "ask wren about the quicker way",
+        "ask wren about the plan",
+        "what are the two ideas",
+        "hear wren out",
+        "ask wren about the two ideas"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "among-friends"
+          },
+          {
+            "not": {
+              "flag": "dare-offered"
+            }
+          }
+        ]
+      },
+      "priority": 10,
+      "npc": "wren",
+      "effects": [
+        {
+          "set": "dare-offered"
+        }
+      ],
+      "facts": [
+        "Wren offered two ways home: the dare along the awning rail, or the quiet way by the gate, the stair and the ladder."
+      ],
+      "text": "\"Two ways,\" Wren says, walking backwards and counting on both hands at once. \"The dare: walk the awning rail from the fish stall to our porch roof, with the lantern. Or the quiet way: gate, stair, ladder, up through Liss's floor.\" Wren grins. \"Nobody has ever called the quiet way brave.\""
+    },
+    {
+      "id": "accept-dare",
+      "actor": "boy",
+      "verb": "accept",
+      "target": "awning-rail",
+      "label": "Take the dare: walk the awning rail with the lantern",
+      "aliases": [
+        "accept the dare",
+        "take the dare",
+        "walk the rail",
+        "walk the awning rail",
+        "do the dare",
+        "take wren up on the dare"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "among-friends"
+          },
+          {
+            "flag": "dare-offered"
+          },
+          {
+            "not": {
+              "flag": "dare-done"
+            }
+          }
+        ]
+      },
+      "priority": 9,
+      "npc": "wren",
+      "effects": [
+        {
+          "set": "dare",
+          "value": "won"
+        },
+        {
+          "set": "dare-done"
+        },
+        {
+          "move": "workshop"
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "boy-walked-rail",
+            "kind": "witnessed",
+            "summary": "Aren walked the awning rail from the fish stall to the workshop porch, carrying the lantern, and did not drop it."
+          }
+        }
+      ],
+      "check": {
+        "label": "Walk the awning rail",
+        "modifier": 0,
+        "attr": "nimbleness",
+        "dc": 8,
+        "failText": "You get one foot onto the rail and then the other, and halfway along you look down. \"Not today,\" you say. \"The rail's greasy.\" It is not greasy. Wren knows it is not greasy, and has the grace to say nothing. \"Quiet way, then,\" Wren says, and the lantern is still whole in your hands.",
+        "failEffects": [
+          {
+            "set": "dare",
+            "value": "stepped-off"
+          },
+          {
+            "set": "dare-done"
+          }
+        ]
+      },
+      "text": "You step onto the rail with the lantern held out in front of you like an offering. The plank hums under your feet. Fish stall, awning pole, awning pole, the porch roof coming up at you, and Wren pelting along the ground below, shouting advice you do not need. You drop onto the workshop porch without spilling a drop of the lantern's oil."
+    },
+    {
+      "id": "decline-dare",
+      "actor": "boy",
+      "verb": "refuse",
+      "target": "wren",
+      "label": "Turn the dare down",
+      "aliases": [
+        "decline the dare",
+        "turn down the dare",
+        "say no to the dare",
+        "not the rail",
+        "lantern first",
+        "take the quiet way"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "among-friends"
+          },
+          {
+            "flag": "dare-offered"
+          },
+          {
+            "not": {
+              "flag": "dare-done"
+            }
+          }
+        ]
+      },
+      "priority": 8,
+      "npc": "wren",
+      "effects": [
+        {
+          "set": "dare",
+          "value": "declined"
+        },
+        {
+          "set": "dare-done"
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "boy-declined-dare",
+            "kind": "witnessed",
+            "summary": "Aren turned the dare down and took the quiet way, lantern first."
+          }
+        }
+      ],
+      "text": "\"Lantern first,\" you say. Wren groans like a door, a long theatrical hinge of a groan, and then shrugs and falls into step beside you. \"Quiet way, then. Boring. I will remember this.\""
+    },
+    {
+      "id": "talk-hobb-lamp",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "hobb",
+      "label": "Ask Hobb, the gate sergeant, about the lamp",
+      "aliases": [
+        "talk to hobb",
+        "ask hobb about the lamp",
+        "ask hobb about the lantern",
+        "speak to the sergeant",
+        "ask the sergeant about the lamp",
+        "ask about the lamp"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "phase": "among-friends"
+      },
+      "priority": 6,
+      "npc": "hobb",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "lamp-rule",
+            "kind": "hearsay",
+            "summary": "Hobb said the lantern is the last lamp lit every night, and that to straighten the frame you lift the weight off the pin."
+          }
+        }
+      ],
+      "facts": [
+        "Hobb says the gate lantern is the last lamp lit each night, before the bell.",
+        "Hobb says lifting the weight off the pin will let the frame go straight."
+      ],
+      "text": "Hobb does not turn from the chain. He listens to it the way other men listen to a child's breathing, and only his eyes move to the lantern in your hands. \"That is the last lamp lit every night, before the bell,\" he says. \"Mind that pin. Lift the weight off it and the frame will go straight.\" The chain groans, and he goes back to listening."
+    },
+    {
+      "id": "talk-corvan-road",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "veteran",
+      "label": "Talk to Corvan",
+      "aliases": [
+        "talk to corvan",
+        "speak to corvan",
+        "sit with corvan",
+        "chat with corvan",
+        "greet corvan",
+        "say hello to corvan"
+      ],
+      "location": "courtyard",
+      "when": {
+        "phase": "among-friends"
+      },
+      "priority": 4,
+      "npc": "veteran",
+      "effects": [
+        {
+          "set": "corvan-talked"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "corvan-asked-bell",
+            "kind": "hearsay",
+            "summary": "Corvan asked where the old bell stands, and Aren told him: the crossroads, past the east wall."
+          }
+        }
+      ],
+      "facts": [
+        "Corvan asked where the old bell stands."
+      ],
+      "text": "You sit at the far end of the kerb. Corvan chews, studies the east wall, and asks the oddest thing. \"Where is the bell? The old one. I like to know where the bell is.\"\n\n\"At the crossroads,\" you say. \"Past the east wall.\"\n\n\"So it is.\" He seems comforted by this, and goes back to his bread."
+    },
+    {
+      "id": "heart-corvan-salve",
+      "actor": "boy",
+      "verb": "comfort",
+      "target": "veteran",
+      "label": "Offer Corvan the tin of salve for his split knuckles",
+      "aliases": [
+        "give corvan the salve",
+        "offer corvan the salve",
+        "tend corvan hands",
+        "comfort corvan",
+        "give corvan some salve",
+        "offer corvan liss salve"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "among-friends"
+          },
+          {
+            "attr": {
+              "name": "heart",
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "priority": 8,
+      "npc": "veteran",
+      "effects": [
+        {
+          "deed": {
+            "kind": "mercy",
+            "summary": "Gave Corvan a tin of Liss's lamp-salve for his split hands"
+          }
+        },
+        {
+          "set": "corvan-kind"
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "boy-gave-salve",
+            "kind": "witnessed",
+            "summary": "Aren gave Corvan a tin of Liss's lamp-salve for his split hands, without being asked."
+          }
+        }
+      ],
+      "text": "You dig in your pocket for the little tin and set it on the kerb beside him, where his hand can find it without a word said.\n\nHe looks at it for a while. \"That's kind,\" he says. \"I will take it, if there's time.\""
+    },
+    {
+      "id": "show-liss",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "label": "Hold the lantern out to Liss",
+      "aliases": [
+        "talk to liss",
+        "show liss the lantern",
+        "show liss the lamp",
+        "give liss the lantern",
+        "hand liss the lantern",
+        "speak to liss"
+      ],
+      "location": "workshop",
+      "when": {
+        "phase": "among-friends"
+      },
+      "priority": 20,
+      "npc": "liss",
+      "effects": [
+        {
+          "character": {
+            "id": "wren",
+            "location": "workshop"
+          }
+        },
+        {
+          "phase": "lantern"
+        }
+      ],
+      "facts": [
+        "Liss mends the lamps of the fortress, and asked to see the bent lantern."
+      ],
+      "text": "You hold the lantern out in front of you, and Liss sets down her file. She does not say hello. \"Show me,\" she says."
+    }
+  ]
+}

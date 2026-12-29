@@ -1,0 +1,8 @@
+{
+  "name": "grace-unbound-engine",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "tsx --test tests/engine.test.ts" },
+  "dependencies": { "zod": "4.6.7" },
+  "devDependencies": { "tsx": "4.23.15" }
+}

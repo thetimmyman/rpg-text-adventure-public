@@ -1,0 +1,3048 @@
+{
+  "phases": [
+    {
+      "id": "passage",
+      "title": "Hold the gate",
+      "control": "veteran",
+      "intro": "The storm has followed you into the passage, and with it something is coming from the stair end. Someone in the line has started calling it the Stormcrowned. You know how a thing like that comes: it presses, it reaches, or it calls, and each has its answer.",
+      "objective": [
+        {
+          "when": {
+            "flag": "stage",
+            "eq": "commit"
+          },
+          "text": "Hold the line. The Stormcrowned has overreached: break the seal, the iron setting that holds its crown band, and keep the span clear so the line gets out."
+        },
+        {
+          "text": "Hold the line while the people cross. Read the Stormcrowned's move, whether it presses, reaches or calls, and take the matching stance. When it overreaches, break the seal on its crown band, and keep the span clear."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "trap",
+                "eq": "set"
+              },
+              {
+                "clock": {
+                  "id": "line",
+                  "lte": 2
+                }
+              }
+            ]
+          },
+          "text": "The line is nearly across. Pull the pin at the stair head."
+        },
+        {
+          "when": {
+            "flag": "stage",
+            "eq": "commit"
+          },
+          "text": "It has overreached. Strike the crown."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "guard",
+                "eq": 3
+              },
+              {
+                "not": {
+                  "flag": "aren-across"
+                }
+              }
+            ]
+          },
+          "text": "It is pressing: plant your feet in the narrow of the passage, between the buttresses. And send Aren across before it is too late."
+        },
+        {
+          "when": {
+            "flag": "guard",
+            "eq": 3
+          },
+          "text": "It is pressing: plant your feet in the narrow of the passage, between the buttresses."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "guard",
+                "eq": 2
+              },
+              {
+                "not": {
+                  "flag": "aren-across"
+                }
+              }
+            ]
+          },
+          "text": "It is reaching: give ground a step along the passage. And send Aren across before it is too late."
+        },
+        {
+          "when": {
+            "flag": "guard",
+            "eq": 2
+          },
+          "text": "It is reaching: give ground a step along the passage."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "guard",
+                "eq": 1
+              },
+              {
+                "not": {
+                  "flag": "aren-across"
+                }
+              }
+            ]
+          },
+          "text": "It is calling: step in behind the buttress and turn your back to the call. And send Aren across before it is too late."
+        },
+        {
+          "when": {
+            "flag": "guard",
+            "eq": 1
+          },
+          "text": "It is calling: step in behind the buttress and turn your back to the call."
+        },
+        {
+          "text": "Send Aren across. Read the Stormcrowned's move, and take the matching stance."
+        }
+      ],
+      "clock": {
+        "id": "line",
+        "label": "Until the line is across",
+        "start": 6,
+        "warnings": [
+          {
+            "at": 3,
+            "text": "The last third of the line is on the span. The thunder is in the floor now, and the lightning shows the far bank."
+          },
+          {
+            "at": 1,
+            "text": "The last of the line is on the span, and the black grit is coming down the passage like smoke."
+          }
+        ],
+        "onZero": [
+          {
+            "set": "exit",
+            "value": "held"
+          },
+          {
+            "set": "champion-wound",
+            "value": "none"
+          },
+          {
+            "set": "seal",
+            "value": "whole"
+          },
+          {
+            "set": "corvan-last",
+            "value": "pursuit"
+          },
+          {
+            "if": {
+              "not": {
+                "flag": "aren-across"
+              }
+            },
+            "then": [
+              {
+                "give": {
+                  "who": "boy",
+                  "item": "veteran-cloak"
+                }
+              },
+              {
+                "take": {
+                  "who": "veteran",
+                  "item": "veteran-cloak"
+                }
+              }
+            ]
+          },
+          {
+            "place": {
+              "who": "boy",
+              "location": "old-bell"
+            }
+          },
+          {
+            "control": "boy"
+          },
+          {
+            "character": {
+              "id": "veteran",
+              "status": "separated"
+            }
+          },
+          {
+            "character": {
+              "id": "liss",
+              "location": "old-bell",
+              "status": "safe"
+            }
+          },
+          {
+            "character": {
+              "id": "wren",
+              "location": "old-bell",
+              "status": "safe"
+            }
+          },
+          {
+            "character": {
+              "id": "orrin",
+              "location": "old-bell"
+            }
+          },
+          {
+            "character": {
+              "id": "dace",
+              "location": "old-bell"
+            }
+          },
+          {
+            "character": {
+              "id": "lower-ward",
+              "location": "old-bell"
+            }
+          },
+          {
+            "if": {
+              "status": {
+                "who": "hobb",
+                "is": "safe"
+              }
+            },
+            "then": [
+              {
+                "character": {
+                  "id": "hobb",
+                  "location": "old-bell"
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": {
+                "who": "boy",
+                "item": "lantern"
+              }
+            },
+            "then": [
+              {
+                "promise": {
+                  "id": "old-bell",
+                  "by": "boy",
+                  "to": "liss",
+                  "summary": "Meet at the old bell. Bring the lantern.",
+                  "status": "kept",
+                  "quiet": true
+                }
+              }
+            ],
+            "else": [
+              {
+                "promise": {
+                  "id": "old-bell",
+                  "by": "boy",
+                  "to": "liss",
+                  "summary": "Meet at the old bell. Bring the lantern.",
+                  "status": "broken",
+                  "quiet": true
+                }
+              }
+            ]
+          },
+          {
+            "set": "dace-accused"
+          },
+          {
+            "phase": "aftermath"
+          }
+        ],
+        "zeroText": "You hold the narrow as long as holding is possible, shoulder to the buttress and the grit hissing round your boots, until the last of the line is out on the span. Then the blow that was always coming comes, and it throws you off your feet. The passage is no longer yours. You go the only way left: back through the stair head and down into the cistern, with the stone coming in behind you. Far out on the span Orrin has Aren by the arm, wrapped now in your cloak, and is hauling {him} on, and Aren is shouting your name. The lightning goes out, and the dark closes over you."
+      },
+      "atmosphere": "Green and silver lightning lights the stone passage from one side; black grit hisses and rattles along the flagstones and roof; thunder arrives through the floor before the ear. The crown band is the one steady blue light in all of it, and Aren stands unsteady among the people in the line.",
+      "wait": [
+        {
+          "when": {
+            "clock": {
+              "id": "line",
+              "lte": 1
+            }
+          },
+          "text": "You hold where you are and give the Stormcrowned nothing. Behind you the last few feet go out onto the span."
+        },
+        {
+          "when": {
+            "clock": {
+              "id": "line",
+              "lte": 3
+            }
+          },
+          "text": "You hold the passage and give no ground. Behind you the line keeps moving, a third of it out on the span, and the lightning shows the far bank for an instant."
+        },
+        {
+          "text": "You stand your ground in the passage while behind you the line shuffles on toward the span, one family at a time. Grit hisses along the flagstones, and the band at the Stormcrowned's brow spits blue."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "passage-line",
+      "name": "the line",
+      "location": "gatehouse",
+      "aliases": [
+        "line",
+        "the line of people",
+        "people",
+        "crowd",
+        "refugees",
+        "women and children"
+      ],
+      "when": {
+        "phase": "passage"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "aren-across"
+          },
+          "text": "A line of people, six abreast where the passage allows it, moving with their heads down toward the span. Liss is near the front, carrying a baby. Aren is already out on the span, a small shape in your cloak, turning to look back. Nobody is running, because running here would kill someone."
+        },
+        {
+          "text": "A line of people, six abreast where the passage allows it, moving with their heads down toward the span. Liss is near the front, carrying a baby. A few paces back Aren, awake and unsteady, keeps to the line with the lantern. Nobody is running, because running here would kill someone."
+        }
+      ]
+    },
+    {
+      "id": "passage-narrow",
+      "name": "the narrow",
+      "location": "gatehouse",
+      "aliases": [
+        "narrow",
+        "narrow of the passage",
+        "choke",
+        "chokepoint",
+        "planted feet"
+      ],
+      "when": {
+        "phase": "passage"
+      },
+      "descriptions": [
+        {
+          "text": "The passage pinches here between two buttresses, no wider than a cart, and you are standing in it. Anything coming along it has to come at you."
+        }
+      ]
+    },
+    {
+      "id": "passage-length",
+      "name": "the length of the passage",
+      "location": "gatehouse",
+      "aliases": [
+        "length",
+        "length of the passage",
+        "ground",
+        "back of the passage",
+        "retreat"
+      ],
+      "when": {
+        "phase": "passage"
+      },
+      "descriptions": [
+        {
+          "text": "Thirty paces of flagstone behind you, wet but sound. There is room to give, and not much of it."
+        }
+      ]
+    },
+    {
+      "id": "wall-stones",
+      "name": "the wall stones",
+      "location": "gatehouse",
+      "aliases": [
+        "wall",
+        "stones",
+        "wall stones",
+        "buttress",
+        "buttresses",
+        "lee"
+      ],
+      "when": {
+        "phase": "passage"
+      },
+      "descriptions": [
+        {
+          "text": "The buttresses are deep enough to stand behind, out of sight of anything coming along the passage, and out of reach of whatever it calls."
+        }
+      ]
+    },
+    {
+      "id": "crown-band",
+      "name": "the crown band",
+      "location": "gatehouse",
+      "aliases": [
+        "crown",
+        "band",
+        "crown band",
+        "brow",
+        "circlet",
+        "seal",
+        "stormglass crown",
+        "iron setting"
+      ],
+      "when": {
+        "phase": "passage"
+      },
+      "descriptions": [
+        {
+          "text": "A band of stormglass at the Stormcrowned's brow, spitting blue, the one steady light in the green and silver. It is seated in an iron setting no thicker than a thumb: the crown's seal. Every blow the Stormcrowned deals seems to wind that setting tighter."
+        }
+      ]
+    },
+    {
+      "id": "chain-pin",
+      "name": "the counterweight pin",
+      "location": "gatehouse",
+      "aliases": [
+        "pin",
+        "chain",
+        "counterweight",
+        "counterweight chain",
+        "counterweight pin",
+        "weight"
+      ],
+      "when": {
+        "phase": "passage"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "trap",
+            "eq": "set"
+          },
+          "text": "The chain runs from the drum along the wall, held at the stair head by a single iron pin. It is ready. One pull would drop the weight."
+        },
+        {
+          "text": "The chain runs from the drum along the wall, held at the stair head by a single iron pin. Whoever pulls that pin drops the counterweight, and the span with it."
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "send-aren",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "boy",
+      "label": "Send Aren across",
+      "aliases": [
+        "send aren across",
+        "send aren over",
+        "send aren over the span",
+        "tell aren to cross",
+        "get aren across",
+        "give aren your cloak",
+        "put aren on the span"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "not": {
+              "flag": "aren-across"
+            }
+          }
+        ]
+      },
+      "priority": 50,
+      "effects": [
+        {
+          "give": {
+            "who": "boy",
+            "item": "veteran-cloak"
+          }
+        },
+        {
+          "take": {
+            "who": "veteran",
+            "item": "veteran-cloak"
+          }
+        },
+        {
+          "if": {
+            "has": {
+              "who": "veteran",
+              "item": "way-carrier"
+            }
+          },
+          "then": [
+            {
+              "take": {
+                "who": "veteran",
+                "item": "way-carrier"
+              }
+            },
+            {
+              "give": {
+                "who": "boy",
+                "item": "way-carrier"
+              }
+            },
+            {
+              "learn": {
+                "who": "boy",
+                "fact": "carrier-entrusted",
+                "kind": "witnessed",
+                "summary": "Corvan put the sealed Wayroll carrier into Aren's hands and sent {him} across the span."
+              }
+            }
+          ]
+        },
+        {
+          "set": "aren-across"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "corvan-held-gate",
+            "kind": "witnessed",
+            "summary": "Corvan stayed to hold the passage and sent Aren across the span to the old bell."
+          }
+        }
+      ],
+      "text": "\"Take this.\" You pull your own cloak off and put it on {him}, over shoulders that are still not steady. \"Cross. Go to the old bell. Find Liss and Wren. Do not turn round.\"\n\n{He} turns round, of course.",
+      "variants": [
+        {
+          "when": {
+            "knows": {
+              "who": "boy",
+              "fact": "corvan-asked-bell"
+            }
+          },
+          "text": "\"Take this.\" You pull your own cloak off and put it on {him}, over shoulders that are still not steady. \"Cross. Go to the old bell. Find Liss and Wren. You know where it is. I asked you, remember? Do not turn round.\"\n\n{He} turns round, of course."
+        }
+      ]
+    },
+    {
+      "id": "stance-hold",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-narrow",
+      "label": "Plant your feet in the narrow of the passage",
+      "aliases": [
+        "plant your feet",
+        "hold the narrow",
+        "stand firm in the narrow",
+        "stand your ground",
+        "brace in the narrow",
+        "meet it head on"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 3
+          }
+        ]
+      },
+      "priority": 40,
+      "effects": [
+        {
+          "set": "stage",
+          "value": "commit"
+        }
+      ],
+      "text": "You plant your feet in the narrow of the passage and lower your shoulder, a buttress close on either side. Whatever comes will have to come through you, and you will be ready for it."
+    },
+    {
+      "id": "stance-hold-slip",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-narrow",
+      "label": "Plant your feet in the narrow of the passage",
+      "aliases": [
+        "plant your feet",
+        "hold the narrow",
+        "stand firm in the narrow",
+        "stand your ground",
+        "brace in the narrow",
+        "meet it head on"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 2
+          }
+        ]
+      },
+      "suggest": true,
+      "priority": 40,
+      "effects": [
+        {
+          "if": {
+            "flag": "guard",
+            "eq": 3
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "set": "guard",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "set": "stage",
+          "value": "prepare"
+        }
+      ],
+      "text": "You plant your feet in the narrow of the passage, and it is the wrong answer. The blow finds the gap beside your shoulder and throws you back a pace, and the line shies away from it. You will have to read it again."
+    },
+    {
+      "id": "stance-hold-breach",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-narrow",
+      "label": "Plant your feet in the narrow of the passage",
+      "aliases": [
+        "plant your feet",
+        "hold the narrow",
+        "stand firm in the narrow",
+        "stand your ground",
+        "brace in the narrow",
+        "meet it head on"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 1
+          }
+        ]
+      },
+      "priority": 40,
+      "effects": [
+        {
+          "set": "exit",
+          "value": "breached"
+        },
+        {
+          "set": "champion-wound",
+          "value": "none"
+        },
+        {
+          "set": "seal",
+          "value": "whole"
+        },
+        {
+          "set": "corvan-last",
+          "value": "gate"
+        },
+        {
+          "set": "lost-line"
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "set": "lantern-lost"
+            },
+            {
+              "take": {
+                "who": "boy",
+                "item": "lantern"
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "separated"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "give": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            },
+            {
+              "take": {
+                "who": "veteran",
+                "item": "veteran-cloak"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "old-bell"
+          }
+        },
+        {
+          "control": "boy"
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "separated"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "dace",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "old-bell"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "location": "old-bell"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "kept",
+                "quiet": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "broken",
+                "quiet": true
+              }
+            }
+          ]
+        },
+        {
+          "set": "dace-accused"
+        },
+        {
+          "phase": "aftermath"
+        }
+      ],
+      "text": "It comes through. You go down under the first blow and the second, and the span, with half the line still on it, jerks. Through the dust you see Aren, awake and fighting to get back, hauled onto the planks in Orrin's arms; the lantern jolts out of {his} hand and goes over the edge into the cutting. Orrin's free hand closes on your cloak as you fall and tears it from you, and it goes round Aren's shoulders instead. {He} sees you rise again. Then the dust takes you, and the lightning goes out.",
+      "variants": [
+        {
+          "when": {
+            "flag": "aren-across"
+          },
+          "text": "It comes through. You go down under the first blow and the second, and the span, with half the line still on it, jerks. Far out on the span you see Aren turn back, fighting to get to you, and Orrin close an arm round {him} and pull {him} on. {He} sees you rise again. Then the dust takes you, and the lightning goes out."
+        }
+      ]
+    },
+    {
+      "id": "stance-give",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-length",
+      "label": "Give ground a step along the passage",
+      "aliases": [
+        "give ground",
+        "give ground a step",
+        "step back",
+        "fall back a step",
+        "back away along the passage",
+        "yield a step"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 2
+          }
+        ]
+      },
+      "priority": 39,
+      "effects": [
+        {
+          "set": "stage",
+          "value": "commit"
+        }
+      ],
+      "text": "You give ground, one step, then another, along the wet flagstones. The blow goes where you were, and the stone takes it."
+    },
+    {
+      "id": "stance-give-slip",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-length",
+      "label": "Give ground a step along the passage",
+      "aliases": [
+        "give ground",
+        "give ground a step",
+        "step back",
+        "fall back a step",
+        "back away along the passage",
+        "yield a step"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 3
+          }
+        ]
+      },
+      "priority": 39,
+      "effects": [
+        {
+          "if": {
+            "flag": "guard",
+            "eq": 3
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "set": "guard",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "set": "stage",
+          "value": "prepare"
+        }
+      ],
+      "text": "You give ground, and it is the wrong answer. It comes on straight through the space you left and the line behind you bunches, and you take the weight of it on the shoulder. You will have to read it again."
+    },
+    {
+      "id": "stance-give-breach",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-length",
+      "label": "Give ground a step along the passage",
+      "aliases": [
+        "give ground",
+        "give ground a step",
+        "step back",
+        "fall back a step",
+        "back away along the passage",
+        "yield a step"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 1
+          }
+        ]
+      },
+      "priority": 39,
+      "effects": [
+        {
+          "set": "exit",
+          "value": "breached"
+        },
+        {
+          "set": "champion-wound",
+          "value": "none"
+        },
+        {
+          "set": "seal",
+          "value": "whole"
+        },
+        {
+          "set": "corvan-last",
+          "value": "gate"
+        },
+        {
+          "set": "lost-line"
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "set": "lantern-lost"
+            },
+            {
+              "take": {
+                "who": "boy",
+                "item": "lantern"
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "separated"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "give": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            },
+            {
+              "take": {
+                "who": "veteran",
+                "item": "veteran-cloak"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "old-bell"
+          }
+        },
+        {
+          "control": "boy"
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "separated"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "dace",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "old-bell"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "location": "old-bell"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "kept",
+                "quiet": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "broken",
+                "quiet": true
+              }
+            }
+          ]
+        },
+        {
+          "set": "dace-accused"
+        },
+        {
+          "phase": "aftermath"
+        }
+      ],
+      "text": "You give ground, and it takes every pace of it. The next blow breaks over your shoulder and the buttress behind you cracks, and the span, with half the line still on it, jerks. Wren has Aren by the wrist and will not let go, hauling {him} backward out of the passage while {he} shouts; the lantern jolts from {his} hand and goes over the edge into the cutting. Your cloak is torn from your shoulders, and Wren catches it and throws it round Aren as {he} is dragged away. You get one knee under you. Then the dust takes you, and the dark.",
+      "variants": [
+        {
+          "when": {
+            "flag": "aren-across"
+          },
+          "text": "You give ground, and it takes every pace of it. The next blow breaks over your shoulder and the buttress behind you cracks, and the span, with half the line still on it, jerks. Far out on the span Wren has Aren by the wrist and will not let go, hauling {him} on while {he} shouts back at you. You get one knee under you. Then the dust takes you, and the dark."
+        }
+      ]
+    },
+    {
+      "id": "stance-shelter",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "wall-stones",
+      "label": "Step in behind the buttress and turn your back to the call",
+      "aliases": [
+        "turn your back",
+        "keep to the stones",
+        "turn away from the call",
+        "shelter behind the buttress",
+        "cover your ears",
+        "ignore the call",
+        "step behind the buttress",
+        "turn your back to the call and keep to the stones"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "flag": "guard",
+            "eq": 1
+          }
+        ]
+      },
+      "priority": 38,
+      "effects": [
+        {
+          "set": "stage",
+          "value": "commit"
+        }
+      ],
+      "text": "You step in behind the buttress and turn your back on the call, and you fix your eyes on the stone until the words are only noise. It is hard. The line goes on past you, slow and then less slow."
+    },
+    {
+      "id": "stance-shelter-slip",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "wall-stones",
+      "label": "Step in behind the buttress and turn your back to the call",
+      "aliases": [
+        "turn your back",
+        "keep to the stones",
+        "turn away from the call",
+        "shelter behind the buttress",
+        "cover your ears",
+        "ignore the call",
+        "step behind the buttress",
+        "turn your back to the call and keep to the stones"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "any": [
+              {
+                "flag": "guard",
+                "eq": 2
+              },
+              {
+                "flag": "guard",
+                "eq": 3
+              }
+            ]
+          }
+        ]
+      },
+      "priority": 38,
+      "effects": [
+        {
+          "if": {
+            "flag": "guard",
+            "eq": 3
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "set": "guard",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "set": "stage",
+          "value": "prepare"
+        }
+      ],
+      "text": "You step in behind the buttress and turn your back, and it is the wrong answer. There is no call to turn from, only a weight coming, and it takes you from behind. You will have to read it again."
+    },
+    {
+      "id": "stance-ward",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "passage-line",
+      "label": "Spend what you were lent to ward the passage",
+      "aliases": [
+        "ward the passage",
+        "ward the line",
+        "spend the gift",
+        "use sanctuary in the passage",
+        "call on sanctuary",
+        "invoke sanctuary",
+        "spend the gift to ward the passage"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "prepare"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "sanctuary"
+            }
+          }
+        ]
+      },
+      "priority": 45,
+      "confirm": "Spend what you were lent to ward the passage? It will be gone, and the one who lent it will take note.",
+      "effects": [
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "sanctuary"
+          }
+        },
+        {
+          "faction": {
+            "id": "host",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "set": "stage",
+          "value": "commit"
+        }
+      ],
+      "text": "You open your hand, and what you were lent answers. A pale light stands in the passage between you and the thing, thin as a pane of ice. It will do for one blow, whatever the blow is."
+    },
+    {
+      "id": "set-trap",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "chain-pin",
+      "label": "Ready the counterweight chain",
+      "aliases": [
+        "ready the chain",
+        "ready the counterweight",
+        "set the trap",
+        "work the pin loose",
+        "loosen the pin",
+        "prepare the weight"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "trap-ready"
+          },
+          {
+            "not": {
+              "flag": "trap"
+            }
+          }
+        ]
+      },
+      "priority": 30,
+      "effects": [
+        {
+          "set": "trap",
+          "value": "set"
+        }
+      ],
+      "text": "You work the iron pin loose in its seat at the stair head, so that a single pull will do it. The counterweight chain is ready to drop."
+    },
+    {
+      "id": "cut-chain",
+      "actor": "veteran",
+      "verb": "attack",
+      "target": "chain-pin",
+      "label": "Cut the counterweight chain almost through",
+      "aliases": [
+        "cut the chain",
+        "cut the chain almost through",
+        "score the chain",
+        "hack at the chain",
+        "weaken the chain",
+        "cut the counterweight"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "not": {
+              "flag": "trap-ready"
+            }
+          },
+          {
+            "not": {
+              "flag": "trap"
+            }
+          },
+          {
+            "has": {
+              "who": "veteran",
+              "item": "sword"
+            }
+          }
+        ]
+      },
+      "priority": 29,
+      "effects": [
+        {
+          "set": "trap",
+          "value": "set"
+        }
+      ],
+      "text": "You score the chain's last link beside the iron pin with the greatsword until a single pull on the pin would part it. The counterweight chain is ready to drop."
+    },
+    {
+      "id": "aren-spot",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "boy",
+      "label": "Shout to Aren to watch the crown",
+      "aliases": [
+        "have aren watch the band",
+        "ask aren to watch the crown",
+        "aren watches the band",
+        "aren spots its move",
+        "ask aren what it is about to do",
+        "shout to aren to watch the crown",
+        "tell aren to watch the crown",
+        "call to aren to watch the band"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "attr": {
+              "name": "wits",
+              "gte": 2
+            }
+          },
+          {
+            "not": {
+              "flag": "aren-helped"
+            }
+          },
+          {
+            "not": {
+              "flag": "aren-across"
+            }
+          }
+        ]
+      },
+      "priority": 20,
+      "effects": [
+        {
+          "set": "aren-helped"
+        },
+        {
+          "if": {
+            "flag": "guard",
+            "eq": 1
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "set": "guard",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "\"Aren!\" you shout over your shoulder. \"Watch the crown!\" Aren's voice comes back small and clear from the line: \"It brightens just before it moves! Watch the band!\" It does, and you do."
+    },
+    {
+      "id": "aren-rally",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "boy",
+      "label": "Tell Aren to keep the line moving",
+      "aliases": [
+        "have aren rally the line",
+        "ask aren to call the line on",
+        "aren calls the line on",
+        "aren hurries the line",
+        "ask aren to hurry them",
+        "tell aren to keep the line moving",
+        "tell aren to hurry the line",
+        "shout to aren to keep them moving"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "attr": {
+              "name": "heart",
+              "gte": 2
+            }
+          },
+          {
+            "not": {
+              "flag": "aren-helped"
+            }
+          },
+          {
+            "not": {
+              "flag": "aren-across"
+            }
+          }
+        ]
+      },
+      "priority": 20,
+      "effects": [
+        {
+          "set": "aren-helped"
+        },
+        {
+          "if": {
+            "flag": "guard",
+            "eq": 1
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "set": "guard",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "\"Aren! Keep them moving!\" Aren, unsteady and out of the fight, calls the line on in a voice as flat and steady as Liss's, and the line speeds. Shoes slap on the wet stone. The gap to the span closes."
+    },
+    {
+      "id": "aren-hold-line",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "boy",
+      "label": "Tell Aren to push the stragglers on from the back",
+      "aliases": [
+        "have aren hold the line",
+        "ask aren to push the line",
+        "aren shoulders the line",
+        "aren pushes from the rear",
+        "ask aren to hold the rear",
+        "tell aren to push the stragglers on",
+        "tell aren to push from the back",
+        "shout to aren to take the rear"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "attr": {
+              "name": "grit",
+              "gte": 2
+            }
+          },
+          {
+            "not": {
+              "flag": "aren-helped"
+            }
+          },
+          {
+            "not": {
+              "flag": "aren-across"
+            }
+          }
+        ]
+      },
+      "priority": 20,
+      "effects": [
+        {
+          "set": "aren-helped"
+        },
+        {
+          "if": {
+            "flag": "guard",
+            "eq": 1
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ],
+          "else": [
+            {
+              "set": "guard",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "\"Aren! Take the back of the line! Push the stragglers on!\" Aren puts {his} shoulder into the rear of the line and pushes, small and stubborn and still swaying, and the line goes on through the passage a little faster than it would have."
+    },
+    {
+      "id": "strike-crown",
+      "actor": "veteran",
+      "verb": "attack",
+      "target": "crown-band",
+      "label": "Strike the crown",
+      "aliases": [
+        "strike the crown",
+        "strike the band",
+        "break the seal",
+        "hit the crown",
+        "smash the crown",
+        "drive the pommel at the band"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "commit"
+          }
+        ]
+      },
+      "priority": 60,
+      "effects": [
+        {
+          "set": "seal",
+          "value": "cracked"
+        },
+        {
+          "set": "champion-wound",
+          "value": "crown-cracked"
+        },
+        {
+          "if": {
+            "flag": "band-known"
+          },
+          "then": [
+            {
+              "set": "seal",
+              "value": "shattered"
+            },
+            {
+              "set": "champion-wound",
+              "value": "crown-shattered"
+            }
+          ]
+        },
+        {
+          "give": {
+            "who": "boy",
+            "item": "stormglass-shard"
+          }
+        },
+        {
+          "set": "exit",
+          "value": "held"
+        },
+        {
+          "character": {
+            "id": "champion",
+            "status": "missing"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "corvan-last"
+            }
+          },
+          "then": [
+            {
+              "set": "corvan-last",
+              "value": "pursuit"
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "corvan-held-gate",
+            "kind": "hearsay",
+            "summary": "Corvan held the passage while the line crossed, and was last seen going back through the gatehouse."
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "give": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            },
+            {
+              "take": {
+                "who": "veteran",
+                "item": "veteran-cloak"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "old-bell"
+          }
+        },
+        {
+          "control": "boy"
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "separated"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "dace",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "old-bell"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "location": "old-bell"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "kept",
+                "quiet": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "broken",
+                "quiet": true
+              }
+            }
+          ]
+        },
+        {
+          "set": "dace-accused"
+        },
+        {
+          "phase": "aftermath"
+        }
+      ],
+      "text": "You step inside its reach and drive the pommel at the band. The glass rings like a struck bell, and a crack runs round the crown in a blue thread; a splinter of stormglass spins away along the flagstones toward the span. The Stormcrowned reels, and the last of the line crosses while it does.\n\nThen the passage fills with the Stormcrowned's followers, shapes coming down the wall in the green lightning, and the span groans. You go the only way you can: back through the stair head and down into the cistern. Behind you the span lets go and the cutting swallows it. The last you see of Aren is a small shape at the far end of the span, between Orrin and Wren, turning to look back. Then the dark takes you.",
+      "variants": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "champ-kind",
+                "eq": "commander"
+              },
+              {
+                "flag": "band-known"
+              }
+            ]
+          },
+          "text": "You step inside his reach and drive the pommel at the iron setting, at the place you were told to strike. The glass rings like a struck bell, and a crack runs round the crown in a blue thread.\n\nThe band bursts. Blue light spits across the stones and a splinter of stormglass spins away toward the span. The crowned captain staggers, blinded, and the whole passage seems to breathe out. The last of the line crosses while he reels.\n\nThen the pikes behind him surge forward through the green lightning, and the span groans under the rush. You go the only way you can: back through the stair head and down into the cistern. Behind you the span lets go and the cutting swallows it. The last you see of Aren is a small shape at the far end of the span, between Orrin and Wren, turning to look back. Then the dark takes you."
+        },
+        {
+          "when": {
+            "flag": "champ-kind",
+            "eq": "commander"
+          },
+          "text": "You step inside his reach and drive the pommel at the band. The glass rings like a struck bell, and a crack runs round the crown in a blue thread; a splinter of stormglass spins away along the flagstones toward the span. The crowned captain reels, and the last of the line crosses while he does.\n\nThen the pikes behind him surge forward through the green lightning, and the span groans under the rush. You go the only way you can: back through the stair head and down into the cistern. Behind you the span lets go and the cutting swallows it. The last you see of Aren is a small shape at the far end of the span, between Orrin and Wren, turning to look back. Then the dark takes you."
+        },
+        {
+          "when": {
+            "flag": "band-known"
+          },
+          "text": "You step inside its reach and drive the pommel at the iron setting, at the place you were told to strike. The glass rings like a struck bell, and a crack runs round the crown in a blue thread.\n\nThe band bursts. Blue light spits across the stones and a splinter of stormglass spins away toward the span. The thing staggers, blinded, and the whole passage seems to breathe out. The last of the line crosses while it reels.\n\nThen the passage fills with the Stormcrowned's followers, shapes coming down the wall in the green lightning, and the span groans. You go the only way you can: back through the stair head and down into the cistern. Behind you the span lets go and the cutting swallows it. The last you see of Aren is a small shape at the far end of the span, between Orrin and Wren, turning to look back. Then the dark takes you."
+        }
+      ]
+    },
+    {
+      "id": "wither-band",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "crown-band",
+      "label": "Put what you were lent to the iron setting on the crown",
+      "aliases": [
+        "wither the band",
+        "wither the crown",
+        "use wither on the crown",
+        "call on wither",
+        "invoke wither",
+        "rot the setting",
+        "call the gift on the band",
+        "use the gift on the band",
+        "put the gift to the iron setting"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "stage",
+            "eq": "commit"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "wither"
+            }
+          }
+        ]
+      },
+      "priority": 65,
+      "confirm": "Put what you were lent to the iron setting on the crown? It will be spent, and the one who lent it will take note.",
+      "effects": [
+        {
+          "set": "seal",
+          "value": "shattered"
+        },
+        {
+          "set": "champion-wound",
+          "value": "crown-shattered"
+        },
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "wither"
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "give": {
+            "who": "boy",
+            "item": "stormglass-shard"
+          }
+        },
+        {
+          "set": "exit",
+          "value": "held"
+        },
+        {
+          "character": {
+            "id": "champion",
+            "status": "missing"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "corvan-last"
+            }
+          },
+          "then": [
+            {
+              "set": "corvan-last",
+              "value": "pursuit"
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "corvan-held-gate",
+            "kind": "hearsay",
+            "summary": "Corvan held the passage while the line crossed, and was last seen going back through the gatehouse."
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "give": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            },
+            {
+              "take": {
+                "who": "veteran",
+                "item": "veteran-cloak"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "old-bell"
+          }
+        },
+        {
+          "control": "boy"
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "separated"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "dace",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "old-bell"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "location": "old-bell"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "kept",
+                "quiet": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "broken",
+                "quiet": true
+              }
+            }
+          ]
+        },
+        {
+          "set": "dace-accused"
+        },
+        {
+          "phase": "aftermath"
+        }
+      ],
+      "text": "You put your hand to the iron setting of the band. The setting dies: the iron greys and crumbles under your palm like old mortar. The glass, unsupported, slides, tilts and bursts on the flagstones, and a splinter of it spins away toward the span.\n\nBlue light spits across the stones. The thing staggers, blinded, and the whole passage seems to breathe out. The last of the line crosses while it reels.\n\nThen the passage fills with the Stormcrowned's followers, shapes coming down the wall in the green lightning, and the span groans. You go the only way you can: back through the stair head and down into the cistern. Behind you the span lets go and the cutting swallows it. The last you see of Aren is a small shape at the far end of the span, between Orrin and Wren, turning to look back. Then the dark takes you."
+    },
+    {
+      "id": "pull-pin",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "chain-pin",
+      "label": "Pull the pin",
+      "aliases": [
+        "pull the pin",
+        "pull the counterweight pin",
+        "drop the counterweight",
+        "drop the weight",
+        "release the weight",
+        "let the weight fall"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "flag": "trap",
+            "eq": "set"
+          },
+          {
+            "clock": {
+              "id": "line",
+              "lte": 2
+            }
+          }
+        ]
+      },
+      "priority": 70,
+      "effects": [
+        {
+          "set": "seal",
+          "value": "shattered"
+        },
+        {
+          "set": "champion-wound",
+          "value": "crown-shattered"
+        },
+        {
+          "give": {
+            "who": "boy",
+            "item": "stormglass-shard"
+          }
+        },
+        {
+          "set": "corvan-last",
+          "value": "collapse"
+        },
+        {
+          "set": "exit",
+          "value": "held"
+        },
+        {
+          "character": {
+            "id": "champion",
+            "status": "missing"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "corvan-last"
+            }
+          },
+          "then": [
+            {
+              "set": "corvan-last",
+              "value": "pursuit"
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "corvan-held-gate",
+            "kind": "hearsay",
+            "summary": "Corvan held the passage while the line crossed, and was last seen going back through the gatehouse."
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "give": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            },
+            {
+              "take": {
+                "who": "veteran",
+                "item": "veteran-cloak"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "old-bell"
+          }
+        },
+        {
+          "control": "boy"
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "separated"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "dace",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "old-bell"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "location": "old-bell"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "kept",
+                "quiet": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "broken",
+                "quiet": true
+              }
+            }
+          ]
+        },
+        {
+          "set": "dace-accused"
+        },
+        {
+          "phase": "aftermath"
+        }
+      ],
+      "text": "You wait for the last of the line to clear the planks, and pull the pin. The counterweight, released, goes down its shaft with a roar. The chain screams through the drum and the span drops its far end into the cutting. The Stormcrowned, caught under the falling weight, is lost in the dust, and out of the dust a splinter of blue glass spins away over the gap toward the far bank.\n\nWhen it clears there is no span, no passage, only a long black gap, and on the far side Aren, held fast between Orrin and Wren, a small figure against the green sky. You see {him} lift {his} hand. Then the roof comes down, and the dark takes you."
+    },
+    {
+      "id": "withdraw-passage",
+      "actor": "veteran",
+      "verb": "withdraw",
+      "target": "stair-retreat",
+      "label": "Break off and fall back down the cistern stair",
+      "aliases": [
+        "run away",
+        "flee",
+        "withdraw",
+        "retreat",
+        "break off",
+        "break off and fall back down the cistern stair",
+        "fall back down the stair",
+        "fall back down the cistern stair",
+        "pull back down the stair",
+        "back off down the stair",
+        "get out",
+        "leave the passage"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "suggest": true,
+      "priority": 35,
+      "when": {
+        "phase": "passage"
+      },
+      "confirm": "Break off from the Stormcrowned and fall back down the cistern stair? Leaving the narrow early leaves the line on the span without your shield, and if Aren has not crossed yet the lantern will be lost in the crush. Withdraw?",
+      "effects": [
+        {
+          "encounter": {
+            "id": "passage-champion",
+            "outcome": "flee",
+            "resolutionKind": "retreat",
+            "manner": [
+              "withdraw"
+            ]
+          }
+        },
+        {
+          "set": "exit",
+          "value": "breached"
+        },
+        {
+          "set": "champion-wound",
+          "value": "none"
+        },
+        {
+          "set": "seal",
+          "value": "whole"
+        },
+        {
+          "set": "corvan-last",
+          "value": "pursuit"
+        },
+        {
+          "set": "lost-line"
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "set": "lantern-lost"
+            },
+            {
+              "take": {
+                "who": "boy",
+                "item": "lantern"
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "separated"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "aren-across"
+            }
+          },
+          "then": [
+            {
+              "give": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            },
+            {
+              "take": {
+                "who": "veteran",
+                "item": "veteran-cloak"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "old-bell"
+          }
+        },
+        {
+          "control": "boy"
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "separated"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "old-bell",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "dace",
+            "location": "old-bell"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "old-bell"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "location": "old-bell"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "kept",
+                "quiet": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "promise": {
+                "id": "old-bell",
+                "by": "boy",
+                "to": "liss",
+                "summary": "Meet at the old bell. Bring the lantern.",
+                "status": "broken",
+                "quiet": true
+              }
+            }
+          ]
+        },
+        {
+          "set": "dace-accused"
+        },
+        {
+          "phase": "aftermath"
+        }
+      ],
+      "text": "You read the weight coming down the passage and break off before it closes. You catch the edge of your cloak as you turn and thrust it toward Orrin to wrap round Aren; Orrin drags Aren onto the planks in the sudden surge, and the lantern slips from {his} hand into the black cutting below. With the narrow left unheld, the line breaks across the span in confusion. You drop down the cistern stair head as the Stormcrowned's followers pour into the passage behind you, and the dark takes you.",
+      "variants": [
+        {
+          "when": {
+            "flag": "aren-across"
+          },
+          "text": "You read the weight coming down the passage and break off before it closes. Far out on the span you see Aren in your cloak turn back, and Orrin close an arm round {him} to draw {him} on across the planks. With the narrow left unheld, the tail of the line scatters across the span in confusion. You drop down the cistern stair head as the Stormcrowned's followers pour into the passage behind you, and the dark takes you."
+        }
+      ]
+    },
+    {
+      "id": "attack-too-early",
+      "actor": "veteran",
+      "verb": "attack",
+      "target": "crown-band",
+      "label": "Charge the crowned one",
+      "aliases": [
+        "attack the captain",
+        "attack the crowned one",
+        "attack it",
+        "attack",
+        "fight",
+        "fight it",
+        "charge it",
+        "charge the crowned one",
+        "hit it"
+      ],
+      "location": "gatehouse",
+      "once": false,
+      "suggest": false,
+      "priority": 0,
+      "when": {
+        "all": [
+          {
+            "phase": "passage"
+          },
+          {
+            "not": {
+              "flag": "stage",
+              "eq": "commit"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "flag": "stage",
+        "eq": "commit"
+      },
+      "blocked": "You cannot reach the crown yet. Read what the Stormcrowned is about to do, and take the matching stance first.",
+      "text": "You measure the distance and think better of it."
+    }
+  ],
+  "setup": [],
+  "locationVariants": [
+    {
+      "id": "gatehouse",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "passage"
+          },
+          "parts": [
+            {
+              "text": "The passage runs thirty paces from the stair head to the span, stone-roofed, and halfway along it pinches between two buttresses to the width of a cart: the narrow, where you stand, with the buttress stones deep enough to stand behind and wet flagstones at your back to give ground along. At the stair head a single iron pin holds the counterweight chain that runs along the wall to the drum: pull it and the weight drops, and the span with it. Behind the stair head the cistern steps drop away into the dark—you can break off and fall back down the stair at any moment, though leaving early leaves the line on the span without your shield."
+            },
+            {
+              "text": "Black grit hisses on the flagstones, and the lightning throws the buttresses' shadows across the floor from one side."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "aren-across"
+                      }
+                    ]
+                  },
+                  "text": "The line has passed you and moves on toward the span, Liss at the front carrying a baby. Out on the span a small shape in your cloak keeps turning to look back: Aren, across and not yet gone."
+                },
+                {
+                  "text": "The line goes by you toward the span, women, children, the old, Liss at the front carrying a baby, and a few paces back Aren is on {his} feet in it, unsteady, the lantern in {his} hand."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "below"
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 3
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 2
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 1
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "stage",
+                            "eq": "commit"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "The floor grate at the stair end of the passage has lifted, and a crowned figure has climbed through it, antlered, black iron running with water, the band at its brow spitting blue, the one steady light in all the green and silver, seated in an iron setting no thicker than a thumb. That setting is the crown's seal: break it and the crown breaks."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "above"
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 3
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 2
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 1
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "stage",
+                            "eq": "commit"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "A crowned figure has dropped onto the parapet over the stair end, antlered, black iron running with water, the band at its brow spitting blue, the one steady light in all the green and silver, seated in an iron setting no thicker than a thumb. That setting is the crown's seal: break it and the crown breaks."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "commander"
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 3
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 2
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "stage",
+                                "eq": "prepare"
+                              },
+                              {
+                                "flag": "guard",
+                                "eq": 1
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "stage",
+                            "eq": "commit"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "The Stormcrowned stands at the stair end of the passage as a crowned captain with a dozen pikes behind him, antlered, black iron running with water, the band at his brow spitting blue, the one steady light in all the green and silver, seated in an iron setting no thicker than a thumb. That setting is the crown's seal: break it and the crown breaks. \"Surrender the span,\" he says, \"or serve. The line is mine either way.\""
+                },
+                {
+                  "text": "The Stormcrowned stands at the stair end of the passage as a crowned captain with a dozen pikes behind him, antlered, black iron running with water, the band at his brow spitting blue, the one steady light in all the green and silver, seated in an iron setting no thicker than a thumb. That setting is the crown's seal: break it and the crown breaks. \"Surrender the span,\" he says, \"or serve. The line is mine either way.\""
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "below"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 3
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "It lowers its shoulder and comes on, pressing straight down the passage, and the floor shivers under its tread. The thunder comes up through your boots with every step."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "below"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 2
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "It reaches: an arm draws back to span the passage wall to wall, the grit streaming off the iron in the lightning, and the counterweight chain hums along the wall."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "below"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "It calls: the crown brightens, and a sound that is not quite a sound comes with it, and the line's footsteps slow and turn toward it. The blue spreads across the wet stone."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "below"
+                      },
+                      {
+                        "flag": "stage",
+                        "eq": "commit"
+                      }
+                    ]
+                  },
+                  "text": "It has overreached, lunging past its own guard with an arm stretched across the gap, and for one breath its side lies open. The crown is within a sword's length, and the iron setting is bare to the blow."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "above"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 3
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "It gathers on the parapet, weight forward, pressing down on the stone to drop, and the lightning shows every claw of it."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "above"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 2
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "It reaches: a long arm unfolds over the parapet, fingers hooked to sweep the span, and the rain, gone to grit, streams off the iron."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "above"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "It calls: the crown flares, and faces in the line lift toward the parapet, and the footsteps slow. The blue spreads across the wet stone."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "above"
+                      },
+                      {
+                        "flag": "stage",
+                        "eq": "commit"
+                      }
+                    ]
+                  },
+                  "text": "It has overreached, dropping from the parapet past its own guard to land on one knee, and for one breath its side lies open. The crown is within a sword's length, and the iron setting is bare to the blow."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "commander"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 3
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "The pikes come down level, shoulder to shoulder, pressing down the passage, and the thunder comes up through your boots in time with their tread."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "commander"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 2
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "His sword arm opens wide, the flat of a great blade, reaching to sweep the passage wall to wall, and the lightning runs down the steel."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "commander"
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "stage",
+                            "eq": "prepare"
+                          },
+                          {
+                            "flag": "guard",
+                            "eq": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "He raises the crowned hand and calls again: \"Surrender or serve.\" The crown flares, and men at the stair end look to him, and the line's footsteps slow."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "passage"
+                      },
+                      {
+                        "flag": "champ-kind",
+                        "eq": "commander"
+                      },
+                      {
+                        "flag": "stage",
+                        "eq": "commit"
+                      }
+                    ]
+                  },
+                  "text": "He has overreached, striding on past his own guard with the sword arm swung wide, and for one breath his side lies open. The crown is within a sword's length, and the iron setting is bare to the blow."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": []
+    }
+  ]
+}

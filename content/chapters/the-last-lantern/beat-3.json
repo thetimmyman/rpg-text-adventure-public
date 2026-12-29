@@ -1,0 +1,928 @@
+{
+  "phases": [
+    {
+      "id": "storm",
+      "title": "The storm",
+      "control": "boy",
+      "intro": "You have one foot on the flagstones when the thunder comes, and it comes through your boots first: a long shiver in the stone, felt before it is heard. Then the storm climbs the valley against the wind, and every awning in the courtyard bellies toward it. One flash, green and silver, lights the whole yard from a single side.\n\nThe light goes thick, like a held breath. The rain that follows is warm and then cold and then not rain at all: black grit that hisses where it lands. The market fires go out stall by stall, and only the spilled lamp-oil keeps burning, small and stubborn on the ground.\n\nShapes come down the east wall. They do not climb. They descend, the way a wet cloth slides down glass. The market folk run, and the crowd is a river looking for a door. The lantern in your hands has never felt so small. Wren grips your sleeve.",
+      "objective": [
+        {
+          "text": "Look after the people in the courtyard until Corvan reaches you."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "not": {
+              "flag": "storm-help"
+            }
+          },
+          "text": "Wave the people into the workshop, then shout for Corvan."
+        },
+        {
+          "text": "Shout for Corvan."
+        }
+      ],
+      "clock": {
+        "id": "breaking",
+        "label": "The courtyard is giving way",
+        "start": 3,
+        "warnings": [
+          {
+            "at": 2,
+            "text": "The grit comes down thicker, and the shapes on the east wall are lower than they were. A shutter tears off its hinge and skids across the yard."
+          },
+          {
+            "at": 1,
+            "text": "Something heavy hits the gate arch. Dust and grit sift down from the keystone."
+          }
+        ],
+        "onZero": [
+          {
+            "character": {
+              "id": "hobb",
+              "status": "wounded",
+              "location": "courtyard"
+            }
+          },
+          {
+            "character": {
+              "id": "watchman",
+              "location": "courtyard",
+              "status": "wounded"
+            }
+          },
+          {
+            "learn": {
+              "who": "boy",
+              "fact": "hobb-shattered",
+              "kind": "witnessed",
+              "summary": "Hobb's halberd broke across the first blow."
+            }
+          },
+          {
+            "learn": {
+              "who": "veteran",
+              "fact": "hobb-shattered",
+              "kind": "witnessed",
+              "summary": "Hobb's halberd broke across the first blow."
+            }
+          },
+          {
+            "character": {
+              "id": "wren",
+              "location": "courtyard"
+            }
+          },
+          {
+            "character": {
+              "id": "liss",
+              "location": "courtyard"
+            }
+          },
+          {
+            "character": {
+              "id": "lower-ward",
+              "location": "courtyard"
+            }
+          },
+          {
+            "place": {
+              "who": "veteran",
+              "location": "courtyard"
+            }
+          },
+          {
+            "place": {
+              "who": "boy",
+              "location": "courtyard"
+            }
+          },
+          {
+            "set": "aren-out"
+          },
+          {
+            "character": {
+              "id": "orrin",
+              "location": "courtyard"
+            }
+          },
+          {
+            "control": "veteran"
+          },
+          {
+            "phase": "gate"
+          }
+        ],
+        "zeroText": "Something huge strikes the gate arch from outside, with a sound like a bell with the tongue torn out. Hobb's halberd takes the blow across the haft and breaks in three pieces. Over the noise Corvan is shouting your name from across the yard. The gate leaf comes down on its hinge, the arch gives, and a lump of facing stone the size of a loaf comes off the keystone in a shower of grit. You turn toward Corvan's voice. The stone finds the side of your head. The noise goes out like a lamp, and the dark closes in. Wren's hand is still on your sleeve as you fall."
+      },
+      "atmosphere": "Black grit hisses on stone and puts out every ordinary fire; thunder is felt in the flagstones before it is heard; green and silver lightning lights the yard from one side; the wind blows the other way from the storm.",
+      "wait": [
+        {
+          "when": {
+            "clock": {
+              "id": "breaking",
+              "lte": 1
+            }
+          },
+          "text": "You hold still, and so does the yard, for one held breath. The grit stops hissing. The wind drops. Somewhere beyond the gate arch, something very large draws back to strike."
+        },
+        {
+          "when": {
+            "clock": {
+              "id": "breaking",
+              "lte": 2
+            }
+          },
+          "text": "You wait, and the storm does not. The thunder comes up through your boots again, longer this time, and in the next flash the shapes on the east wall are close enough to count."
+        },
+        {
+          "text": "You stand a moment in the black grit. It hisses on the flagstones and on your sleeves, and it snuffs the last of the market fires one by one. Lightning shows the whole yard from one side and takes it away again."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "market-fires",
+      "name": "the market fires",
+      "location": "courtyard",
+      "aliases": [
+        "market fires",
+        "fires",
+        "cookfires",
+        "the fires",
+        "dead fires",
+        "smoke"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The fires go out one stall at a time, as if someone were walking down the row and pinching each wick. Smoke goes up, and the grit smothers the embers. Only the spilled lamp-oil still burns, in small blue-edged puddles that the grit cannot put out."
+        },
+        {
+          "text": "Cookfires under the awnings, and the smell of onions and lamp oil and woodsmoke. Two carts of lamp oil stand by the arch, waiting for the evening lighting."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "east-wall",
+      "name": "the east wall",
+      "location": "courtyard",
+      "aliases": [
+        "east wall",
+        "wall",
+        "shapes",
+        "shapes on the wall",
+        "silhouettes",
+        "the wall"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The east wall is a slope of shadow, and the shadow is moving. Shapes come down it one over another, slow and glistening. They go down the stones and into the courtyard, and where they have been the grit lies thicker. Each flash shows more of them."
+        },
+        {
+          "text": "The east wall, with the old bell somewhere beyond it. Swallows nest under the coping, and the last of the light is on the top stones."
+        }
+      ],
+      "when": {
+        "phase": [
+          "among-friends",
+          "lantern",
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "hobb-line",
+      "name": "Hobb at the arch",
+      "location": "courtyard",
+      "aliases": [
+        "hobb at the arch",
+        "sergeant at the arch",
+        "the halberd",
+        "halberd",
+        "hobbs halberd"
+      ],
+      "descriptions": [
+        {
+          "text": "Hobb stands under the gate arch, halberd levelled across the opening and boots planted, as on every night for twenty years. His eyes are not on you. They are on the east wall, and on what is coming down it."
+        }
+      ],
+      "when": {
+        "phase": "storm"
+      }
+    },
+    {
+      "id": "tower-figure",
+      "name": "the tall figure on the gate tower",
+      "location": "courtyard",
+      "aliases": [
+        "figure on the tower",
+        "figure on the gate tower",
+        "tall figure",
+        "figure on the gate",
+        "tower figure",
+        "watcher on the tower",
+        "the figure on the tower",
+        "tall figure on the gate tower"
+      ],
+      "descriptions": [
+        {
+          "text": "A tall figure stands very still on the gate tower. The grit does not touch its coat, and the wind does not stir it. It looks down on the courtyard the way a clerk runs an eye down a ledger. It is not a person, and it does not pretend to be."
+        }
+      ],
+      "when": {
+        "phase": "storm"
+      }
+    },
+    {
+      "id": "fire-figure",
+      "name": "the thin figure by the dead fire",
+      "location": "courtyard",
+      "aliases": [
+        "figure at the fire",
+        "figure by the fire",
+        "kneeling figure",
+        "figure at the ash",
+        "fire figure",
+        "figure in the ash",
+        "the figure at the fire",
+        "thin figure",
+        "thin figure by the dead fire"
+      ],
+      "descriptions": [
+        {
+          "text": "A thin figure kneels by a dead fire, head bent the way a clerk bends over a column. The ash does not touch its coat. It is not a person either. Dace, from the family cart, stands a few paces off clutching a cart wheel and staring at it."
+        }
+      ],
+      "when": {
+        "phase": "storm"
+      }
+    },
+    {
+      "id": "market-child",
+      "name": "the child in the apron",
+      "location": "courtyard",
+      "aliases": [
+        "child",
+        "small child",
+        "lost child",
+        "child in the apron",
+        "little child",
+        "kid"
+      ],
+      "descriptions": [
+        {
+          "text": "A small child in a market apron stands alone in the ash with a wooden spoon in one fist, too frightened to cry."
+        }
+      ],
+      "when": {
+        "phase": "storm"
+      }
+    },
+    {
+      "id": "workshop-door",
+      "name": "the heavy door",
+      "location": "courtyard",
+      "aliases": [
+        "heavy door",
+        "door",
+        "oak door",
+        "doors",
+        "doorway"
+      ],
+      "descriptions": [
+        {
+          "text": "The workshop's heavy door is the only one in the courtyard wide enough for a crowd, and it opens inward. Everyone is running for it at once."
+        }
+      ],
+      "when": {
+        "phase": "storm"
+      }
+    }
+  ],
+  "affordances": [
+    {
+      "id": "examine:tower-figure",
+      "actor": "boy",
+      "verb": "examine",
+      "target": "tower-figure",
+      "label": "Look at the tall figure on the gate tower",
+      "aliases": [
+        "look at the figure on the tower",
+        "examine the tall figure",
+        "study the figure on the tower",
+        "watch the figure on the gate tower"
+      ],
+      "location": "courtyard",
+      "when": {
+        "phase": "storm"
+      },
+      "priority": -2,
+      "once": false,
+      "free": true,
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "figure-tower",
+            "kind": "witnessed",
+            "summary": "A tall figure stood very still on the gate tower, and the wind did not touch its coat."
+          }
+        }
+      ],
+      "text": "$feature"
+    },
+    {
+      "id": "examine:fire-figure",
+      "actor": "boy",
+      "verb": "examine",
+      "target": "fire-figure",
+      "label": "Look at the thin figure by the dead fire",
+      "aliases": [
+        "look at the figure at the fire",
+        "examine the kneeling figure",
+        "study the figure by the fire",
+        "watch the figure at the ash"
+      ],
+      "location": "courtyard",
+      "when": {
+        "phase": "storm"
+      },
+      "priority": -2,
+      "once": false,
+      "free": true,
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "figure-fire",
+            "kind": "witnessed",
+            "summary": "A thin figure knelt very still by a dead fire, and the ash did not touch its coat."
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "dace-at-fire",
+            "kind": "witnessed",
+            "summary": "Dace was standing a few paces from the figure at the dead fire when the fires went out."
+          }
+        }
+      ],
+      "text": "$feature"
+    },
+    {
+      "id": "wave-folk-in",
+      "actor": "boy",
+      "verb": "lead",
+      "target": "lower-ward",
+      "label": "Wave the people into the workshop",
+      "aliases": [
+        "wave everyone into the workshop",
+        "wave the people into the workshop",
+        "lead the people to the workshop",
+        "send everyone into the workshop",
+        "guide the crowd to the workshop",
+        "get everyone inside"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "not": {
+              "flag": "storm-help"
+            }
+          }
+        ]
+      },
+      "priority": 20,
+      "npc": "lower-ward",
+      "effects": [
+        {
+          "set": "storm-help",
+          "value": "waved"
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "workshop"
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "folk-sheltered",
+            "kind": "witnessed",
+            "summary": "Aren waved the people of the lower ward into the workshop, out of the courtyard."
+          }
+        }
+      ],
+      "text": "\"The workshop! In here!\" You hold the lantern over your head and wave it like a flag, and the river of people finds the door and pours through it."
+    },
+    {
+      "id": "grit-hold-door",
+      "actor": "boy",
+      "verb": "use",
+      "target": "workshop-door",
+      "label": "Hold the door while they pass",
+      "aliases": [
+        "hold the door",
+        "hold the door open",
+        "brace the door",
+        "hold the door against the crowd",
+        "put my back to the door",
+        "keep the door from slamming"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "attr": {
+              "name": "grit",
+              "gte": 2
+            }
+          },
+          {
+            "not": {
+              "flag": "storm-help"
+            }
+          }
+        ]
+      },
+      "priority": 18,
+      "npc": "lower-ward",
+      "effects": [
+        {
+          "set": "storm-help",
+          "value": "held"
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "workshop"
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "folk-sheltered",
+            "kind": "witnessed",
+            "summary": "Aren held the workshop door while the people of the lower ward went through, and nobody was trampled."
+          }
+        }
+      ],
+      "check": {
+        "label": "Hold the door against the crowd",
+        "modifier": 0,
+        "attr": "grit",
+        "dc": 8,
+        "failText": "The door swings wide under the press and people spill in anyway, scraped and shouting, but whole.",
+        "failEffects": [
+          {
+            "set": "storm-help",
+            "value": "waved"
+          },
+          {
+            "character": {
+              "id": "lower-ward",
+              "location": "workshop"
+            }
+          },
+          {
+            "learn": {
+              "who": "boy",
+              "fact": "folk-sheltered",
+              "kind": "witnessed",
+              "summary": "The people of the lower ward spilled through the workshop door, scraped but whole."
+            }
+          }
+        ]
+      },
+      "text": "You put your back to the heavy door and your boots to the flagstones and hold it. The crowd goes through in a line instead of a crush, and nobody is trampled."
+    },
+    {
+      "id": "heart-carry-child",
+      "actor": "boy",
+      "verb": "comfort",
+      "target": "market-child",
+      "label": "Pick up the child in the apron",
+      "aliases": [
+        "pick up the child",
+        "carry the child",
+        "lift the child",
+        "comfort the child",
+        "take the child by the hand",
+        "pick up the little child"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "attr": {
+              "name": "heart",
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "priority": 16,
+      "npc": "lower-ward",
+      "effects": [
+        {
+          "set": "carried-child"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "child-carried",
+            "kind": "witnessed",
+            "summary": "Aren picked up a lost child in a market apron and carried the child out of the ash."
+          }
+        }
+      ],
+      "text": "You scoop the child up onto your hip, spoon and all. The child is heavier than a lantern and holds on harder. You walk, and halfway to the door a woman in a flour apron meets you, sobbing, and takes the child out of your arms."
+    },
+    {
+      "id": "nimble-rail-lookout",
+      "actor": "boy",
+      "verb": "use",
+      "target": "awning-rail",
+      "label": "Climb the awning rail for a look",
+      "aliases": [
+        "climb the awning rail",
+        "climb the rail for a look",
+        "go up the awning pole",
+        "get up on the rail",
+        "climb the awning",
+        "look from the awning rail"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "attr": {
+              "name": "nimbleness",
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "priority": 14,
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "tower-writes",
+            "kind": "witnessed",
+            "summary": "The figure on the tower writes in the air with one finger."
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "fire-writes",
+            "kind": "witnessed",
+            "summary": "The figure at the fire writes in the ash with one finger."
+          }
+        }
+      ],
+      "text": "You go up the awning pole like a cat. From the rail the whole courtyard lies open below you.\n\nOn the gate tower, a tall figure writes in the air with one finger. Beside a dead fire, another kneels and writes in the ash with one finger. Neither looks at you. Both seem to be keeping a tally."
+    },
+    {
+      "id": "wits-count-shapes",
+      "actor": "boy",
+      "verb": "examine",
+      "target": "east-wall",
+      "label": "Count what is coming down the wall",
+      "aliases": [
+        "count the shapes",
+        "count what is coming down the wall",
+        "study how the shapes come in",
+        "work out where they come from",
+        "watch where the shapes come from",
+        "count the shapes on the east wall"
+      ],
+      "location": "courtyard",
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "attr": {
+              "name": "wits",
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "priority": 3,
+      "once": true,
+      "free": true,
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "descent-east-only",
+            "kind": "private",
+            "summary": "Everything that came into the courtyard came down the east wall, and nothing climbed or crossed the others."
+          }
+        }
+      ],
+      "text": "You count what is coming down the wall, and what is not. Everything comes down the east wall. Nothing climbs the others, and nothing comes over the top."
+    },
+    {
+      "id": "shelter-wren",
+      "actor": "boy",
+      "verb": "comfort",
+      "target": "wren",
+      "label": "Shelter Wren",
+      "aliases": [
+        "shelter wren",
+        "comfort wren",
+        "pull wren close",
+        "protect wren",
+        "hold wren",
+        "reassure wren"
+      ],
+      "location": "courtyard",
+      "when": {
+        "phase": "storm"
+      },
+      "priority": 12,
+      "npc": "wren",
+      "effects": [
+        {
+          "if": {
+            "flag": "account",
+            "eq": "blamed"
+          },
+          "then": [
+            {
+              "set": "wren-turned"
+            }
+          ],
+          "else": [
+            {
+              "set": "wren-covered"
+            }
+          ]
+        }
+      ],
+      "text": "You pull Wren in against the stall, under the lantern, and for a breath the two of you are the only things in the world. Wren grips your sleeve harder and does not let go.",
+      "variants": [
+        {
+          "when": {
+            "flag": "account",
+            "eq": "blamed"
+          },
+          "text": "You reach for Wren, and Wren takes one step away, and stays there, close enough to hear and not close enough to touch. You said what you said in the workshop. Wren heard it."
+        }
+      ]
+    },
+    {
+      "id": "call-for-corvan",
+      "actor": "boy",
+      "verb": "ask",
+      "target": "veteran",
+      "label": "Shout for Corvan",
+      "aliases": [
+        "shout for corvan",
+        "call for corvan",
+        "call corvan",
+        "yell for corvan",
+        "shout corvan's name",
+        "shout for the veteran"
+      ],
+      "location": "any",
+      "when": {
+        "phase": "storm"
+      },
+      "priority": 100,
+      "npc": "veteran",
+      "effects": [
+        {
+          "character": {
+            "id": "hobb",
+            "status": "wounded",
+            "location": "courtyard"
+          }
+        },
+        {
+          "character": {
+            "id": "watchman",
+            "location": "courtyard",
+            "status": "wounded"
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "hobb-shattered",
+            "kind": "witnessed",
+            "summary": "Hobb's halberd broke across the first blow."
+          }
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "hobb-shattered",
+            "kind": "witnessed",
+            "summary": "Hobb's halberd broke across the first blow."
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "courtyard"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "courtyard"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "location": "courtyard"
+          }
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "courtyard"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "courtyard"
+          }
+        },
+        {
+          "set": "aren-out"
+        },
+        {
+          "character": {
+            "id": "orrin",
+            "location": "courtyard"
+          }
+        },
+        {
+          "control": "veteran"
+        },
+        {
+          "phase": "gate"
+        }
+      ],
+      "text": "You shout Corvan's name into the grit and the noise, as loud as your lungs will go. Across the yard, through the smoke, an answer comes: \"Aren! Stay down!\" Boots pound the flagstones. Corvan is running for you.\n\nCorvan is not fast enough. Something huge strikes the gate arch from outside, and Hobb's halberd breaks across the haft in three pieces. The sound is a bell with the tongue torn out. The gate leaf comes down on its hinge, the arch gives, and a lump of facing stone the size of a loaf comes off the keystone in a shower of grit. You turn toward Corvan's voice. The stone finds the side of your head. The noise goes out like a lamp, and the dark closes in.",
+      "variants": [
+        {
+          "when": {
+            "not": {
+              "at": "courtyard"
+            }
+          },
+          "text": "You shout Corvan's name up the stair and through the door, as loud as your lungs will go. From the courtyard, over the noise, an answer comes: \"Aren! Stay down!\" You run out into the grit toward the voice, and Corvan runs toward you.\n\nNeither of you is fast enough. Something huge strikes the gate arch from outside, and Hobb's halberd breaks across the haft in three pieces. The sound is a bell with the tongue torn out. The gate leaf comes down on its hinge, the arch gives, and a lump of facing stone the size of a loaf comes off the keystone in a shower of grit. You turn toward Corvan's voice. The stone finds the side of your head. The noise goes out like a lamp, and the dark closes in."
+        }
+      ]
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "courtyard",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "parts": [
+            {
+              "text": "Grit lies thick on the flagstones, and the awnings hang in rags from their rail."
+            },
+            {
+              "text": "Hobb stands under the gate arch, halberd levelled across the opening and boots planted. Corvan stands up from the cistern kerb, cloak gathered in one fist, eyes on the east wall."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "storm-help"
+                  },
+                  "text": "The crowd has gone, and the heavy workshop door stands open on the packed dark inside."
+                },
+                {
+                  "text": "The crowd surges for the heavy workshop door."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "carried-child"
+                  },
+                  "text": "The child in the apron is gone from the ash. A woman in a flour apron holds the child close, the wooden spoon waving over her shoulder."
+                },
+                {
+                  "text": "A small child in a market apron stands alone in the ash, a wooden spoon in one fist."
+                }
+              ]
+            },
+            {
+              "text": "On the gate tower a tall figure stands very still, untouched by the grit. By a dead fire a thin figure kneels, and Dace, from the family cart, stands a few paces off clutching a cart wheel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "descriptions": [
+        {
+          "when": {
+            "all": [
+              {
+                "phase": "storm"
+              },
+              {
+                "not": {
+                  "flag": "storm-help"
+                }
+              }
+            ]
+          },
+          "text": "The workshop is shuttered and dim, the lamps pinched out, the floor hatch standing open on a square of cold dark.\n\nLiss stands at the bench with a hand on the shutter bar.\n\nGrit hisses against the shutters, and each roll of thunder comes up through the floor.\n\nOutside the door the crowd is a roar."
+        },
+        {
+          "when": {
+            "phase": [
+              "storm",
+              "gate",
+              "waykeeper",
+              "crossing",
+              "passage"
+            ]
+          },
+          "text": "The workshop is shuttered and dim, the lamps pinched out, the floor hatch standing open on a square of cold dark.\n\nPeople sit shoulder to shoulder on the floor and against the bench.\n\nGrit hisses against the shutters, and each roll of thunder comes up through the floor.\n\nThe smell of lamp oil is still here, and under it the smell of fear."
+        },
+        {
+          "when": {
+            "phase": "aftermath"
+          },
+          "text": "The workshop is shuttered and dim, the lamps pinched out, the floor hatch standing open on a square of cold dark.\n\nPeople sit shoulder to shoulder on the floor and against the bench.\n\nThe smell of lamp oil is still here, and under it the smell of fear."
+        }
+      ]
+    },
+    {
+      "id": "cistern",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The water in the cistern has risen a hand's breadth up the walls and is not still any more. It moves in slow rings, as if something under it were breathing. Overhead the storm is a roar in the stone, and black runoff trickles down the wall in thin lines. The iron ladder and the stone stair are wet to the third step."
+        }
+      ]
+    },
+    {
+      "id": "gatehouse",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "The gatehouse is shaking. Dust sifts from the ceiling with each blow on the arch below, grit hisses against the shutters, and the counterweight swings on its chain with no hand on the wheel. The stair down to the cistern is the only quiet place in the room."
+        }
+      ]
+    }
+  ]
+}

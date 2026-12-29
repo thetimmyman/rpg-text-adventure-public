@@ -1,0 +1,675 @@
+{
+  "phases": [
+    {
+      "id": "crossing",
+      "title": "The Broken Crossing",
+      "control": "boy",
+      "intro": "Highland meltwater drums under Ashford Bridge beside the weathered ferry chain still slung from three winters past. Mara Vell measures her stacked oak at the bridgehead, Maren watches the sluice from her low meadow, and the Brass Waykeeper bars the central pier until the span is proved safe.",
+      "objective": [
+        { "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "braced" } }, "text": "Present the braced span and survey record to the Brass Waykeeper on the Central Pier." },
+        { "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "stilled" } }, "text": "Cross the Central Pier past the Brass Waykeeper." },
+        { "text": "Find a safe way across Ashford Bridge without trapping the valley—by craft, cooperation, ridge footing, or lawful measure." }
+      ],
+      "stagedHints": [
+        { "stage": "observation_cue", "when": { "not": { "flag": "seen:culvert-vault" } }, "text": "Hold your lantern low beneath the Broken Arch, inspect the Overlook cart wreckage, or ask Maren in the Low Meadow what the old builders left beneath the span." },
+        { "stage": "relevant_rule", "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "surging" } }, "text": "Clearing the jammed Upstream Weir into the retention basin relieves pressure on the pier while keeping Maren's meadow dry." },
+        { "stage": "suggested_experiment", "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "cracked" } }, "text": "Seat any load-bearing support—Mara's seasoned oak, the culvert screw-jack, or the salvaged wagon axle-beam—under the cracked arch, or trace the flood-marks ridge from the Overlook." },
+        { "stage": "explicit_help", "text": "Speak with the Brass Waykeeper on the Central Pier to certify passage peacefully, or test lawful measure in an agreed duel." }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "culvert-vault",
+      "name": "the sunken culvert vault",
+      "location": "broken-arch",
+      "aliases": ["culvert", "vault", "recess", "sunken culvert"],
+      "hidden": true,
+      "properties": ["anchored"],
+      "descriptions": [
+        {
+          "text": "A dry masonry inspection vault tucked under the arch rib, housing an old greased bronze screw-jack beside chalked maintenance marks."
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "inspect-arch-underside",
+      "verb": "examine",
+      "target": "broken arch",
+      "label": "Sweep your lantern beneath the Broken Arch",
+      "location": "broken-arch",
+      "when": { "phase": "crossing" },
+      "free": true,
+      "priority": 90,
+      "effects": [
+        { "reveal": "culvert-vault" },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "arch-culvert-found",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "corroborated": true,
+            "summary": "Aren spotted a dry inspection vault beneath the Broken Arch rib."
+          }
+        }
+      ],
+      "text": "Holding the road lantern low beneath the dripping rib reveals a dry masonry inspection vault tucked out of sight below the arch."
+    },
+    {
+      "id": "take-culvert-jack",
+      "verb": "take",
+      "target": "screw-jack",
+      "label": "Haul out the bronze culvert screw-jack",
+      "location": "broken-arch",
+      "hidden": true,
+      "revealedBy": "seen:culvert-vault",
+      "when": { "all": [{ "phase": "crossing" }, { "flag": "seen:culvert-vault" }] },
+      "priority": 88,
+      "effects": [
+        { "give": { "who": "boy", "item": "screw-jack" } },
+        { "event": { "summary": "Aren retrieved a load-bearing bronze screw-jack from the hidden culvert vault.", "location": "broken-arch", "pivotal": false } }
+      ],
+      "text": "With your rope and hook you haul the greased bronze screw-jack up from the dry masonry vault—solid, unrusted, and built for bridge weight."
+    },
+    {
+      "id": "salvage-wagon-beam",
+      "verb": "take",
+      "target": "wagon-beam",
+      "label": "Salvage the abandoned wagon axle-beam on the Overlook",
+      "location": "overlook",
+      "when": { "phase": "crossing" },
+      "priority": 72,
+      "effects": [
+        { "give": { "who": "boy", "item": "wagon-beam" } },
+        { "event": { "summary": "Aren salvaged an iron-bound wagon axle-beam from the switchback wreckage.", "location": "overlook", "pivotal": false } }
+      ],
+      "text": "You lever the iron-bound axle-beam free of the rotted cart frame—scarred by rain, yet sound enough to carry arch stone without touching Mara's private stock."
+    },
+    {
+      "id": "ask-maren-drainage",
+      "verb": "ask",
+      "target": "maren",
+      "npc": "maren",
+      "label": "Ask Maren about the weir and the old bridge records",
+      "location": "meadow",
+      "when": { "phase": "crossing" },
+      "priority": 85,
+      "effects": [
+        { "give": { "who": "boy", "item": "survey-ledger" } },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "maren-culvert-hearsay",
+            "kind": "hearsay",
+            "source": "maren",
+            "certainty": "likely",
+            "corroborated": false,
+            "summary": "Maren says old bridge builders left a maintenance jack under the near arch, and warns that opening the spill gate floods her meadow."
+          }
+        },
+        {
+          "promise": {
+            "id": "ashford:protect-maren-claim",
+            "by": "boy",
+            "to": "maren",
+            "summary": "Keep Maren's meadow water-right unamended in the crossing record.",
+            "status": "made"
+          }
+        },
+        {
+          "obligation": {
+            "id": "ob:maren-water-right",
+            "debtor": "boy",
+            "creditor": "maren",
+            "summary": "Deliver Maren's water-right entry unamended.",
+            "status": "open",
+            "promiseId": "ashford:protect-maren-claim"
+          }
+        }
+      ],
+      "text": "Maren unwraps her oilcloth ledger and hands it into your keeping. \"Builders left a bronze jack under the near arch rib years back,\" she says. \"And hear me: crank the emergency spill gate and my whole meadow goes under. Give me your word you will keep my water-right entry clean when the wardens check it.\" You give her your word."
+    },
+    {
+      "id": "warn-maren-evacuate",
+      "verb": "protect",
+      "target": "maren",
+      "npc": "maren",
+      "label": "Warn Maren to move to high ground before touching the sluice",
+      "location": "meadow",
+      "when": { "all": [{ "phase": "crossing" }, { "not": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "flooded" } } }] },
+      "priority": 70,
+      "effects": [
+        { "set": "maren-warned", "value": true },
+        { "character": { "id": "maren", "status": "safe", "disposition": 1 } },
+        { "relation": { "who": "maren", "trust": 2, "respect": 1 } },
+        { "deed": { "kind": "mercy", "summary": "Warned Maren of the Ferry House before touching the upstream weir." } },
+        {
+          "learn": {
+            "who": "maren",
+            "fact": "aren-warned-meadow",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "corroborated": true,
+            "summary": "Aren came down in the rain to warn Maren onto high ground before working the sluice."
+          }
+        }
+      ],
+      "text": "Maren nods once, sharply, and begins leading her goats and dry ledger box up onto the high stone stile. \"Thank you for speaking plain before pulling iron.\""
+    },
+    {
+      "id": "help-mara-bench",
+      "verb": "help",
+      "target": "mara",
+      "npc": "mara",
+      "label": "Help Mara square her repair bench and ask for seasoned oak",
+      "location": "bridgehead",
+      "when": { "all": [{ "phase": "crossing" }, { "not": { "flag": "mara-refused" } }] },
+      "priority": 82,
+      "effects": [
+        { "set": "cleared:bench-pins", "value": true },
+        { "project": { "who": "mara", "id": "mara-bridgehead-bench", "setStage": 1, "blockedBy": null } },
+        { "communityProject": { "id": "ashford-crossing-restoration", "settlementId": "ashford", "setStage": 1, "status": "active" } },
+        { "settlement": { "id": "ashford", "facility": { "id": "bench", "name": "Mara's Joinery Bench", "status": "partial", "note": "Trestles squared and pegged." } } },
+        { "give": { "who": "boy", "item": "oak-timber" } },
+        { "owner": { "target": "oak-timber", "party": "boy" } },
+        { "ability": { "who": "boy", "id": "read-the-strain", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1, "learnedFrom": "mara" } },
+        { "character": { "id": "mara", "disposition": 2 } },
+        { "relation": { "who": "mara", "trust": 2, "respect": 2 } },
+        { "reputation": { "region": "ashford", "delta": 1, "addTag": "helped-bench" } },
+        {
+          "learn": {
+            "who": "mara",
+            "fact": "helped-bench",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "corroborated": true,
+            "summary": "Aren worked beside Mara to wedge the joinery bench square and earned a seasoned oak beam."
+          }
+        }
+      ],
+      "text": "You hold the mortise plumb while Mara drives two oak wedges home. She wipes her palms, shows you how to read grain strain with a thumb along the bevel, and lifts a squared oak beam onto your shoulder. \"Take it cleanly and seat it straight.\""
+    },
+    {
+      "id": "coerce-mara-timber",
+      "verb": "intimidate",
+      "target": "mara",
+      "npc": "mara",
+      "label": "Demand Mara's timber and threaten to lock the toll bridge",
+      "location": "bridgehead",
+      "when": { "all": [{ "phase": "crossing" }, { "not": { "flag": "mara-refused" } }, { "not": { "has": { "who": "boy", "item": "oak-timber" } } }] },
+      "priority": 20,
+      "suggest": false,
+      "confirm": "Mara will refuse coercive terms and withhold her timber stack. Press the demand anyway?",
+      "effects": [
+        { "set": "mara-refused", "value": true },
+        { "character": { "id": "mara", "disposition": -2 } },
+        { "relation": { "who": "mara", "trust": -2, "respect": -2, "stance": "guarded" } },
+        { "grievance": { "who": "mara", "id": "coerced-timber", "summary": "Aren tried to coerce Mara out of her reserved oak stack.", "severity": "major" } },
+        {
+          "learn": {
+            "who": "mara",
+            "fact": "coerced-timber",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "summary": "Aren tried to bully Mara out of her reserved oak timber."
+          }
+        }
+      ],
+      "text": "Mara lays her mallet flat across the oak stack and meets your eyes without flinching. \"Not a splinter for bullies or toll-lords, Aren. Find your own timber—or walk the ridge.\""
+    },
+    {
+      "id": "ask-tovin-sham-map",
+      "verb": "ask",
+      "target": "tovin",
+      "npc": "tovin",
+      "label": "Ask Tovin to forge a false toll-map to trick the Waykeeper",
+      "location": "overlook",
+      "when": { "all": [{ "phase": "crossing" }, { "not": { "flag": "tovin-refused" } }] },
+      "priority": 18,
+      "suggest": false,
+      "confirm": "Tovin takes honest mapmaking seriously and will refuse to forge a route. Ask anyway?",
+      "effects": [
+        { "set": "tovin-refused", "value": true },
+        { "character": { "id": "tovin", "disposition": -2 } },
+        { "relation": { "who": "tovin", "trust": -2, "respect": -2, "companionActive": false, "refusing": "sham-map" } },
+        { "grievance": { "who": "tovin", "id": "sham-map", "summary": "Aren asked Tovin to falsify a crossing chart.", "severity": "minor" } },
+        {
+          "learn": {
+            "who": "tovin",
+            "fact": "sham-map-refusal",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "summary": "Tovin refused Aren's request to falsify the crossing chart."
+          }
+        }
+      ],
+      "text": "Tovin rolls his survey sheet tight and tucks it inside his cloak. \"No,\" he says cleanly. \"A false mark gets the next traveller drowned. Scout the cliff yourself if you want a shortcut, because I will not forge a page.\""
+    },
+    {
+      "id": "divert-weir-mortal",
+      "verb": "redirect",
+      "target": "diversion axle",
+      "label": "Clear drift and divert the weir axle into the retention basin",
+      "location": "weir",
+      "when": { "all": [{ "phase": "crossing" }, { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "surging" } }] },
+      "priority": 86,
+      "effects": [
+        { "entityState": { "id": "crossing:weir", "key": "flow", "value": "diverted" } },
+        { "worldMark": { "id": "ashford:weir-diverted" } },
+        { "event": { "summary": "Aren cleared the weir drift and diverted highland runoff safely into the retention basin.", "location": "weir", "factId": "ashford:weir-diverted", "pivotal": true } },
+        {
+          "learn": {
+            "who": "tovin",
+            "fact": "weir-diverted-clean",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "corroborated": true,
+            "summary": "Aren cleared the diversion axle cleanly, sparing Maren's low meadow."
+          }
+        }
+      ],
+      "text": "Bracing your rope against the timber stanchion, you lever the wedged flood-drift loose and wind the diversion axle open. Surge water roars smoothly into the stone retention basin, leaving Maren's meadow dry."
+    },
+    {
+      "id": "force-weir-emergency",
+      "verb": "use",
+      "target": "emergency spill gate",
+      "label": "Crank open the emergency spill gate into the low meadow",
+      "location": "weir",
+      "when": { "all": [{ "phase": "crossing" }, { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "surging" } }] },
+      "priority": 35,
+      "confirm": "Cranking the emergency spill gate clears the arch quickly but floods Maren's low meadow below. Open it anyway?",
+      "effects": [
+        { "entityState": { "id": "crossing:weir", "key": "flow", "value": "flooded" } },
+        { "worldMark": { "id": "ashford:meadow-flooded" } },
+        {
+          "if": { "flag": "maren-warned" },
+          "then": [
+            { "settlement": { "id": "ashford", "localStanding": "strained", "tradeLink": "disrupted", "menuTag": "scarce" } },
+            { "event": { "summary": "Aren opened the emergency spill gate after warning Maren to high ground; the meadow flooded.", "location": "weir", "pivotal": true } }
+          ],
+          "else": [
+            { "deed": { "kind": "cruelty", "summary": "Opened the Ashford emergency weir without warning Maren of the Ferry House." } },
+            { "reputation": { "region": "ashford", "delta": -2, "addTag": "flooded-meadow" } },
+            { "character": { "id": "maren", "disposition": -3 } },
+            { "relation": { "who": "maren", "trust": -4, "respect": -3, "stance": "hostile" } },
+            { "grievance": { "who": "maren", "id": "flooded-home", "summary": "Aren flooded Maren's ferry house unwarned.", "severity": "major" } },
+            { "character": { "id": "mara", "status": "separated", "disposition": -2 } },
+            {
+              "settlement": {
+                "id": "ashford",
+                "localStanding": "strained",
+                "tradeLink": "disrupted",
+                "menuTag": "scarce",
+                "facility": { "id": "bench", "name": "Mara's Joinery Bench", "status": "closed", "note": "Stripped trestles with a pinned note." },
+                "addNotice": { "id": "mara-departure", "author": "mara", "text": "Packed my irons west toward the Grace Table. I will not build on flooded or coerced ground." }
+              }
+            },
+            { "communityProject": { "id": "ashford-crossing-restoration", "settlementId": "ashford", "status": "abandoned" } },
+            {
+              "learn": {
+                "who": "mara",
+                "fact": "saw-unwarned-flood",
+                "kind": "witnessed",
+                "certainty": "sure",
+                "summary": "Mara saw brown spill water swamp Maren's ferry house unwarned and packed her bench west."
+              }
+            },
+            { "event": { "summary": "Aren flooded Maren's low meadow unwarned to force the crossing open.", "location": "weir", "factId": "ashford:meadow-flooded", "pivotal": true } }
+          ]
+        }
+      ],
+      "text": "The iron dog slips with a gunshot crack. Brown river water surges straight out of the spill gate and pours across the low meadow below, taking pressure off the arch at Maren's expense."
+    },
+    {
+      "id": "accept-above-still-span",
+      "verb": "accept",
+      "target": "tall still figure",
+      "label": "Accept a lent stillness from the tall still figure",
+      "location": "bridgehead",
+      "when": {
+        "all": [
+          { "phase": "crossing" },
+          { "not": { "flag": "patron-chosen" } },
+          { "not": { "ability": { "who": "boy", "id": "wither-edge" } } }
+        ]
+      },
+      "priority": 55,
+      "confirm": "Borrowing a gift from those above brings their attention and later expectations. Accept it?",
+      "effects": [
+        { "set": "patron-chosen", "value": "above" },
+        { "character": { "id": "envoy-host", "status": "present", "location": "bridgehead" } },
+        { "ability": { "who": "boy", "id": "still-span", "source": "host", "kind": "boon", "revocable": true, "usesRemaining": 1, "expiresAfterChapter": true } },
+        { "faction": { "id": "host", "standing": 1, "attention": 1, "gift": "still-span" } },
+        { "event": { "summary": "Aren accepted a lent stillness from those above at Ashford Bridgehead.", "location": "bridgehead", "pivotal": true } }
+      ],
+      "text": "The tall still figure touches its silver cuff once. Cold clarity settles behind your knuckles—borrowed, quiet, and plainly not mortal."
+    },
+    {
+      "id": "accept-below-wither-edge",
+      "verb": "accept",
+      "target": "kneeling figure",
+      "label": "Accept a lent unmaking from the kneeling figure",
+      "location": "broken-arch",
+      "when": {
+        "all": [
+          { "phase": "crossing" },
+          { "not": { "flag": "patron-chosen" } },
+          { "not": { "ability": { "who": "boy", "id": "still-span" } } }
+        ]
+      },
+      "priority": 54,
+      "confirm": "Borrowing a gift from those below ruins whatever iron it touches and draws their notice. Accept it?",
+      "effects": [
+        { "set": "patron-chosen", "value": "below" },
+        { "character": { "id": "envoy-hollow", "status": "present", "location": "broken-arch" } },
+        { "ability": { "who": "boy", "id": "wither-edge", "source": "hollow", "kind": "boon", "revocable": true, "usesRemaining": 1, "expiresAfterChapter": true } },
+        { "faction": { "id": "hollow", "standing": 1, "attention": 1, "gift": "wither-edge" } },
+        { "event": { "summary": "Aren accepted a lent unmaking from those below beside the Broken Arch.", "location": "broken-arch", "pivotal": true } }
+      ],
+      "text": "The kneeling figure opens one ash-pale palm. A dry, sharp chill gathers at your fingertips—capable of turning rusted iron to dust in a breath."
+    },
+    {
+      "id": "sever-above-boon",
+      "verb": "refuse",
+      "target": "tall still figure",
+      "label": "Refuse the tall figure's ledger demand and put down its gift",
+      "location": "bridgehead",
+      "when": { "all": [{ "phase": "crossing" }, { "ability": { "who": "boy", "id": "still-span" } }] },
+      "priority": 52,
+      "effects": [
+        { "set": "patron-chosen", "value": "revoked" },
+        { "revokePatron": { "id": "host", "reason": "renounced", "echoAbility": "unborrowed-poise", "who": "boy" } },
+        { "faction": { "id": "host", "standing": -1 } },
+        { "thread": { "id": "inner-potential", "status": "advancing", "addEvidence": "ashford:renounced-above" } },
+        { "deed": { "kind": "courage", "summary": "Refused the tall figure's demand and put down its lent gift." } }
+      ],
+      "text": "When the tall still figure asks that Maren's water-right be sealed from view, you open your palm and give the cold clarity back. The stillness leaves you cleanly—yet your own breath and balance stay steady."
+    },
+    {
+      "id": "sever-below-boon",
+      "verb": "refuse",
+      "target": "kneeling figure",
+      "label": "Refuse the kneeling figure's bargain and put down its gift",
+      "location": "broken-arch",
+      "when": { "all": [{ "phase": "crossing" }, { "ability": { "who": "boy", "id": "wither-edge" } }] },
+      "priority": 52,
+      "effects": [
+        { "set": "patron-chosen", "value": "revoked" },
+        { "revokePatron": { "id": "hollow", "reason": "renounced", "echoAbility": "ash-sober-eye", "who": "boy" } },
+        { "faction": { "id": "hollow", "standing": -1 } },
+        { "thread": { "id": "inner-potential", "status": "advancing", "addEvidence": "ashford:renounced-below" } },
+        { "deed": { "kind": "courage", "summary": "Refused the kneeling figure's demand and put down its lent gift." } }
+      ],
+      "text": "When the kneeling figure asks you to break the bridge capstan beyond repair, you shake the ash-chill from your fingers. The borrowed edge vanishes, leaving your own sober eyes sharp on the cracked stone."
+    },
+    {
+      "id": "brace-span-mortal",
+      "verb": "anchor",
+      "target": "cracked sill",
+      "label": "Anchor your load-bearing support beneath the cracked arch sill",
+      "location": "broken-arch",
+      "when": {
+        "all": [
+          { "phase": "crossing" },
+          { "hasProperty": { "who": "boy", "property": "load-bearing" } },
+          { "entityState": { "id": "crossing:pier", "key": "support", "eq": "cracked" } }
+        ]
+      },
+      "priority": 92,
+      "effects": [
+        { "entityState": { "id": "crossing:pier", "key": "support", "value": "braced" } },
+        { "worldMark": { "id": "ashford:mortal-brace" } },
+        { "set": "cleared:bench-pins", "value": true },
+        { "project": { "who": "mara", "id": "mara-bridgehead-bench", "setStage": 2, "blockedBy": null } },
+        { "communityProject": { "id": "ashford-crossing-restoration", "settlementId": "ashford", "setStage": 2, "status": "complete" } },
+        {
+          "settlement": {
+            "id": "ashford",
+            "localStanding": "welcoming",
+            "tradeLink": "carts-open",
+            "menuTag": "hearty",
+            "facility": { "id": "bench", "name": "Mara's Joinery Bench", "status": "established", "note": "Stamped with Mara Vell's brass mark." },
+            "addNotice": { "id": "carts-open", "author": "mara", "text": "Varrow supply carts may cross at dawn." }
+          }
+        },
+        { "reputation": { "region": "ashford", "delta": 2, "addTag": "braced-span" } },
+        { "thread": { "id": "inner-potential", "status": "advancing", "addEvidence": "ashford:mortal-brace" } },
+        { "deed": { "kind": "courage", "summary": "Braced Ashford's broken arch with solid mortal support." } },
+        { "event": { "summary": "Aren anchored solid load-bearing support beneath Ashford's central arch sill.", "location": "broken-arch", "factId": "ashford:span-braced", "pivotal": true } }
+      ],
+      "variants": [
+        {
+          "when": { "has": { "who": "boy", "item": "screw-jack" } },
+          "text": "You wind the bronze screw-jack tight beneath the cracked sill until the stone settles true with a deep chime. Even without borrowed magic, the arch holds firm."
+        },
+        {
+          "when": { "has": { "who": "boy", "item": "oak-timber" } },
+          "text": "Following Mara's bevel marks, you wedge the seasoned oak beam beneath the canted stone and drive the lock-pin home. The shudder leaves the arch."
+        }
+      ],
+      "text": "You wedge the heavy salvaged wagon axle-beam tight beneath the cracked sill and pin it fast with stone shims. Rough as it looks, the arch holds dead steady."
+    },
+    {
+      "id": "invoke-still-span-arch",
+      "verb": "use",
+      "target": "cracked sill",
+      "label": "Hold the fractured sill motionless with the stillness from those above",
+      "location": "broken-arch",
+      "when": {
+        "all": [
+          { "phase": "crossing" },
+          { "ability": { "who": "boy", "id": "still-span", "hasUses": true } },
+          { "entityState": { "id": "crossing:pier", "key": "support", "eq": "cracked" } }
+        ]
+      },
+      "priority": 80,
+      "confirm": "Holding the stone with pale stillness spares hauling timber, but leaves eerie stillness that makes carters wary. Invoke it?",
+      "effects": [
+        { "spendAbility": { "who": "boy", "id": "still-span", "amount": 1 } },
+        { "entityState": { "id": "crossing:pier", "key": "support", "value": "stilled" } },
+        { "worldMark": { "id": "ashford:stillness" } },
+        { "faction": { "id": "host", "standing": 1, "attention": 1 } },
+        {
+          "settlement": {
+            "id": "ashford",
+            "localStanding": "cautious",
+            "tradeLink": "foot-only",
+            "menuTag": "scarce",
+            "addNotice": { "id": "foot-only", "author": "mara", "text": "Foot traffic only — check the sill before bringing heavy axles." }
+          }
+        },
+        {
+          "learn": {
+            "who": "mara",
+            "fact": "saw-stillness",
+            "kind": "witnessed",
+            "certainty": "likely",
+            "summary": "Mara noticed the arch stopped moving without a single wooden wedge beneath the sill."
+          }
+        },
+        { "event": { "summary": "Aren held the cracked arch motionless using a gift lent by those above.", "location": "broken-arch", "factId": "ashford:span-stilled", "pivotal": true } }
+      ],
+      "text": "Pale, rainless stillness spreads from your palm across the fractured stone. The arch stops groaning instantly—held aloft with no timber beneath it, drawing a quiet frown from Mara back at the terrace."
+    },
+    {
+      "id": "invoke-wither-weir-covert",
+      "verb": "use",
+      "target": "rusted pawl",
+      "label": "Crumble the seized weir pawl using the gift from those below",
+      "location": "weir",
+      "when": {
+        "all": [
+          { "phase": "crossing" },
+          { "ability": { "who": "boy", "id": "wither-edge", "hasUses": true } },
+          { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "surging" } }
+        ]
+      },
+      "priority": 78,
+      "confirm": "Unmaking the iron pawl frees the diversion axle immediately, but ruins the iron fitting permanently. Proceed?",
+      "effects": [
+        { "spendAbility": { "who": "boy", "id": "wither-edge", "amount": 1 } },
+        { "entityState": { "id": "crossing:weir", "key": "flow", "value": "withered" } },
+        { "worldMark": { "id": "ashford:rot" } },
+        { "faction": { "id": "hollow", "standing": 1, "attention": 1 } },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "covert-weir-rot",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "summary": "Aren crumbled the weir pawl unseen while Mara remained back at camp."
+          }
+        },
+        { "event": { "summary": "Aren crumbled the seized weir pawl out of sight of camp using a gift from those below.", "location": "weir", "factId": "ashford:weir-withered", "pivotal": true } }
+      ],
+      "text": "Grey flakes peel off the seized pawl under your fingers and blow away on the mist. The diversion axle spins free into the retention basin; out here by the weir, Mara back at camp saw none of it."
+    },
+    {
+      "id": "take-ridge-bypass",
+      "verb": "go",
+      "target": "flood-marks ridge",
+      "label": "Follow the dry flood-marks ridge past the crossing with light packs",
+      "location": "overlook",
+      "when": { "phase": "crossing" },
+      "priority": 65,
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "outcome": "noncombat", "resolutionKind": "partial", "manner": ["bypass"] } },
+        { "ability": { "who": "boy", "id": "read-the-grade", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1, "learnedFrom": "tovin" } },
+        { "advancePeriod": { "steps": 1, "runAutonomy": true } },
+        { "move": "bridgehead" },
+        { "phase": "homecoming" },
+        { "event": { "summary": "Aren led light packs along the high flood-marks ridge, leaving heavy carts for later repair.", "location": "overlook", "pivotal": true } }
+      ],
+      "text": "Anchoring your line around a scrub oak, you trace the pale flood-marks along the dry limestone shelf and prove a safe foot-track past the gorge. Heavy wagons cannot follow this ledge, yet every traveller crosses dry without a blow struck."
+    },
+    {
+      "id": "inspect-waykeeper-warning",
+      "verb": "examine",
+      "target": "waykeeper",
+      "npc": "waykeeper",
+      "label": "Read the Brass Waykeeper's stance and crossing terms",
+      "location": "pier",
+      "when": { "phase": "crossing" },
+      "free": true,
+      "priority": 84,
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "waykeeper-terms",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "corroborated": true,
+            "summary": "The Brass Waykeeper demands either a braced span or formal measure before stepping aside."
+          }
+        }
+      ],
+      "text": "The Brass Waykeeper lifts its hooded lantern one measured notch. Its brass voice rings flat over the water: \"I walked beside your company while the valley road held. I will not pass heavy axles onto an unproved sill. Prove the bearing braced, or answer the measure cleanly.\""
+    },
+    {
+      "id": "certify-waykeeper-noncombat",
+      "verb": "negotiate",
+      "target": "waykeeper",
+      "npc": "waykeeper",
+      "label": "Present the stabilized crossing to the Brass Waykeeper",
+      "location": "pier",
+      "when": {
+        "all": [
+          { "phase": "crossing" },
+          {
+            "any": [
+              { "entityState": { "id": "crossing:pier", "key": "support", "eq": "braced" } },
+              { "entityState": { "id": "crossing:pier", "key": "support", "eq": "stilled" } }
+            ]
+          }
+        ]
+      },
+      "priority": 95,
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "outcome": "noncombat", "resolutionKind": "full", "manner": ["verified"] } },
+        { "character": { "id": "waykeeper", "disposition": 2 } },
+        { "relation": { "who": "waykeeper", "trust": 1, "respect": 2, "stance": "peaceful" } },
+        { "advancePeriod": { "steps": 1, "runAutonomy": true } },
+        { "move": "bridgehead" },
+        { "phase": "homecoming" }
+      ],
+      "variants": [
+        {
+          "when": { "all": [{ "entityState": { "id": "crossing:pier", "key": "support", "eq": "braced" } }, { "has": { "who": "boy", "item": "survey-ledger" } }] },
+          "text": "You set Maren's survey ledger open beside the braced sill. The Brass Waykeeper lowers its brass lantern, tests the wedged bearing with one iron heel, and steps cleanly aside. \"Load holds. Record stands. Road west is open.\""
+        },
+        {
+          "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "stilled" } },
+          "text": "The Brass Waykeeper tilts its head toward the motionless stone. \"No timber sits beneath this sill, yet it bears foot weight,\" it notes evenly, stepping half a pace aside for travellers on foot."
+        }
+      ],
+      "text": "The Brass Waykeeper tests the braced arch with a slow tap of its lantern-staff, nods once, and draws back its bar-arm so the crossing opens."
+    },
+    {
+      "id": "challenge-waykeeper-duel",
+      "verb": "challenge",
+      "target": "waykeeper",
+      "npc": "waykeeper",
+      "label": "Challenge the Brass Waykeeper to a formal measure duel",
+      "location": "pier",
+      "when": { "phase": "crossing" },
+      "once": false,
+      "priority": 60,
+      "confirm": "An agreed measure duel tests stance and composure to first yield without malice. Enter the duel?",
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "initiation": "agreed_duel", "engaged": true } },
+        { "character": { "id": "waykeeper", "disposition": 1 } },
+        { "relation": { "who": "waykeeper", "respect": 1, "stance": "duel-agreed" } },
+        { "phase": "guardian-bout" }
+      ],
+      "text": "You set your feet squarely and state plain terms: measure to first yield, no harm to the pier. The Brass Waykeeper inclines its jointed head and lifts its staff to guard."
+    },
+    {
+      "id": "assault-waykeeper",
+      "verb": "attack",
+      "target": "waykeeper",
+      "npc": "waykeeper",
+      "label": "Strike the Brass Waykeeper without setting terms",
+      "location": "pier",
+      "when": { "phase": "crossing" },
+      "once": false,
+      "priority": 25,
+      "suggest": false,
+      "confirm": "Striking without terms marks an unprovoked assault, alarms Tovin, and scars homecoming relations. Strike anyway?",
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "initiation": "assault", "engaged": true, "manner": ["forceful"] } },
+        { "deed": { "kind": "cruelty", "summary": "Struck the Brass Waykeeper on Ashford Pier without offering terms." } },
+        { "character": { "id": "waykeeper", "disposition": -3 } },
+        { "character": { "id": "tovin", "disposition": -2 } },
+        { "relation": { "who": "waykeeper", "trust": -3, "respect": -2, "stance": "hostile" } },
+        { "relation": { "who": "tovin", "trust": -2, "respect": -2 } },
+        { "grievance": { "who": "tovin", "id": "unprovoked-assault", "summary": "Aren struck the Waykeeper before setting terms.", "severity": "major" } },
+        {
+          "settlement": {
+            "id": "ashford",
+            "localStanding": "strained",
+            "tradeLink": "disrupted",
+            "menuTag": "scarce",
+            "facility": { "id": "bench", "name": "Mara's Joinery Bench", "status": "closed", "note": "Stripped trestles with a pinned note." },
+            "addNotice": { "id": "mara-assault-note", "author": "mara", "text": "Packed my tools west toward the Grace Table after hearing blows struck on an unbraced span." }
+          }
+        },
+        {
+          "learn": {
+            "who": "tovin",
+            "fact": "saw-pier-assault",
+            "kind": "witnessed",
+            "certainty": "sure",
+            "summary": "Tovin saw Aren strike the Brass Waykeeper without terms."
+          }
+        },
+        { "phase": "guardian-bout" }
+      ],
+      "text": "You lunge inside the lantern bar before terms are set. Brass rings sharp under the blow, Tovin shouts in dismay behind you, and the Brass Waykeeper swings its staff to drive you back."
+    }
+  ]
+}

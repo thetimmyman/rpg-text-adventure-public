@@ -1,0 +1,859 @@
+{
+  "phases": [
+    {
+      "id": "lantern",
+      "title": "The lantern",
+      "control": "boy",
+      "intro": "Liss's eyes go over the frame once, hinge to latch. \"Not on the bench,\" she says. \"In the vice.\" The vice is padded with leather gone black with oil. Wren takes the stool at the end of the bench and swings one foot.\n\nThe hinge is held by a single iron pin that has bound tight in the bowed frame, and a tin tray of spare pins, sorted by length, sits at the bench edge. When the lantern is mended it goes back on its hook beside the counterweight in the gatehouse, the gate lantern's place, before the next bell. Liss glances once at the shutter, where the light has gone copper at the cracks, and back at the frame.\n\n\"Hinge,\" she says. \"Show me the latch.\"",
+      "objective": [
+        {
+          "when": {
+            "promise": {
+              "id": "old-bell",
+              "status": "made"
+            }
+          },
+          "text": "Carry the mended lantern out to its hook in the gatehouse."
+        },
+        {
+          "when": {
+            "flag": "account-given"
+          },
+          "text": "Promise Liss where you will meet if you are separated."
+        },
+        {
+          "when": {
+            "flag": "liss-asked"
+          },
+          "text": "Answer Liss about how the lantern came to be bent."
+        },
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "mended"
+          },
+          "text": "Show Liss the mended lantern."
+        },
+        {
+          "text": "Mend the lantern in the right order."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "damaged"
+          },
+          "text": "Set the lantern in the vice."
+        },
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "steadied"
+          },
+          "text": "Draw the old pin from the hinge."
+        },
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "unpinned"
+          },
+          "text": "Fit a spare pin from the tin tray."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "lantern",
+                "eq": "mended"
+              },
+              {
+                "not": {
+                  "flag": "liss-asked"
+                }
+              }
+            ]
+          },
+          "text": "Talk to Liss about the lantern."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "liss-asked"
+              },
+              {
+                "not": {
+                  "flag": "account-given"
+                }
+              }
+            ]
+          },
+          "text": "Answer Liss. You can own up, put it on someone else, or explain how it happened."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "account-given"
+              },
+              {
+                "not": {
+                  "promise": {
+                    "id": "old-bell",
+                    "status": "made"
+                  }
+                }
+              }
+            ]
+          },
+          "text": "Promise Liss you will meet her at the old bell."
+        },
+        {
+          "text": "Leave the workshop and carry the lantern to its hook in the gatehouse."
+        }
+      ],
+      "atmosphere": "A low workshop smelling of lamp oil and brass polish. Copper light lies thin at the shutter cracks; Wren swings one foot on the stool by the hatch, and Liss waits at the bench.",
+      "wait": [
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "mended"
+          },
+          "text": "The mended lantern sits between you and Liss on the bench. Outside the shutters, the air has gone very still."
+        },
+        {
+          "text": "Wren's heel taps the rung of the stool. Liss does not hurry you, and she does not take her eyes off the bent frame in your hands."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "bench-vice",
+      "name": "the vice",
+      "location": "workshop",
+      "aliases": [
+        "vice",
+        "bench",
+        "leather jaws",
+        "padded vice",
+        "workbench"
+      ],
+      "descriptions": [
+        {
+          "text": "The vice is bolted to the bench, its jaws padded with leather gone black with oil. Whatever is shaking, a lantern set in it holds still."
+        }
+      ],
+      "when": {
+        "phase": "lantern"
+      }
+    },
+    {
+      "id": "bent-frame",
+      "name": "the bent frame",
+      "location": "workshop",
+      "aliases": [
+        "frame",
+        "hinge",
+        "latch",
+        "little door",
+        "bent hinge",
+        "old pin",
+        "brass frame"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "damaged"
+          },
+          "text": "The hinge side of the frame is bowed, and the old pin through it has bound tight, so the little door hangs a finger's width open. Whatever you do to it, the whole lantern wants to shift."
+        },
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "steadied"
+          },
+          "text": "The frame sits quiet in the vice. The old pin still binds the hinge, but it has stopped fighting you."
+        },
+        {
+          "when": {
+            "flag": "lantern",
+            "eq": "unpinned"
+          },
+          "text": "The hinge is bare where the pin was. The little door swings loose, and the frame, held in the vice, does not mind."
+        },
+        {
+          "text": "The frame is true again. The little door sits flush against the brass."
+        }
+      ],
+      "when": {
+        "phase": "lantern"
+      }
+    },
+    {
+      "id": "pin-tray",
+      "name": "the pin tray",
+      "location": "workshop",
+      "aliases": [
+        "tray",
+        "pin tray",
+        "spare pin",
+        "spare pins",
+        "pins",
+        "replacement pin",
+        "spares"
+      ],
+      "descriptions": [
+        {
+          "text": "A tin tray of spare pins, sorted by length. Liss's handwriting on a card tucked in the corner reads: No bent ones. No excuses."
+        }
+      ],
+      "when": {
+        "phase": "lantern"
+      }
+    }
+  ],
+  "affordances": [
+    {
+      "id": "steady-frame",
+      "actor": "boy",
+      "verb": "use",
+      "target": "bench-vice",
+      "object": "lantern",
+      "label": "Set the lantern in the vice",
+      "aliases": [
+        "put the lantern in the vice",
+        "set the lantern in the vice",
+        "clamp the lantern in the vice",
+        "secure the lantern in the vice",
+        "steady the lantern in the vice",
+        "support the weight in the vice",
+        "mend the lantern",
+        "repair the lantern",
+        "fix the lantern",
+        "clamp the frame in the vice",
+        "put the frame in the vice"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "damaged"
+          }
+        ]
+      },
+      "priority": 8,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "lantern",
+          "value": "steadied"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "lantern-lesson",
+            "kind": "witnessed",
+            "summary": "Liss taught Aren the rule: support the weight before you release the latch, in that order, always."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "lantern-lesson",
+            "kind": "witnessed",
+            "summary": "Liss made Aren say the rule: support the weight before you release the latch."
+          }
+        }
+      ],
+      "facts": [
+        "Liss taught Aren the rule: support the weight before you release the latch."
+      ],
+      "text": "The leather jaws close and the frame stops trembling.\n\n\"Support the weight before you release the latch,\" Liss says. \"In that order, always. Say it.\"\n\n\"Support the weight before you release the latch.\"\n\n\"Again, when it matters.\""
+    },
+    {
+      "id": "release-early",
+      "actor": "boy",
+      "verb": "use",
+      "target": "bent-frame",
+      "label": "Slide the pin out of the frame",
+      "aliases": [
+        "pull the pin",
+        "pull the pin out",
+        "release the latch",
+        "release the pin",
+        "slide the pin out",
+        "get the pin out",
+        "take out the pin"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "damaged"
+          },
+          {
+            "not": {
+              "flag": "slipped"
+            }
+          }
+        ]
+      },
+      "priority": 1,
+      "suggest": false,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "slipped"
+        }
+      ],
+      "text": "The pin slides free and the frame sags in your hands. The glass kisses the bench edge and chips.\n\n\"Hold.\" Liss's hand is already on the vice. \"Support the weight before you release the latch. Now. Say it.\"\n\nYou say it. The chip is small, and you will not be allowed to forget it."
+    },
+    {
+      "id": "grit-hold-frame",
+      "actor": "boy",
+      "verb": "use",
+      "target": "bent-frame",
+      "label": "Hold the whole frame in both hands",
+      "aliases": [
+        "hold the frame in both hands",
+        "cradle the frame",
+        "hold the whole frame steady",
+        "hold the frame steady with my hands",
+        "grip the frame",
+        "steady it with my hands"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "damaged"
+          },
+          {
+            "attr": {
+              "name": "grit",
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "priority": 7,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "lantern",
+          "value": "steadied"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "lantern-lesson",
+            "kind": "witnessed",
+            "summary": "Liss taught Aren the rule: support the weight before you release the latch, in that order, always."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "lantern-lesson",
+            "kind": "witnessed",
+            "summary": "Liss made Aren say the rule: support the weight before you release the latch."
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "grit-hands",
+            "kind": "witnessed",
+            "summary": "Aren held the whole lantern frame in both hands, steady as a vice."
+          }
+        }
+      ],
+      "text": "You cradle the whole frame in both hands and do not shake. Your knuckles go white, and the brass stops trembling.\n\n\"You've good hands for this,\" Liss says, and for a moment she sounds almost pleased. \"Support the weight before you release the latch. In that order, always. Say it.\"\n\n\"Support the weight before you release the latch.\""
+    },
+    {
+      "id": "remove-pin",
+      "actor": "boy",
+      "verb": "use",
+      "target": "bent-frame",
+      "label": "Draw the old pin from the hinge",
+      "aliases": [
+        "draw the old pin",
+        "draw out the old pin",
+        "pull out the old pin",
+        "slide out the old pin",
+        "remove the old pin",
+        "remove the pin"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "steadied"
+          }
+        ]
+      },
+      "priority": 8,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "lantern",
+          "value": "unpinned"
+        }
+      ],
+      "text": "The old pin slides out warm and smelling of oil. The frame does not move."
+    },
+    {
+      "id": "fit-replacement",
+      "actor": "boy",
+      "verb": "use",
+      "target": "pin-tray",
+      "label": "Fit a spare pin from the tin tray",
+      "aliases": [
+        "fit a spare pin",
+        "fit the new pin",
+        "fit a new pin",
+        "replace the pin",
+        "put in a new pin",
+        "fit a replacement pin"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "unpinned"
+          }
+        ]
+      },
+      "priority": 8,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "lantern",
+          "value": "mended"
+        }
+      ],
+      "check": {
+        "label": "Fit the replacement pin",
+        "modifier": 0,
+        "attr": "nimbleness",
+        "dc": 8,
+        "failText": "The pin goes in crooked and you cannot get it out again. Liss watches you try, and then waves a hand. \"It will do. The door will squeak.\" The lantern is mended, after a fashion, and it will announce itself wherever it goes.",
+        "failEffects": [
+          {
+            "set": "lantern",
+            "value": "mended"
+          },
+          {
+            "set": "fit-rough"
+          }
+        ]
+      },
+      "text": "You pick the right length by feel, and it slides home with a click like a tongue behind teeth. The little door closes, true and flush."
+    },
+    {
+      "id": "liss-asks-account",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "label": "Talk to Liss about the lantern",
+      "aliases": [
+        "talk to liss",
+        "show liss the mended lantern",
+        "let liss see the lantern",
+        "show liss the lantern",
+        "speak to liss",
+        "hand liss the lantern"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "mended"
+          },
+          {
+            "not": {
+              "flag": "liss-asked"
+            }
+          }
+        ]
+      },
+      "priority": 20,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "liss-asked"
+        }
+      ],
+      "text": "Liss turns the mended lantern over in the lamplight and does not say that it is good. \"Levered,\" she says. \"Somebody swung this lantern off the gate chain. How did that come to be?\"\n\nThe foot on the stool stops swinging."
+    },
+    {
+      "id": "admit",
+      "actor": "boy",
+      "verb": "tell",
+      "target": "liss",
+      "label": "Tell it straight: it was you",
+      "aliases": [
+        "tell it straight",
+        "it was me",
+        "i took it off the chain",
+        "own up",
+        "admit it",
+        "tell liss the truth"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "liss-asked"
+          },
+          {
+            "not": {
+              "flag": "account-given"
+            }
+          }
+        ]
+      },
+      "priority": 15,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "account-given"
+        },
+        {
+          "set": "account",
+          "value": "admitted"
+        },
+        {
+          "deed": {
+            "kind": "honesty",
+            "summary": "Took the blame for the bent lantern"
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "lantern-account",
+            "kind": "witnessed",
+            "summary": "Aren said it was Aren who took the lantern off the gate chain for a dare, and let go."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "lantern-account",
+            "kind": "witnessed",
+            "summary": "Aren said it was Aren who took the lantern off the gate chain for a dare, and let go."
+          }
+        }
+      ],
+      "text": "\"Me,\" you say. \"I took it off the gate chain for the dare. I let go.\"\n\nLiss looks at you for a long moment. \"Thank you,\" she says. It is not forgiveness. It is better, because it is what comes before."
+    },
+    {
+      "id": "blame-wren",
+      "actor": "boy",
+      "verb": "tell",
+      "target": "wren",
+      "label": "Say it was Wren",
+      "aliases": [
+        "blame wren",
+        "it was wren",
+        "say it was wren",
+        "wren did it",
+        "put it on wren",
+        "tell liss it was wren"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "liss-asked"
+          },
+          {
+            "not": {
+              "flag": "account-given"
+            }
+          }
+        ]
+      },
+      "priority": 14,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "account-given"
+        },
+        {
+          "set": "account",
+          "value": "blamed"
+        },
+        {
+          "deed": {
+            "kind": "deceit",
+            "summary": "Put the blame for the lantern on Wren"
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "lantern-account",
+            "kind": "witnessed",
+            "summary": "Aren said the bent lantern was Wren's doing, in front of Wren and Liss."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "lantern-account",
+            "kind": "witnessed",
+            "summary": "Aren said the bent lantern was Wren's doing, in front of Wren and Liss."
+          }
+        }
+      ],
+      "text": "\"It was Wren's idea,\" you say. \"Wren had the other end of the chain.\"\n\nThe foot on the stool stops. Nobody says anything. Liss's eyes move from you to Wren, and back to you, and you feel the sentence you have just spoken sitting in the room like a stone."
+    },
+    {
+      "id": "explain",
+      "actor": "boy",
+      "verb": "tell",
+      "target": "lantern",
+      "label": "Explain how the lantern came to bend",
+      "aliases": [
+        "explain how it bent",
+        "explain how it happened",
+        "explain what happened",
+        "tell liss what happened",
+        "say how it happened",
+        "explain the lantern"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "liss-asked"
+          },
+          {
+            "not": {
+              "flag": "account-given"
+            }
+          }
+        ]
+      },
+      "priority": 13,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "account-given"
+        },
+        {
+          "set": "account",
+          "value": "explained"
+        },
+        {
+          "deed": {
+            "kind": "honesty",
+            "summary": "Explained plainly how the lantern was bent"
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "lantern-account",
+            "kind": "witnessed",
+            "summary": "Aren explained how the gate lantern was bent, without naming anyone to blame."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "lantern-account",
+            "kind": "witnessed",
+            "summary": "Aren explained how the gate lantern was bent, without naming anyone to blame."
+          }
+        }
+      ],
+      "text": "You tell it as it happened: the chain, the dare, the weight swinging out and the frame biting the post. You do not say whose idea it was and you do not say whose fault. You say what the lantern did.\n\n\"That I can work with,\" Liss says, and bends to the frame again."
+    },
+    {
+      "id": "promise-old-bell",
+      "actor": "boy",
+      "verb": "promise",
+      "target": "liss",
+      "label": "Promise Liss you will meet her at the old bell",
+      "aliases": [
+        "promise liss",
+        "promise liss the old bell",
+        "promise to meet at the old bell",
+        "i promise",
+        "swear to bring the lantern",
+        "agree to meet at the old bell",
+        "say you will"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "account-given"
+          },
+          {
+            "not": {
+              "promise": {
+                "id": "old-bell",
+                "status": "made"
+              }
+            }
+          }
+        ]
+      },
+      "priority": 90,
+      "npc": "liss",
+      "effects": [
+        {
+          "promise": {
+            "id": "old-bell",
+            "by": "boy",
+            "to": "liss",
+            "summary": "Meet at the old bell. Bring the lantern.",
+            "status": "made"
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "old-bell-rule",
+            "kind": "witnessed",
+            "summary": "Liss made Aren promise: if they are separated, meet at the old bell, and bring the lantern."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "old-bell-rule",
+            "kind": "witnessed",
+            "summary": "Liss made Aren and Wren promise: if the three of them are separated, meet at the old bell, and bring the lantern."
+          }
+        }
+      ],
+      "facts": [
+        "If they are separated, the family meets at the old bell, and Aren brings the lantern."
+      ],
+      "text": "Liss puts down the cloth. \"One more thing. If we are separated tonight, meet me at the old bell, at the crossroads past the east wall. Bring the lantern. Say you will.\"\n\nYou say it. Wren says it too, a beat late. Liss puts the lantern in your hands, and for a moment she does not let go."
+    },
+    {
+      "id": "leave-workshop",
+      "actor": "boy",
+      "verb": "go",
+      "target": "courtyard",
+      "label": "Leave the workshop and carry the lantern to its hook in the gatehouse",
+      "aliases": [
+        "leave the workshop",
+        "go out to the courtyard",
+        "go to the gate hook",
+        "head for the gate hook",
+        "go back out",
+        "hang the lantern at the gate"
+      ],
+      "location": "workshop",
+      "when": {
+        "all": [
+          {
+            "phase": "lantern"
+          },
+          {
+            "flag": "lantern",
+            "eq": "mended"
+          },
+          {
+            "flag": "account-given"
+          },
+          {
+            "promise": {
+              "id": "old-bell",
+              "status": "made"
+            }
+          }
+        ]
+      },
+      "priority": 100,
+      "npc": "liss",
+      "effects": [
+        {
+          "if": {
+            "flag": "slipped"
+          },
+          "then": [
+            {
+              "set": "lantern-chipped"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "fit-rough"
+          },
+          "then": [
+            {
+              "set": "lantern-squeak"
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "courtyard"
+          }
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "location": "courtyard"
+          }
+        },
+        {
+          "move": "courtyard"
+        },
+        {
+          "phase": "storm"
+        }
+      ],
+      "text": "\"Go,\" Liss says. \"The hook in the gatehouse, before the next bell.\" She pushes the shutter open to look at the sky, and stops."
+    }
+  ]
+}

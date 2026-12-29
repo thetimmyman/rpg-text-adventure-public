@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "id": "ashford-crossing",
+  "title": "The Ashford Crossing",
+  "kind": "authored",
+  "premise": "Three years after Highcairn, fifteen-year-old Aren reaches Ashford Bridgehead with Tovin Rook on the road west toward the Grace Table. Highland meltwater has cracked the central cantilevered pier, jammed the upstream diversion axle, and threatened Maren's low meadow while the Brass Waykeeper holds the span until safe load or lawful measure is proved.",
+  "provenance": {
+    "source": "authored"
+  },
+  "encounterMeta": {
+    "family": "flow_support_obstruction",
+    "reasoningPatternId": "flow_support_obstruction:diversion_brace",
+    "moralConceptId": "ashford-unamended-ledger",
+    "dilemmaKind": "mixed",
+    "localResetFlags": ["seen:culvert-vault"]
+  },
+  "start": {
+    "phase": "crossing",
+    "locations": {
+      "boy": "bridgehead",
+      "veteran": "bridgehead"
+    }
+  },
+  "setup": [
+    { "character": { "id": "boy", "status": "present", "location": "bridgehead" } },
+    { "character": { "id": "veteran", "status": "separated" } },
+    { "character": { "id": "mara", "status": "present", "location": "bridgehead", "disposition": 1 } },
+    { "character": { "id": "tovin", "status": "present", "location": "bridgehead", "disposition": 2 } },
+    { "character": { "id": "waykeeper", "status": "present", "location": "pier", "disposition": 0 } },
+    { "character": { "id": "maren", "status": "present", "location": "meadow", "disposition": 1 } },
+    { "character": { "id": "envoy-host", "status": "unknown" } },
+    { "character": { "id": "envoy-hollow", "status": "unknown" } },
+    { "relation": { "who": "mara", "trust": 1, "respect": 1, "stance": "peaceful" } },
+    { "relation": { "who": "tovin", "trust": 2, "respect": 1, "stance": "peaceful", "companionActive": true } },
+    { "relation": { "who": "waykeeper", "trust": 0, "respect": 1, "stance": "guarded" } },
+    { "relation": { "who": "maren", "trust": 1, "respect": 1, "stance": "peaceful" } },
+    { "project": { "who": "mara", "id": "mara-bridgehead-bench", "label": "Ashford joinery bench", "setStage": 0, "maxStage": 2, "blockedBy": "bench-pins" } },
+    { "give": { "who": "boy", "item": "lantern" } },
+    { "give": { "who": "boy", "item": "grapple-line" } },
+    { "ability": { "who": "boy", "id": "lantern-sight", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1 } },
+    { "ability": { "who": "boy", "id": "brace-and-pin", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1 } },
+    { "ability": { "who": "boy", "id": "line-and-grapple", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1 } },
+    { "ability": { "who": "boy", "id": "plain-terms", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1 } },
+    { "ability": { "who": "boy", "id": "hold-the-measure", "source": "mortal", "kind": "technique", "revocable": false, "rank": 1 } },
+    {
+      "if": { "act": { "lte": 1 } },
+      "then": [{ "timeline": { "act": 2, "startAge": 12, "addYears": 3, "season": "spring" } }]
+    },
+    { "thread": { "id": "corvan-fate", "status": "open", "locked": true, "summary": "Corvan remains separated after Highcairn; three travellers told three different rumours." } },
+    { "thread": { "id": "inner-potential", "status": "open", "summary": "Moments where Aren acts steadily without relying on borrowed power." } },
+    { "entityState": { "id": "crossing:weir", "key": "flow", "value": "surging" } },
+    { "entityState": { "id": "crossing:pier", "key": "support", "value": "cracked" } },
+    { "owner": { "target": "oak-timber", "party": "mara" } },
+    {
+      "settlement": {
+        "id": "ashford",
+        "name": "Ashford Bridgehead",
+        "localStanding": "steady",
+        "tradeLink": "foot-only",
+        "menuTag": "plain",
+        "facility": { "id": "bench", "name": "Mara's Joinery Bench", "status": "planned", "note": "Unfinished trestles beside stacked oak." },
+        "queueUpkeep": { "id": "terrace-lanterns", "label": "Trim the terrace lanterns and check the chalk board" }
+      }
+    },
+    { "communityProject": { "id": "ashford-crossing-restoration", "settlementId": "ashford", "setStage": 0, "maxStage": 2, "status": "active" } },
+    {
+      "learn": {
+        "who": "mara",
+        "fact": "mara-guild-debt",
+        "kind": "private",
+        "summary": "Mara left Varrow after refusing to stamp unsafe toll-bridge timber.",
+        "secret": true,
+        "revealed": false
+      }
+    },
+    {
+      "learn": {
+        "who": "boy",
+        "fact": "corvan-still-open",
+        "kind": "hearsay",
+        "certainty": "rumour",
+        "summary": "Three travellers west of Highcairn told three different tales of Corvan; none knew where he is."
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "boy",
+      "name": "Aren",
+      "role": "the protagonist, fifteen years old",
+      "description": "Fifteen now, road-hardened past Highcairn, carrying {his} lantern and rope across the wet valley.",
+      "aliases": ["aren"],
+      "recurring": true
+    },
+    {
+      "id": "veteran",
+      "name": "Corvan",
+      "role": "the separated veteran of Highcairn",
+      "description": "Separated from the party after the storm at Highcairn; his fate remains unverified.",
+      "aliases": ["corvan", "veteran"],
+      "recurring": true
+    },
+    {
+      "id": "mara",
+      "name": "Mara Vell",
+      "role": "master joiner and bridgehead mendwright",
+      "description": "Forty-eight, wearing a rust-stained work apron, setting up a joinery bench beside stacked oak beams.",
+      "aliases": ["mara", "mara vell", "joiner", "mendwright"],
+      "voice": "Blunt, practical, measures timber before people, and will not lend her stock to coercion.",
+      "recurring": true,
+      "values": ["honest joinery", "consent over coercion", "safe bridges"],
+      "boundaries": [
+        { "id": "no-coerced-timber", "summary": "Will not lend reserved oak to bullies or toll-lords.", "onCross": "refuse" }
+      ],
+      "routine": {
+        "day": { "location": "bridgehead", "activity": "squaring oak mortises", "availability": "open" },
+        "evening": { "location": "bridgehead", "activity": "oiling chisels by the kettle", "availability": "open" }
+      },
+      "ambientReplies": [
+        { "when": { "settlement": { "id": "ashford", "facility": "bench", "facilityStatus": "established" } }, "text": "Mara runs a calloused thumb down the squared bench rail. \"Good grain holds if you listen to it before you swing.\"" },
+        { "text": "Mara taps her mallet once against the oak stack. \"Bring me straight measurements, not wishes, and we will see the bridge hold.\"" }
+      ]
+    },
+    {
+      "id": "tovin",
+      "name": "Tovin Rook",
+      "role": "companion and valley scout",
+      "description": "Twenty-two, teal rain-cloak pinned at the collar, folding a hand-drawn survey sheet against the drizzle.",
+      "aliases": ["tovin", "tovin rook", "scout", "mapmaker"],
+      "voice": "Dry, observant, willing to scout and argue honestly, but refuses sham maps or cruelty.",
+      "recurring": true,
+      "values": ["honest maps", "watchful companionship", "plain speech"],
+      "boundaries": [
+        { "id": "no-sham-maps", "summary": "Refuses to falsify a flood line or crossing chart.", "onCross": "refuse" }
+      ],
+      "routine": {
+        "day": { "location": "overlook", "activity": "sketching flood lines", "availability": "open" },
+        "evening": { "location": "overlook", "activity": "tending the milestone lantern", "availability": "open" }
+      },
+      "ambientReplies": [
+        { "text": "Tovin shields his damp charcoal sheet beneath his cloak. \"Look at the water marks before you trust any road post.\"" }
+      ]
+    },
+    {
+      "id": "waykeeper",
+      "name": "the Brass Waykeeper",
+      "role": "ancient jointed brass guardian of the span",
+      "description": "A jointed brass figure standing motionless on the central pier, holding a surveyor's lantern-arm across the cracked arch. It measures load and lawful passage before letting anyone cross.",
+      "aliases": ["waykeeper", "brass waykeeper", "keeper", "guardian"],
+      "voice": "Precise, unhurried, and strictly impersonal; it speaks of load, record, and measure.",
+      "recurring": true,
+      "ambientReplies": [
+        { "text": "The Brass Waykeeper adjusts its hooded lantern by one measured notch. \"Prove the bearing braced, or answer the measure cleanly.\"" }
+      ]
+    },
+    {
+      "id": "maren",
+      "name": "Maren of the Ferry House",
+      "role": "low-meadow elder and keeper of the old drainage ledger",
+      "description": "A weathered ferrywoman tending her cottage garden beside the low meadow, keeping the valley's old water-right and culvert book dry beneath a waxed cloth.",
+      "aliases": ["maren", "ferrywoman", "elder"],
+      "voice": "Direct and watchful, protective of her meadow and the old record.",
+      "recurring": false,
+      "ambientReplies": [
+        { "text": "Maren pulls the waxed cloth tighter over her ledger box. \"Keep the spill gate shut, and the meadow keeps us both dry.\"" }
+      ]
+    },
+    {
+      "id": "envoy-host",
+      "name": "the tall still figure",
+      "role": "an otherworldly envoy",
+      "description": "A tall figure in a silver-grey coat that drizzle will not dampen. It stands beside the bridgehead cairn with folded hands.",
+      "aliases": ["tall figure", "still figure", "tall still figure"]
+    },
+    {
+      "id": "envoy-hollow",
+      "name": "the kneeling figure",
+      "role": "an otherworldly envoy",
+      "description": "A thin figure kneeling where the damp stone stays dry beside the broken abutment. It speaks softly without looking up.",
+      "aliases": ["kneeling figure", "kneeling one"]
+    }
+  ],
+  "items": [
+    {
+      "id": "lantern",
+      "name": "the road lantern",
+      "description": "A sturdy brass lantern mended three winters back, throwing clear light into damp recesses.",
+      "aliases": ["lantern", "lamp"],
+      "properties": ["reflective"]
+    },
+    {
+      "id": "grapple-line",
+      "name": "the coiled line and hook",
+      "description": "Forty feet of tarred hemp line with a blunt iron hook for hauling pins or steadying a ridge descent.",
+      "aliases": ["line", "rope", "grapple", "hook"],
+      "properties": ["movable"]
+    },
+    {
+      "id": "survey-ledger",
+      "name": "the drainage survey ledger",
+      "description": "Maren's oilcloth-wrapped ledger recording the old culvert relief valve, load tolerances, and the meadow's water right.",
+      "aliases": ["ledger", "survey", "survey ledger", "book"],
+      "properties": ["movable", "owned"],
+      "owner": "maren"
+    },
+    {
+      "id": "screw-jack",
+      "name": "the bronze culvert screw-jack",
+      "description": "A heavy load-bearing screw-jack greased and left inside the sunken culvert vault beneath the arch.",
+      "aliases": ["jack", "screw-jack", "screw jack", "bronze jack"],
+      "properties": ["load-bearing", "movable"]
+    },
+    {
+      "id": "oak-timber",
+      "name": "Mara's seasoned oak beam",
+      "description": "A squared, load-bearing oak beam from Mara's camp stack, mortised for a wedge pin.",
+      "aliases": ["timber", "beam", "oak beam", "oak"],
+      "properties": ["load-bearing", "owned"],
+      "owner": "mara"
+    },
+    {
+      "id": "wagon-beam",
+      "name": "the salvaged wagon axle-beam",
+      "description": "A stout iron-bound wagon beam abandoned beside the overlook switchback—rougher than Mara's oak, yet truly load-bearing.",
+      "aliases": ["wagon beam", "axle-beam", "salvaged beam"],
+      "properties": ["load-bearing", "movable"]
+    }
+  ],
+  "locations": [
+    {
+      "id": "bridgehead",
+      "name": "Ashford Bridgehead Camp",
+      "aliases": ["bridgehead", "camp", "ashford", "terrace"],
+      "descriptions": [
+        {
+          "parts": [
+            {
+              "text": "A cobbled road-terrace above the swollen Ashford river, where the weathered ferry chain from three winters back still hangs strung beside the cracked central pier. Mara Vell's half-built joinery bench sits beside stacked oak timber, a blank notice board, and a simmering travel kettle. Tovin Rook studies the valley fog beside the cairn."
+            },
+            {
+              "when": { "flag": "mara-refused" },
+              "text": "Mara keeps her hand flat on her oak stack, jaw set after refusing coercive terms."
+            },
+            {
+              "when": { "communityProject": { "id": "ashford-crossing-restoration", "stageGte": 1 } },
+              "text": "Mara's joinery bench stands squared and wedged, sawdust fresh around the trestles."
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "to": "overlook",
+          "label": "Climb the switchback path to the Overlook",
+          "text": "You climb the wet switchback stones up to the Overlook.",
+          "when": { "phase": "crossing" }
+        },
+        {
+          "to": "meadow",
+          "label": "Walk down the lane to Maren's Low Meadow",
+          "text": "You follow the muddy cart-track down to Maren's ferry house beside the meadow.",
+          "when": { "phase": "crossing" }
+        },
+        {
+          "to": "broken-arch",
+          "label": "Walk out onto the Broken Arch approach",
+          "text": "You step out onto the slick paving of the Broken Arch.",
+          "when": { "phase": "crossing" }
+        }
+      ]
+    },
+    {
+      "id": "overlook",
+      "name": "Switchback Overlook",
+      "aliases": ["overlook", "ridge", "switchback"],
+      "descriptions": [
+        {
+          "parts": [
+            {
+              "text": "A windy limestone shelf overlooking the whole crossing: Mara's camp to the south, Maren's low meadow and ferry roof below, the jammed upstream weir to the east, and the cracked central arch ahead. Beside a tumbled cart wheel lies a stout wagon axle-beam, and pale flood-marks trace a dry foot-ledge curving along the north cliff."
+            },
+            {
+              "when": { "flag": "tovin-refused" },
+              "text": "Tovin stands a pace back with his chart rolled tight, refusing to put his name to a falsified route."
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "to": "bridgehead",
+          "label": "Return down the switchback to Ashford Bridgehead",
+          "text": "You descend the switchback stones back to Ashford Bridgehead.",
+          "when": { "phase": "crossing" }
+        }
+      ]
+    },
+    {
+      "id": "meadow",
+      "name": "Low Meadow and Ferry House",
+      "aliases": ["meadow", "ferry house", "ferry", "maren's house"],
+      "descriptions": [
+        {
+          "parts": [
+            {
+              "text": "A low pasture cupped beneath the eastern bank, where a timber ferry house sits behind woven willow hurdles."
+            },
+            {
+              "one": [
+                {
+                  "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "flooded" } },
+                  "text": "Brown weir-water stands waist-deep across the pasture. Maren sits visibly perched on her porch roof with an iron bailing bucket and a dry oilcloth bundle, glaring up toward the sluice gate."
+                },
+                {
+                  "when": { "flag": "maren-warned" },
+                  "text": "Maren has hauled her nets, goats, and ledger box onto the high stone stile above the pasture, watching the weir gate warily."
+                },
+                {
+                  "text": "Maren of the Ferry House stands by her dry stone doorstep, keeping a weathered eye on the rising sluice water above."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "to": "bridgehead",
+          "label": "Walk up the lane to Ashford Bridgehead",
+          "text": "You climb the cart-track back to Ashford Bridgehead.",
+          "when": { "phase": "crossing" }
+        },
+        {
+          "to": "weir",
+          "label": "Follow the flood-bank path east to the Upstream Weir",
+          "text": "You walk along the damp turf flood-bank toward the roaring Upstream Weir.",
+          "when": { "phase": "crossing" }
+        }
+      ]
+    },
+    {
+      "id": "weir",
+      "name": "Upstream Weir and Retention Basin",
+      "aliases": ["weir", "sluice", "basin", "retention basin"],
+      "descriptions": [
+        {
+          "parts": [
+            {
+              "text": "Two timber sluice gates divide the rushing river: a jammed diversion axle leading into a dry stone retention basin, and an emergency spill gate aimed straight down toward Maren's low meadow."
+            },
+            {
+              "one": [
+                {
+                  "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "diverted" } },
+                  "text": "The diversion axle turns smoothly now, sending the surge cleanly into the retention basin while the lower arch calms."
+                },
+                {
+                  "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "withered" } },
+                  "text": "The seized iron pawl lies crumbled to dull grey flakes beside the open diversion channel; the axle turns, though its collar will need a smith before winter."
+                },
+                {
+                  "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "flooded" } },
+                  "text": "The emergency spill gate stands cranked wide, roaring straight down across the low meadow."
+                },
+                {
+                  "text": "Flood-drift wedges the diversion axle solid, forcing brown surge water straight under the cracked central pier."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "to": "meadow",
+          "label": "Walk back along the flood-bank to the Low Meadow",
+          "text": "You return along the turf flood-bank to Maren's low meadow.",
+          "when": { "phase": "crossing" }
+        }
+      ]
+    },
+    {
+      "id": "broken-arch",
+      "name": "Broken Arch Approach",
+      "aliases": ["arch", "broken arch", "span"],
+      "descriptions": [
+        {
+          "parts": [
+            {
+              "text": "The cantilevered stonework of the near arch tilts slightly above the racing water, its bearing sill cracked beneath a loose timber wedge."
+            },
+            {
+              "when": { "flag": "seen:culvert-vault" },
+              "text": "Beneath the dripping shadow of the arch rib, a dry inspection ledge opens into the old sunken culvert vault."
+            },
+            {
+              "one": [
+                {
+                  "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "braced" } },
+                  "text": "Solid load-bearing bracing locks the cracked sill true beneath the arch."
+                },
+                {
+                  "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "stilled" } },
+                  "text": "A pale, windless stillness holds the fractured stone motionless without a single wooden wedge beneath it."
+                },
+                {
+                  "text": "The cracked sill groans whenever river surge strikes the pier."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "to": "bridgehead",
+          "label": "Step back to Ashford Bridgehead Camp",
+          "text": "You step back off the slick arch onto Ashford Bridgehead.",
+          "when": { "phase": "crossing" }
+        },
+        {
+          "to": "pier",
+          "label": "Advance onto the Central Pier",
+          "text": "You step carefully out onto the Central Pier where the Brass Waykeeper waits.",
+          "when": { "phase": "crossing" }
+        }
+      ]
+    },
+    {
+      "id": "pier",
+      "name": "Central Cantilever Pier",
+      "aliases": ["pier", "central pier", "bridge"],
+      "descriptions": [
+        {
+          "parts": [
+            {
+              "text": "The broad stone apron of the central pier spans the river toward the western road. The Brass Waykeeper stands squarely across the wheel-ruts, its hooded brass lantern lowered at bar-height. \"I walked beside your company while the valley road held,\" its flat brass voice says over the water. \"I will not pass travellers or heavy axles onto an unsafe span. Prove the bearing braced, or answer the measure cleanly.\""
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "to": "broken-arch",
+          "label": "Step back onto the Broken Arch",
+          "text": "You step back from the pier onto the Broken Arch approach.",
+          "when": { "phase": "crossing" }
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "id": "ashford-crossing-complete",
+      "when": { "flag": "ashford-complete" },
+      "summary": "Ashford Crossing stands settled on the record—its bridgehead, promises, and witnesses changed by how fifteen-year-old Aren carried the work.",
+      "continues": true
+    }
+  ],
+  "exclusive": [["still-span", "wither-edge"]]
+}

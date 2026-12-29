@@ -1,0 +1,4289 @@
+{
+  "schemaVersion": 2,
+  "id": "prologue",
+  "title": "The Fall of Highcairn",
+  "kind": "authored",
+  "premise": "A {boy}'s fortress home falls to a storm that moves against the wind. A mortal veteran must save who he can at the Sluice Gate and face the storm's champion on the walls before control returns to the {boy} among whoever survived.",
+  "provenance": {
+    "source": "authored"
+  },
+  "start": {
+    "phase": "opening",
+    "locations": {
+      "boy": "hearth",
+      "veteran": "rampart"
+    }
+  },
+  "setup": [
+    {
+      "character": {
+        "id": "boy",
+        "status": "present"
+      }
+    },
+    {
+      "character": {
+        "id": "veteran",
+        "status": "present"
+      }
+    },
+    {
+      "character": {
+        "id": "liss",
+        "status": "present",
+        "location": "hearth"
+      }
+    },
+    {
+      "character": {
+        "id": "wren",
+        "status": "present",
+        "location": "yard"
+      }
+    },
+    {
+      "character": {
+        "id": "hobb",
+        "status": "present",
+        "location": "gate"
+      }
+    },
+    {
+      "character": {
+        "id": "lower-ward",
+        "status": "present",
+        "location": "lower-ward"
+      }
+    },
+    {
+      "character": {
+        "id": "hearth-row",
+        "status": "present",
+        "location": "hearth-row"
+      }
+    },
+    {
+      "character": {
+        "id": "envoy-host",
+        "status": "unknown",
+        "location": "offstage"
+      }
+    },
+    {
+      "character": {
+        "id": "envoy-hollow",
+        "status": "unknown",
+        "location": "offstage"
+      }
+    },
+    {
+      "character": {
+        "id": "champion",
+        "status": "unknown",
+        "location": "offstage"
+      }
+    },
+    {
+      "give": {
+        "who": "veteran",
+        "item": "greatsword"
+      }
+    },
+    {
+      "learn": {
+        "who": "veteran",
+        "fact": "guardian",
+        "kind": "private",
+        "summary": "Has watched over Aren and Liss since their mother died three winters ago."
+      }
+    },
+    {
+      "learn": {
+        "who": "wren",
+        "fact": "cistern-trick",
+        "kind": "private",
+        "summary": "Master Ferrin's old trick: open the cistern valve under the winch-house grate and the counterweight's bucket fills, lifting the Sluice Gate without the winch."
+      }
+    },
+    {
+      "learn": {
+        "who": "liss",
+        "fact": "infirmary-duty",
+        "kind": "private",
+        "summary": "Promised the lower-ward infirmary she would bring bandages before dark."
+      }
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "title": "Evening in Highcairn",
+      "control": "boy",
+      "intro": "Highcairn holds the mountain the way a fist holds a stone. From the kitchen window of Hearth Row you can see most of it at once: Lantern Yard with its posts not yet lit, the Sluice Gate standing open between the upper fortress and the lower ward, river-mist rising off the terraces below.\n\nLiss is at the table rolling bandages with quick, impatient hands, humming the song she pretends she doesn't know. The fire is banked. Up on the Bell Rampart, Corvan is walking the evening watch, as he has every evening for as long as you can remember.\n\nOut past the valley a storm is coming in. It is coming in against the wind.",
+      "clock": {
+        "id": "dusk",
+        "start": 8,
+        "zeroText": "The last of the daylight goes out like a pinched wick.",
+        "onZero": [
+          {
+            "character": {
+              "id": "liss",
+              "location": "lower-ward"
+            }
+          },
+          {
+            "character": {
+              "id": "hobb",
+              "status": "wounded"
+            }
+          },
+          {
+            "place": {
+              "who": "veteran",
+              "location": "yard"
+            }
+          },
+          {
+            "place": {
+              "who": "boy",
+              "location": "yard"
+            }
+          },
+          {
+            "phase": "storm"
+          }
+        ],
+        "label": "Daylight left"
+      }
+    },
+    {
+      "id": "storm",
+      "title": "The Storm Breaks",
+      "control": "boy",
+      "intro": "The light goes wrong first: green, then silver, then gone. Then the bells.\n\nThe storm comes over the eastern wall like a wave over a seawall, and in it are shapes—long, low, quick things with lightning caught in their ribs. A lamp-post goes over. Someone is screaming the word gate. Below, the Sluice Gate drops with a sound like the end of the world, and the winch house coughs out a spray of broken iron.\n\nCorvan is suddenly there in the middle of Lantern Yard, greatsword drawn, rain streaming off his pine-green cloak. “Aren. The keep. Now.”",
+      "clock": {
+        "id": "scramble",
+        "start": 2,
+        "zeroText": "There is no more time. Corvan's hand closes on your collar and he all but throws you toward the keep stair. “Run!”",
+        "onZero": [
+          {
+            "if": {
+              "not": {
+                "flag": "wren-with-veteran"
+              }
+            },
+            "then": [
+              {
+                "character": {
+                  "id": "wren",
+                  "location": "well-house"
+                }
+              }
+            ]
+          },
+          {
+            "place": {
+              "who": "boy",
+              "location": "keep"
+            }
+          },
+          {
+            "place": {
+              "who": "veteran",
+              "location": "gate"
+            }
+          },
+          {
+            "phase": "gate"
+          }
+        ],
+        "label": "Moments to act"
+      }
+    },
+    {
+      "id": "gate",
+      "title": "The Sluice Gate",
+      "control": "veteran",
+      "intro": "You are Corvan.\n\nForty years of soldiering have taught you that the worst moment of a fight is the one where everyone turns to look at you. This is that moment. Hobb is down. The winch has torn itself apart. On the far side of the Sluice Gate the lower ward is drowning, Liss is somewhere in it, and the things in the water are getting closer.\n\nTwo figures have taken an interest. On the gatehouse roof stands something silver that the rain will not touch. Among the fallen defenders kneels someone holding a lantern of green flame.\n\n“Take my hand,” says the silver one, without raising its voice. “I can hold the passage.”",
+      "clock": {
+        "id": "gate",
+        "start": 6,
+        "zeroText": "The Sluice Gate bursts.\n\nIt goes all at once—bars, oak, the guards behind it—and the lower ward comes through on a wall of black water with the storm-things riding it. You hold the gateway for as long as a man can hold anything, and then longer, and it is not enough. When the water drops, the lower ward is gone. You do not see Liss. You drag yourself up the gatehouse stair because the bell is up there, and the postern, and whoever is still alive.",
+        "onZero": [
+          {
+            "set": "rescue",
+            "value": "failed"
+          },
+          {
+            "character": {
+              "id": "liss",
+              "status": "missing",
+              "location": "lower-ward"
+            }
+          },
+          {
+            "character": {
+              "id": "lower-ward",
+              "status": "lost"
+            }
+          },
+          {
+            "if": {
+              "not": {
+                "status": {
+                  "who": "hobb",
+                  "is": [
+                    "lost",
+                    "bound"
+                  ]
+                }
+              }
+            },
+            "then": [
+              {
+                "character": {
+                  "id": "hobb",
+                  "status": "lost"
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "wren-with-veteran"
+            },
+            "then": [
+              {
+                "learn": {
+                  "who": "wren",
+                  "fact": "rescue-failed",
+                  "kind": "witnessed",
+                  "summary": "Watched the Sluice Gate burst and the lower ward go under while Corvan fought to hold it."
+                }
+              }
+            ]
+          },
+          {
+            "learn": {
+              "who": "veteran",
+              "fact": "gate-burst",
+              "kind": "witnessed",
+              "summary": "Could not hold the Sluice Gate; the lower ward was lost and Liss was not seen."
+            }
+          },
+          {
+            "place": {
+              "who": "veteran",
+              "location": "rampart"
+            }
+          },
+          {
+            "phase": "rampart"
+          }
+        ],
+        "label": "Blows the gate can take"
+      }
+    },
+    {
+      "id": "rampart",
+      "title": "The Bell Rampart",
+      "control": "veteran",
+      "intro": "The gatehouse stair spits you out onto the Bell Rampart and into the full fury of the storm.\n\nThe thing waiting there is twice your height: a knight of black iron and running water, antlered like a stag, and on its brow a crown of stormglass from which a living thread of lightning climbs into the clouds. Each time the thread pulses, the storm answers. It has turned toward the Goat Postern, where the stair runs down the mountain—the only way out for anyone still inside these walls—and lifted one hand. Lightning is gathering in it.\n\nThe evacuation bell hangs beside you, silent. Hearth Row has not been told to run."
+    },
+    {
+      "id": "aftermath",
+      "title": "The Goat Postern",
+      "control": "boy",
+      "intro": "You are Aren again, and it is nearly dawn.\n\nThe Goat Postern is a crack in the mountain's shoulder, a stair cut down into the rock, and the survivors of Highcairn are crowded at its head in the grey light, soaked and silent, counting one another. Behind you the fortress still burns in places. The storm has drawn back into the east, sullen and slow.\n\nNo one can tell you where Corvan is."
+    }
+  ],
+  "locations": [
+    {
+      "id": "hearth",
+      "name": "Hearth Row",
+      "descriptions": [
+        {
+          "text": "A narrow house of warm stone pressed against the inner wall: a banked fire, a scrubbed table, a window facing east over the valley. Your mother's iron kettle still hangs by the hearth, three winters after her."
+        }
+      ],
+      "exits": [
+        {
+          "to": "yard",
+          "label": "Go out into Lantern Yard",
+          "when": {
+            "phase": "opening"
+          }
+        }
+      ],
+      "aliases": [
+        "home",
+        "house",
+        "kitchen"
+      ]
+    },
+    {
+      "id": "yard",
+      "name": "Lantern Yard",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "storm"
+          },
+          "text": "Lantern Yard in the storm: lamp-posts down, market stalls burning despite the rain, people running every way at once. The gate road drops toward the Sluice Gate, closed now. The keep stair climbs toward the upper keep and whatever safety is left."
+        },
+        {
+          "text": "The fortress's crowded heart: a cobbled square of market stalls folding up for the night, lamp-posts waiting for the lamplighter, a stone well with a creaking pulley. To the south the gate road runs down to the Sluice Gate. A stair climbs the inner wall to the Bell Rampart."
+        }
+      ],
+      "exits": [
+        {
+          "to": "hearth",
+          "label": "Go home to Hearth Row",
+          "when": {
+            "phase": "opening"
+          }
+        },
+        {
+          "to": "gate",
+          "label": "Walk down to the Sluice Gate",
+          "when": {
+            "phase": "opening"
+          }
+        }
+      ],
+      "aliases": [
+        "square",
+        "market"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "The Sluice Gate",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "gate"
+          },
+          "text": "The Sluice Gate is down. Rain sheets off its iron bars. Beyond them the lower ward is a churning dark—floodwater to the knee and rising—and in it, pressed against the bars, are the people who could not reach the gate before it fell. Behind them something with lightning in its ribs is moving through the water. The winch house door hangs open on a wrecked drum; the chain lies slack. The counterweight hangs crooked in its shaft. Water still runs along the groove in the stones."
+        },
+        {
+          "text": "An iron-shod oak portcullis hung between two squat towers, the only way between the upper fortress and the lower ward. It stands raised for the day's traffic. Beside it the winch house ticks with the slow turn of its great drum, and a counterweight as big as a cart hangs in its shaft. Water runs along a groove worn into the gate stones and vanishes beneath an iron grate."
+        }
+      ],
+      "exits": [
+        {
+          "to": "yard",
+          "label": "Climb back up to Lantern Yard",
+          "when": {
+            "phase": "opening"
+          }
+        }
+      ],
+      "aliases": [
+        "gatehouse",
+        "sluice"
+      ]
+    },
+    {
+      "id": "rampart",
+      "name": "The Bell Rampart",
+      "descriptions": [
+        {
+          "when": {
+            "phase": "rampart"
+          },
+          "text": "The wall-walk above the gate, slick with rain and lit in flashes. The evacuation bell hangs from its iron frame. A signal brazier gutters beside it. Far below, the Goat Postern stair glimmers down the mountainside. Between you and all of it stands the Stormcrowned."
+        },
+        {
+          "text": "The wall-walk above the gate, with its great bronze bell and iron brazier, and the whole valley spread out below."
+        }
+      ],
+      "exits": [],
+      "aliases": [
+        "wall",
+        "walls",
+        "battlements"
+      ]
+    },
+    {
+      "id": "postern",
+      "name": "The Goat Postern",
+      "descriptions": [
+        {
+          "text": "A narrow door in the outer wall and a stair cut down into the mountainside, slick with rain. The survivors crowd its head beneath a lean-to of broken shutters. Beside the stair, the flood channel spills out of the fortress through a rusted grate and falls away into the gorge."
+        }
+      ],
+      "exits": [],
+      "aliases": [
+        "stair",
+        "survivors camp"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "window",
+      "name": "the east window",
+      "location": "hearth",
+      "aliases": [
+        "window",
+        "storm",
+        "sky",
+        "clouds",
+        "valley"
+      ],
+      "when": {
+        "phase": "opening"
+      },
+      "descriptions": [
+        {
+          "text": "The storm is wrong. It is coming up the valley against the wind, a wall of cloud the colour of a bruise, and inside it lightning walks—green, then silver, then green again—like something with legs."
+        }
+      ]
+    },
+    {
+      "id": "hearth-fire",
+      "name": "the banked fire",
+      "location": "hearth",
+      "aliases": [
+        "fire",
+        "hearth",
+        "kettle"
+      ],
+      "descriptions": [
+        {
+          "text": "Liss has banked the coals for the night. Your mother's iron kettle hangs above them, dented on one side where you dropped it the winter you were seven. No one has ever suggested replacing it."
+        }
+      ]
+    },
+    {
+      "id": "well",
+      "name": "the well",
+      "location": "yard",
+      "aliases": [
+        "well",
+        "pulley",
+        "well-house"
+      ],
+      "descriptions": [
+        {
+          "text": "An old stone well with a slate roof and a pulley that complains on every turn. The well-house beside it is where children hide when they are supposed to be working. You would know."
+        }
+      ]
+    },
+    {
+      "id": "chain-cart",
+      "name": "Wren's handcart",
+      "location": "yard",
+      "aliases": [
+        "cart",
+        "handcart",
+        "chain",
+        "grease"
+      ],
+      "when": {
+        "phase": "opening"
+      },
+      "descriptions": [
+        {
+          "text": "A handcart heaped with spare chain, grease-pots and Master Ferrin's heavy tools, each one stamped with his mark. A coil of links lies half-greased across the cobbles."
+        }
+      ]
+    },
+    {
+      "id": "sluice-gate",
+      "name": "the Sluice Gate",
+      "location": "gate",
+      "aliases": [
+        "gate",
+        "portcullis",
+        "bars",
+        "sluice gate"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "gate"
+          },
+          "text": "Iron-shod oak, a hand thick. The chain that should lift it lies slack across the wrecked winch drum. You set your palm to the bars and feel the blows landing on the far side, one after another, each closer than the last."
+        },
+        {
+          "text": "Iron-shod oak, raised high in its groove for the day's carts. Master Ferrin calls it the finest gate in the north, usually while complaining about it."
+        }
+      ]
+    },
+    {
+      "id": "water-groove",
+      "name": "the groove in the stones",
+      "location": "gate",
+      "aliases": [
+        "groove",
+        "water",
+        "channel",
+        "stones",
+        "runnel"
+      ],
+      "descriptions": [
+        {
+          "text": "A groove worn deep into the gate stones by centuries of runoff. The water runs along it fast and purposeful toward an iron grate beside the winch house."
+        }
+      ]
+    },
+    {
+      "id": "winch-house",
+      "name": "the winch house",
+      "location": "gate",
+      "aliases": [
+        "winch",
+        "drum",
+        "winch house",
+        "spokes"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "gate"
+          },
+          "text": "The great drum has jumped its axle. Three of its iron spokes have snapped clean through; a fourth hangs by a single rivet—a bar of good iron as long as your arm."
+        },
+        {
+          "text": "A squat stone house around a drum taller than a man, turning with a slow, grinding tick. It sounds unhappy. Wren says it always sounds unhappy."
+        }
+      ]
+    },
+    {
+      "id": "counterweight",
+      "name": "the counterweight",
+      "location": "gate",
+      "aliases": [
+        "counterweight",
+        "bucket",
+        "shaft",
+        "weight"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "phase": "gate"
+          },
+          "text": "A stone-and-iron counterweight hangs crooked in its shaft, a huge bucket of riveted plate bolted to its top. The bucket is dry. Whoever built this meant it to hold water."
+        },
+        {
+          "text": "A counterweight as big as a cart hanging in a stone shaft, with an odd riveted bucket bolted to its top. Nobody you've asked knows what the bucket is for."
+        }
+      ]
+    },
+    {
+      "id": "valve",
+      "name": "the valve under the grate",
+      "location": "gate",
+      "hidden": true,
+      "aliases": [
+        "valve",
+        "wheel",
+        "valve wheel",
+        "cistern",
+        "pipe"
+      ],
+      "descriptions": [
+        {
+          "text": "Under the iron grate, a valve wheel the size of a cart-wheel hub, furred orange with rust. A pipe climbs from it up the counterweight shaft toward the dry bucket."
+        }
+      ]
+    },
+    {
+      "id": "lower-ward-folk",
+      "name": "the people beyond the gate",
+      "location": "gate",
+      "aliases": [
+        "civilians",
+        "people",
+        "families",
+        "liss",
+        "lower ward",
+        "crowd"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "descriptions": [
+        {
+          "text": "Faces through the bars: the cooper's family, the infirmary sisters, children held up out of the water. Liss is among them, her apron dark with rain, a stranger's child on her hip."
+        }
+      ]
+    },
+    {
+      "id": "guards",
+      "name": "the guards",
+      "location": "gate",
+      "aliases": [
+        "guards",
+        "soldiers",
+        "spears",
+        "men"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "descriptions": [
+        {
+          "text": "Three guards with spears, white-faced, giving ground a step with every blow against the gate."
+        }
+      ]
+    },
+    {
+      "id": "silver-stranger",
+      "name": "the silver stranger",
+      "location": "gate",
+      "aliases": [
+        "silver",
+        "stranger",
+        "angel",
+        "figure",
+        "roof",
+        "host"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "descriptions": [
+        {
+          "text": "On the gatehouse roof stands a figure in silver, untouched by the rain. It has been watching the dying with patient, impersonal attention. Now, for the first time, it is watching you."
+        }
+      ]
+    },
+    {
+      "id": "lantern-bearer",
+      "name": "the lantern-bearer",
+      "location": "gate",
+      "aliases": [
+        "lantern",
+        "lantern-bearer",
+        "bearer",
+        "green",
+        "demon",
+        "hollow"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "descriptions": [
+        {
+          "text": "Among the fallen defenders kneels a thin figure holding a lantern of green flame. It looks at the dead the way a farmer looks at a field."
+        }
+      ]
+    },
+    {
+      "id": "champion",
+      "name": "the Stormcrowned",
+      "location": "rampart",
+      "aliases": [
+        "champion",
+        "knight",
+        "stormcrowned",
+        "monster",
+        "it"
+      ],
+      "when": {
+        "phase": "rampart"
+      },
+      "descriptions": [
+        {
+          "text": "Black iron and running water, antlered like a stag, twice your height. It moves slower than it looks, and then much faster. Its guard is good. You would need to draw it open before a blow could land where it matters."
+        }
+      ]
+    },
+    {
+      "id": "crown",
+      "name": "the stormglass crown",
+      "location": "rampart",
+      "aliases": [
+        "crown",
+        "stormglass",
+        "lightning",
+        "thread"
+      ],
+      "when": {
+        "phase": "rampart"
+      },
+      "descriptions": [
+        {
+          "text": "A ring of stormglass on its brow, and from it a living thread of lightning climbing into the clouds. Every pulse of the thread, the storm answers. Whatever this thing is, the crown is what makes it the storm's."
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "name": "the evacuation bell",
+      "location": "rampart",
+      "aliases": [
+        "bell",
+        "rope",
+        "signal"
+      ],
+      "when": {
+        "phase": "rampart"
+      },
+      "descriptions": [
+        {
+          "text": "The great bronze evacuation bell. One pull and every soul in Hearth Row knows to run for the postern."
+        }
+      ]
+    },
+    {
+      "id": "brazier",
+      "name": "the signal brazier",
+      "location": "rampart",
+      "aliases": [
+        "brazier",
+        "fire",
+        "coals",
+        "oil"
+      ],
+      "when": {
+        "phase": "rampart"
+      },
+      "descriptions": [
+        {
+          "text": "An iron signal brazier on a squat tripod, heaped with oil-soaked coals, guttering in the rain but still burning."
+        }
+      ]
+    },
+    {
+      "id": "lower-ward-families",
+      "name": "the lower-ward families",
+      "location": "postern",
+      "aliases": [
+        "families",
+        "survivors",
+        "lower ward",
+        "people"
+      ],
+      "when": {
+        "phase": "aftermath"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "rescue",
+            "eq": "holy"
+          },
+          "text": "The lower-ward families huddle together, wrung out and alive. More than one keeps glancing up at the thread of silver light that hangs over the stair, as though it might be listening. It might."
+        },
+        {
+          "when": {
+            "flag": "rescue",
+            "eq": "hollow"
+          },
+          "text": "The lower-ward families are here and alive—and every one of them keeps as far as they can from the edge of the torchlight, where the bound dead stand in a quiet row. Sergeant Hobb is among them. His eyes are green."
+        },
+        {
+          "when": {
+            "flag": "rescue",
+            "eq": "mortal"
+          },
+          "text": "The lower-ward families are here, alive, soaked to the skin. The cooper's wife keeps telling anyone who will listen how the gate rose by itself on a roar of water."
+        },
+        {
+          "text": "Of the lower ward there is almost no one: a handful who climbed the gatehouse before it burst. They do not speak. Nobody asks them to."
+        }
+      ]
+    },
+    {
+      "id": "hearth-row-folk",
+      "name": "your neighbours",
+      "location": "postern",
+      "aliases": [
+        "neighbours",
+        "neighbors",
+        "hearth row",
+        "maud",
+        "darrow"
+      ],
+      "when": {
+        "phase": "aftermath"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "status": {
+              "who": "hearth-row",
+              "is": "safe"
+            }
+          },
+          "text": "Your neighbours from Hearth Row are here—the baker, old Maud, the three Darrow children—because the bell rang and they ran."
+        },
+        {
+          "text": "Hearth Row is not here. The bell never rang. You keep looking back up the stair for faces that do not come."
+        }
+      ]
+    },
+    {
+      "id": "veteran-cloak-feature",
+      "name": "Corvan's cloak",
+      "location": "postern",
+      "aliases": [
+        "cloak",
+        "corvan's cloak",
+        "green cloak",
+        "spike",
+        "grate"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "not": {
+              "has": {
+                "who": "boy",
+                "item": "veteran-cloak"
+              }
+            }
+          }
+        ]
+      },
+      "descriptions": [
+        {
+          "text": "Snagged on the rusted grate where the flood channel spills out past the postern, flapping in the wind: a long cloak of pine-green wool, torn half through and scorched along one edge. Corvan's."
+        }
+      ]
+    },
+    {
+      "id": "shard",
+      "name": "the glittering shard",
+      "location": "postern",
+      "aliases": [
+        "shard",
+        "glass",
+        "stormglass",
+        "glitter"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "flag": "champion-wound",
+            "eq": "crown-shattered"
+          },
+          {
+            "not": {
+              "has": {
+                "who": "boy",
+                "item": "stormglass-shard"
+              }
+            }
+          }
+        ]
+      },
+      "descriptions": [
+        {
+          "text": "Caught in the grate beside the cloak, something glitters: a shard of stormglass as long as your finger, still faintly humming."
+        }
+      ]
+    },
+    {
+      "id": "bound-dead",
+      "name": "the bound dead",
+      "location": "postern",
+      "aliases": [
+        "dead",
+        "bound",
+        "spirits",
+        "hobb"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "faction": {
+              "id": "hollow",
+              "pact": true
+            }
+          }
+        ]
+      },
+      "descriptions": [
+        {
+          "text": "The bound defenders of the Sluice Gate wait at the edge of the light, patient as fence-posts. They are not following anyone in particular. They are waiting for Corvan, and he is not here."
+        }
+      ]
+    },
+    {
+      "id": "silver-thread",
+      "name": "the silver thread",
+      "location": "postern",
+      "aliases": [
+        "silver",
+        "light",
+        "thread"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "faction": {
+              "id": "host",
+              "pact": true
+            }
+          }
+        ]
+      },
+      "descriptions": [
+        {
+          "text": "A thread of silver light hangs in the air over the postern stair, faint as a spider's line at dawn. It does not move with the wind. Something is keeping an eye on the debt Corvan owes."
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "greatsword",
+      "name": "Corvan's greatsword",
+      "description": "A plain-hilted masterwork greatsword, older than Aren.",
+      "aliases": [
+        "sword",
+        "greatsword",
+        "blade",
+        "hilt"
+      ]
+    },
+    {
+      "id": "notched-greatsword",
+      "name": "Corvan's notched greatsword",
+      "description": "Corvan's greatsword, with a notch near the hilt you could lay a finger in.",
+      "aliases": [
+        "sword",
+        "greatsword",
+        "blade",
+        "hilt"
+      ]
+    },
+    {
+      "id": "winch-spoke",
+      "name": "iron winch spoke",
+      "description": "A bar of good iron as long as an arm, torn from the winch drum.",
+      "aliases": [
+        "spoke",
+        "iron spoke",
+        "bar",
+        "iron bar",
+        "crowbar"
+      ]
+    },
+    {
+      "id": "blue-scarf",
+      "name": "Liss's blue scarf",
+      "description": "Liss's blue scarf—your mother's, before that. Faded at the folds.",
+      "aliases": [
+        "scarf",
+        "blue scarf"
+      ]
+    },
+    {
+      "id": "veteran-cloak",
+      "name": "Corvan's cloak",
+      "description": "Corvan's pine-green cloak, torn and scorched. It still smells of him: oil, wool, rain.",
+      "aliases": [
+        "cloak"
+      ]
+    },
+    {
+      "id": "stormglass-shard",
+      "name": "stormglass shard",
+      "description": "A finger-length shard of the Stormcrowned's broken crown. It hums against your palm, and when the wind changes, so does the hum.",
+      "aliases": [
+        "shard",
+        "stormglass",
+        "glass"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "boy",
+      "name": "Aren",
+      "role": "the protagonist, twelve years old",
+      "description": "A fortress {boy}, quick and stubborn, raised by {his} sister and watched over by Corvan.",
+      "aliases": [
+        "aren"
+      ],
+      "recurring": true
+    },
+    {
+      "id": "veteran",
+      "name": "Corvan",
+      "role": "sworn sword of Highcairn",
+      "description": "A weathered mortal veteran with a masterwork greatsword and a pine-green cloak.",
+      "aliases": [
+        "corvan",
+        "veteran",
+        "old man"
+      ],
+      "voice": "Few words, all of them load-bearing.",
+      "recurring": true
+    },
+    {
+      "id": "liss",
+      "name": "Liss",
+      "role": "Aren's older sister",
+      "description": "Sixteen, practical, sharp-tongued, the person who holds Hearth Row together.",
+      "aliases": [
+        "liss",
+        "sister"
+      ],
+      "voice": "Brisk and teasing; scolds when frightened.",
+      "recurring": true
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "role": "the gatewright's apprentice, Aren's best friend",
+      "description": "Thirteen, grease to the elbows, cleverer with machines than with people.",
+      "aliases": [
+        "wren",
+        "apprentice",
+        "friend"
+      ],
+      "voice": "Blunt, quick, deflects with jokes; remembers everything.",
+      "recurring": true
+    },
+    {
+      "id": "hobb",
+      "name": "Sergeant Hobb",
+      "role": "sergeant of the Sluice Gate",
+      "description": "Thirty years on the gate, a spear, a squint and a bad knee.",
+      "aliases": [
+        "hobb",
+        "sergeant"
+      ]
+    },
+    {
+      "id": "lower-ward",
+      "name": "the lower-ward families",
+      "role": "townsfolk of the lower ward",
+      "description": "Coopers, infirmary sisters, river-folk.",
+      "aliases": [
+        "families",
+        "people",
+        "civilians"
+      ]
+    },
+    {
+      "id": "hearth-row",
+      "name": "the Hearth Row stragglers",
+      "role": "neighbours on Hearth Row",
+      "description": "The baker, old Maud, the Darrow children.",
+      "aliases": [
+        "neighbours",
+        "stragglers"
+      ]
+    },
+    {
+      "id": "envoy-host",
+      "name": "the silver stranger",
+      "role": "an envoy from above",
+      "description": "A figure in silver, untouched by rain, courteous and indifferent.",
+      "aliases": [
+        "silver stranger",
+        "stranger",
+        "angel",
+        "silver"
+      ]
+    },
+    {
+      "id": "envoy-hollow",
+      "name": "the lantern-bearer",
+      "role": "an envoy from below",
+      "description": "A thin figure with a lantern of green flame, at home among the dead.",
+      "aliases": [
+        "lantern-bearer",
+        "lantern bearer",
+        "bearer",
+        "demon"
+      ]
+    },
+    {
+      "id": "champion",
+      "name": "the Stormcrowned",
+      "role": "the storm's champion",
+      "description": "An antlered knight of black iron and running water, crowned with stormglass.",
+      "aliases": [
+        "stormcrowned",
+        "champion",
+        "knight"
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "talk-liss",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "location": "hearth",
+      "label": "Talk to Liss",
+      "priority": 10,
+      "npc": "liss",
+      "when": {
+        "phase": "opening"
+      },
+      "text": "“Don't look at me like that,” Liss says, not looking up. “Sister Amabel's out of linen and the lower ward's full of fools who cut themselves at harvest. I'll be back before the lamps.” She knots the last roll, then pulls the blue scarf from her neck and ties it round your wrist, tight. “Mother's. Hold it for me. Lose it and I'll drown you in the well.”\n\nShe kisses the top of your head, which she knows you hate, and is gone down the gate road with her basket on her hip.",
+      "facts": [
+        "Liss has gone down to the lower-ward infirmary.",
+        "Liss gave Aren their mother's blue scarf to hold."
+      ],
+      "effects": [
+        {
+          "give": {
+            "who": "boy",
+            "item": "blue-scarf"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "location": "lower-ward"
+          }
+        },
+        {
+          "set": "liss-left"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "liss-below",
+            "kind": "witnessed",
+            "summary": "Liss went down to the lower-ward infirmary with bandages."
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "gave-scarf",
+            "kind": "witnessed",
+            "summary": "Tied Mother's blue scarf round Aren's wrist before going down to the lower ward."
+          }
+        }
+      ]
+    },
+    {
+      "id": "talk-wren",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "wren",
+      "location": "yard",
+      "label": "Talk to Wren",
+      "priority": 9,
+      "npc": "wren",
+      "when": {
+        "phase": "opening"
+      },
+      "text": "Wren doesn't look up from the chain. “Ferrin says the storm-water'll be over the lower sills by midnight and the winch is grinding again, so guess who gets to grease four hundred links.” She jerks her chin at the gate road. “You know the Sluice Gate doesn't even need the winch? Ferrin showed me. There's a groove in the stones that runs to a cistern valve under the winch-house grate. Open it and the water fills the counterweight's bucket, and the gate lifts itself. Floods the whole winch house, so he'd skin me for telling.”\n\nShe finally looks at you, grease to the elbows. “Don't tell him I told you.”",
+      "facts": [
+        "A cistern valve under the winch-house grate can fill the counterweight's bucket and lift the Sluice Gate without the winch."
+      ],
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "cistern-trick",
+            "kind": "hearsay",
+            "summary": "Wren says a cistern valve under the winch-house grate fills the counterweight's bucket and lifts the Sluice Gate without the winch."
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "told-boy-cistern",
+            "kind": "witnessed",
+            "summary": "Told Aren about Master Ferrin's cistern trick."
+          }
+        },
+        {
+          "reveal": "valve"
+        }
+      ]
+    },
+    {
+      "id": "promise-wren",
+      "actor": "boy",
+      "verb": "promise",
+      "target": "wren",
+      "location": "yard",
+      "label": "Promise Wren you'll come for her if the storm turns bad",
+      "priority": 8,
+      "npc": "wren",
+      "aliases": [
+        "swear",
+        "promise",
+        "come for her",
+        "find her"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "opening"
+          },
+          {
+            "done": "talk-wren"
+          }
+        ]
+      },
+      "text": "“If it gets bad tonight,” you say, “I'll come and find you.”\n\nWren snorts. “You? You'll be under your bed.” But she holds out a greasy little finger, and you hook it with yours the way you did when you were six. “Swear it, then.”\n\nYou swear it.",
+      "effects": [
+        {
+          "promise": {
+            "id": "find-wren",
+            "by": "boy",
+            "to": "wren",
+            "summary": "Come and find Wren if the storm turns bad",
+            "status": "made"
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "boy-promised",
+            "kind": "witnessed",
+            "summary": "Aren swore on their little fingers to come and find her if the storm turned bad."
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "disposition": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "talk-hobb-early",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "hobb",
+      "location": "gate",
+      "label": "Talk to Sergeant Hobb",
+      "priority": 3,
+      "npc": "hobb",
+      "when": {
+        "phase": "opening"
+      },
+      "text": "Sergeant Hobb leans on his spear by the gate tower and squints east. “Off home with you, Aren. That sky's got a temper on it.” He spits over the parapet. “Thirty years on this gate. Never once seen weather come up against the wind.”",
+      "facts": [
+        "The storm is moving against the wind; Hobb has never seen that in thirty years."
+      ],
+      "effects": [
+        {
+          "learn": {
+            "who": "hobb",
+            "fact": "saw-boy",
+            "kind": "witnessed",
+            "summary": "Sent Aren home before the storm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "heart-hobb-old-days",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "hobb",
+      "location": "gate",
+      "npc": "hobb",
+      "label": "Get Hobb talking about the old days",
+      "priority": 3,
+      "aliases": [
+        "old days",
+        "ask hobb about the old days",
+        "keep hobb talking",
+        "stories"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "opening"
+          },
+          {
+            "done": "talk-hobb-early"
+          },
+          {
+            "attr": {
+              "name": "heart",
+              "gte": 3
+            }
+          }
+        ]
+      },
+      "text": "You don't go home. You lean on the parapet beside him and ask about the year the river froze, because you know he likes that one, and after a moment the squint softens.\n\n“Froze solid,” Hobb says. “Walked across it to the ferry landing with a lantern.” He is quiet a while, watching the east. Then, lower: “You listen, Aren. If this gate ever goes, you don't run for the keep with everyone else. You run for the Goat Postern. That stair goes all the way down the mountain, and nobody remembers it till they need it.”",
+      "facts": [
+        "Hobb says that if the gate ever falls, the Goat Postern stair is the way down the mountain."
+      ],
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "hobb-postern",
+            "kind": "hearsay",
+            "summary": "Hobb said that if the gate ever falls, the Goat Postern stair is the way down the mountain."
+          }
+        },
+        {
+          "learn": {
+            "who": "hobb",
+            "fact": "told-boy-postern",
+            "kind": "witnessed",
+            "summary": "Told Aren to run for the Goat Postern if the gate ever goes."
+          }
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "disposition": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boy-trace-groove",
+      "actor": "boy",
+      "verb": "examine",
+      "target": "water-groove",
+      "location": "gate",
+      "label": "Follow the groove in the stones",
+      "priority": 4,
+      "when": {
+        "phase": "opening"
+      },
+      "text": "You crouch and follow the groove with a finger. The water runs along it fast and purposeful and drops through an iron grate beside the winch house. Peering down, you can just make out a valve wheel furred with rust, and a pipe climbing the counterweight shaft.",
+      "effects": [
+        {
+          "reveal": "valve"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "saw-valve",
+            "kind": "witnessed",
+            "summary": "Found a rusted valve wheel under the winch-house grate, piped up to the counterweight."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wits-reason-valve",
+      "actor": "boy",
+      "verb": "examine",
+      "target": "counterweight",
+      "location": "gate",
+      "label": "Puzzle out what the pipe and the counterweight are for",
+      "priority": 4,
+      "aliases": [
+        "think",
+        "work out",
+        "figure out",
+        "puzzle",
+        "reason",
+        "counterweight",
+        "what is the valve for"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "opening"
+          },
+          {
+            "flag": "seen:valve"
+          },
+          {
+            "attr": {
+              "name": "wits",
+              "gte": 3
+            }
+          },
+          {
+            "not": {
+              "knows": {
+                "who": "boy",
+                "fact": "cistern-trick"
+              }
+            }
+          }
+        ]
+      },
+      "text": "You sit back on your heels and make yourself think it through. The pipe climbs the counterweight shaft, and the counterweight is a great iron bucket. Fill the bucket and it gets heavier. Let it get heavy enough and it would drag the gate up on its own: no winch, no chain-gang, just water doing the work.\n\nSomebody built this gate to open itself if the winch ever failed. You are almost sure of it.",
+      "facts": [
+        "Filling the counterweight's bucket through the valve would lift the Sluice Gate without the winch."
+      ],
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "cistern-trick",
+            "kind": "witnessed",
+            "summary": "Worked out from the pipe and the counterweight that filling the bucket through the valve would lift the Sluice Gate without the winch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "watch-storm",
+      "actor": "boy",
+      "verb": "go",
+      "target": "rampart",
+      "location": "yard",
+      "label": "Climb to the Bell Rampart to watch the storm",
+      "priority": 1,
+      "aliases": [
+        "climb",
+        "watch",
+        "wall",
+        "rampart",
+        "stair"
+      ],
+      "when": {
+        "phase": "opening"
+      },
+      "text": "You take the wall stair two at a time. From the top the storm fills the whole eastern sky, and inside it lightning walks like something with legs. Corvan is there at the parapet. He looks at the storm, then at you, and says only, “Go home, Aren.” You are halfway down the stair again when the light changes.",
+      "effects": [
+        {
+          "character": {
+            "id": "liss",
+            "location": "lower-ward"
+          }
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "wounded"
+          }
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "yard"
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "yard"
+          }
+        },
+        {
+          "phase": "storm"
+        }
+      ]
+    },
+    {
+      "id": "find-wren-promised",
+      "actor": "boy",
+      "verb": "go",
+      "target": "wren",
+      "location": "yard",
+      "label": "Run to find Wren",
+      "priority": 6,
+      "aliases": [
+        "find wren",
+        "wren",
+        "keep my promise",
+        "go to wren",
+        "help wren"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "promise": {
+              "id": "find-wren",
+              "status": "made"
+            }
+          }
+        ]
+      },
+      "text": "You run—not for the keep, but down the gate road, where Wren's handcart lies on its side and Wren is crouched behind it, white-faced, a grease-pot clutched like a weapon.\n\n“You came,” she says, as if it's the stupidest thing she's ever heard, and grabs your hand. You haul her back up toward the light and run straight into Corvan.\n\n“I know that winch better than anyone alive,” Wren tells him before he can speak. He looks at her for one heartbeat. “Then you're with me.”",
+      "effects": [
+        {
+          "promise": {
+            "id": "find-wren",
+            "by": "boy",
+            "to": "wren",
+            "summary": "Come and find Wren if the storm turns bad",
+            "status": "kept"
+          }
+        },
+        {
+          "set": "wren-with-veteran"
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "gate",
+            "disposition": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "boy-came",
+            "kind": "witnessed",
+            "summary": "Aren came back for her through the storm, as {he} swore {he} would."
+          }
+        }
+      ]
+    },
+    {
+      "id": "find-wren",
+      "actor": "boy",
+      "verb": "go",
+      "target": "wren",
+      "location": "yard",
+      "label": "Run to find Wren",
+      "priority": 5,
+      "aliases": [
+        "find wren",
+        "wren",
+        "go to wren",
+        "help wren"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "not": {
+              "promise": {
+                "id": "find-wren",
+                "status": "made"
+              }
+            }
+          }
+        ]
+      },
+      "text": "You run—not for the keep, but down the gate road, where Wren's handcart lies on its side and Wren is crouched behind it, white-faced, a grease-pot clutched like a weapon. “What are you doing here?” she shouts, but she grabs your hand. You haul her back up toward the light and run straight into Corvan.\n\n“I know that winch better than anyone alive,” Wren tells him before he can speak. He looks at her for one heartbeat. “Then you're with me.”",
+      "effects": [
+        {
+          "set": "wren-with-veteran"
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "gate",
+            "disposition": 1
+          }
+        },
+        {
+          "learn": {
+            "who": "wren",
+            "fact": "boy-came",
+            "kind": "witnessed",
+            "summary": "Aren came for her through the storm, though nobody made {him}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tell-cistern",
+      "actor": "boy",
+      "verb": "tell",
+      "target": "veteran",
+      "location": "yard",
+      "label": "Tell Corvan what you know about the Sluice Gate",
+      "priority": 7,
+      "aliases": [
+        "valve",
+        "cistern",
+        "groove",
+        "counterweight",
+        "gate",
+        "winch"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "any": [
+              {
+                "knows": {
+                  "who": "boy",
+                  "fact": "cistern-trick"
+                }
+              },
+              {
+                "knows": {
+                  "who": "boy",
+                  "fact": "saw-valve"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "text": "“Corvan! The gate—you don't need the winch!” The words fall over each other. “There's a valve under the winch-house grate. The groove in the stones runs to it. Open it and the water fills the counterweight and the gate lifts itself!”\n\nHe stares at you for one long heartbeat, rain streaming off his brow. Then he nods once, the way he nods at sergeants.",
+      "effects": [
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "cistern-trick",
+            "kind": "hearsay",
+            "summary": "Aren says a valve under the winch-house grate fills the counterweight and lifts the Sluice Gate."
+          }
+        },
+        {
+          "set": "boy-told-cistern"
+        },
+        {
+          "reveal": "valve"
+        }
+      ]
+    },
+    {
+      "id": "tell-liss",
+      "actor": "boy",
+      "verb": "tell",
+      "target": "veteran",
+      "location": "yard",
+      "label": "Tell Corvan that Liss is in the lower ward",
+      "priority": 6,
+      "aliases": [
+        "liss",
+        "sister",
+        "lower ward",
+        "infirmary"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "flag": "liss-left"
+          }
+        ]
+      },
+      "text": "“Liss went down to the infirmary—she's in the lower ward!”\n\nSomething closes in Corvan's face like a door. “Then that's where I'm going.”",
+      "effects": [
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "liss-below",
+            "kind": "hearsay",
+            "summary": "Aren says Liss is in the lower ward."
+          }
+        }
+      ]
+    },
+    {
+      "id": "run-to-keep",
+      "actor": "boy",
+      "verb": "go",
+      "target": "keep",
+      "location": "yard",
+      "label": "Do as Corvan says and run for the keep",
+      "priority": 2,
+      "aliases": [
+        "keep",
+        "run",
+        "flee",
+        "obey",
+        "safety"
+      ],
+      "when": {
+        "phase": "storm"
+      },
+      "text": "You run. Behind you Corvan's voice rises over the storm, calling the guards to the Sluice Gate.",
+      "effects": [
+        {
+          "if": {
+            "not": {
+              "flag": "wren-with-veteran"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "wren",
+                "location": "well-house"
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "keep"
+          }
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "gate"
+          }
+        },
+        {
+          "phase": "gate"
+        }
+      ]
+    },
+    {
+      "id": "grit-lamplighter",
+      "actor": "boy",
+      "verb": "use",
+      "target": "well",
+      "location": "yard",
+      "label": "Heave the fallen lamp-post off the lamplighter",
+      "priority": 3,
+      "aliases": [
+        "lamplighter",
+        "lamp-post",
+        "lamp post",
+        "heave",
+        "lift",
+        "drag",
+        "trapped"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "storm"
+          },
+          {
+            "attr": {
+              "name": "grit",
+              "gte": 3
+            }
+          }
+        ]
+      },
+      "text": "Old Tam the lamplighter is pinned under the post that went over by the well, and nobody else has seen him. You get your shoulder under the iron and push until your vision goes white at the edges. It shifts a hand's breadth. Then another. Tam drags himself clear, gasping, and limps for the well-house.\n\nIt cost you time you did not have.",
+      "facts": [
+        "Aren heaved a fallen lamp-post off the lamplighter during the storm."
+      ],
+      "effects": [
+        {
+          "deed": {
+            "kind": "courage",
+            "summary": "Aren heaved a fallen lamp-post off old Tam the lamplighter in the storm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rally-guards",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "guards",
+      "location": "gate",
+      "label": "Order the guards to brace the gate",
+      "priority": 6,
+      "aliases": [
+        "brace",
+        "rally",
+        "hold",
+        "order",
+        "guards",
+        "spears"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "done": "threaten-guards"
+            }
+          }
+        ]
+      },
+      "text": "“Spears in the bars! Brace!” Three white-faced guards jam their spear-butts into the gate's crossbars and set their shoulders, and the next blow from the far side shakes them but does not break them. It will not hold forever. It will hold a little while.",
+      "effects": [
+        {
+          "clock": {
+            "id": "gate",
+            "delta": 3
+          }
+        },
+        {
+          "set": "guards-bracing"
+        }
+      ]
+    },
+    {
+      "id": "threaten-guards",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "guards",
+      "location": "gate",
+      "label": "Drive the guards back to the bars at swordpoint",
+      "priority": 2,
+      "aliases": [
+        "threaten",
+        "swordpoint",
+        "force them",
+        "make them",
+        "drive",
+        "at sword point"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "done": "rally-guards"
+            }
+          }
+        ]
+      },
+      "text": "You put the point of your greatsword to the nearest guard's throat. “Back to the bars or I open you myself.” They go. They jam their spears into the crossbars and brace, and the gate holds, and not one of them will meet your eye.",
+      "effects": [
+        {
+          "clock": {
+            "id": "gate",
+            "delta": 3
+          }
+        },
+        {
+          "set": "guards-bracing"
+        },
+        {
+          "deed": {
+            "kind": "cruelty",
+            "summary": "Corvan drove terrified guards back to the gate at swordpoint."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vet-trace-groove",
+      "actor": "veteran",
+      "verb": "examine",
+      "target": "water-groove",
+      "location": "gate",
+      "label": "Follow the groove in the stones",
+      "priority": 5,
+      "aliases": [
+        "groove",
+        "water",
+        "where the water goes",
+        "channel",
+        "follow"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "text": "You follow the groove with your eyes, then your feet. The rainwater runs along it fast and purposeful to an iron grate beside the winch house. Under the grate sits a valve wheel furred with rust, and a pipe climbs from it straight up the counterweight shaft to that dry riveted bucket. Someone built this gate to lift itself.",
+      "facts": [
+        "A rusted valve under the winch-house grate feeds the counterweight's bucket."
+      ],
+      "effects": [
+        {
+          "reveal": "valve"
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "saw-valve",
+            "kind": "witnessed",
+            "summary": "Found the valve under the winch-house grate that feeds the counterweight's bucket."
+          }
+        }
+      ]
+    },
+    {
+      "id": "search-winch-house",
+      "actor": "veteran",
+      "verb": "examine",
+      "target": "winch-house",
+      "location": "gate",
+      "label": "Search the wrecked winch house",
+      "priority": 3,
+      "aliases": [
+        "winch",
+        "drum",
+        "spoke",
+        "bar",
+        "lever",
+        "search",
+        "iron"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "text": "The great drum has jumped its axle and three of its iron spokes have snapped clean through. A fourth hangs by one rivet. You wrench it free: a bar of good iron as long as your arm, heavy and honest.",
+      "effects": [
+        {
+          "give": {
+            "who": "veteran",
+            "item": "winch-spoke"
+          }
+        }
+      ]
+    },
+    {
+      "id": "talk-hobb",
+      "actor": "veteran",
+      "verb": "talk",
+      "target": "hobb",
+      "location": "gate",
+      "label": "Kneel beside Hobb",
+      "priority": 4,
+      "npc": "hobb",
+      "aliases": [
+        "hobb",
+        "sergeant",
+        "kneel",
+        "dying",
+        "comfort"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "status": {
+              "who": "hobb",
+              "is": "wounded"
+            }
+          }
+        ]
+      },
+      "text": "Hobb catches your wrist with a bloody hand. “Can't hold it, Corvan. Couldn't—” He coughs. His eyes slide past you to the thing with the green lantern, and he understands more than you would like him to. “If it comes to that… you use what's left of me. Better I'm good for something.”\n\nHis grip loosens. “Ferrin's bucket,” he whispers. “Old trick. Ask the apprentice…” He does not finish. You stay with him until he doesn't need you to.",
+      "facts": [
+        "Hobb consented to be used by the lantern-bearer's masters if it came to that.",
+        "Hobb mentioned 'Ferrin's bucket' and an old trick."
+      ],
+      "effects": [
+        {
+          "set": "hobb-consent"
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "hobb-consent",
+            "kind": "witnessed",
+            "summary": "Hobb gave his consent to be used, if it came to that, before he died."
+          }
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "ferrin-hint",
+            "kind": "hearsay",
+            "summary": "Hobb whispered about Ferrin's bucket and an old trick."
+          }
+        },
+        {
+          "deed": {
+            "kind": "mercy",
+            "summary": "Corvan stayed with Sergeant Hobb as he died, though time was short."
+          }
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "lost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ask-wren",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "wren",
+      "location": "gate",
+      "label": "Ask Wren about the winch",
+      "priority": 5,
+      "npc": "wren",
+      "aliases": [
+        "wren",
+        "apprentice",
+        "ask",
+        "winch",
+        "trick"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "flag": "wren-with-veteran"
+          }
+        ]
+      },
+      "text": "Wren is already pointing, shouting over the rain. “Don't bother with the drum, it's scrap! Ferrin's trick—the valve under that grate. Open it and the bucket fills and the weight drops and the gate comes up on its own. It's rusted solid, you'll need something to lever it!”",
+      "facts": [
+        "Wren says the valve under the grate will lift the gate, but it is rusted and needs a lever."
+      ],
+      "effects": [
+        {
+          "reveal": "valve"
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "cistern-trick",
+            "kind": "hearsay",
+            "summary": "Wren says the rusted valve under the grate lifts the gate if levered open."
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-civilians",
+      "actor": "veteran",
+      "verb": "talk",
+      "target": "lower-ward",
+      "location": "gate",
+      "label": "Call to the people beyond the gate",
+      "priority": 3,
+      "npc": "liss",
+      "aliases": [
+        "call",
+        "shout",
+        "people",
+        "civilians",
+        "families",
+        "liss",
+        "climb"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "text": "“To the towers! Climb!” you roar, and beyond the bars people scramble for the stonework, hauling children up out of the water. Liss's voice rises over the rest, organising, scolding, the way it always does.\n\n“Corvan!” she shouts. “It's coming—whatever it is, it's coming—”",
+      "effects": [
+        {
+          "clock": {
+            "id": "gate",
+            "delta": 1
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "saw-veteran",
+            "kind": "witnessed",
+            "summary": "Corvan came to the Sluice Gate for them and told them to climb."
+          }
+        },
+        {
+          "learn": {
+            "who": "veteran",
+            "fact": "liss-below",
+            "kind": "witnessed",
+            "summary": "Saw Liss alive beyond the Sluice Gate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "force-gate",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "sluice-gate",
+      "location": "gate",
+      "label": "Try to lift the gate by main strength",
+      "priority": 0,
+      "once": false,
+      "suggest": false,
+      "aliases": [
+        "lift",
+        "push",
+        "force",
+        "heave",
+        "strength",
+        "raise"
+      ],
+      "when": {
+        "phase": "gate"
+      },
+      "requires": {
+        "flag": "never-satisfied"
+      },
+      "blocked": "You set your shoulder under the crossbar and heave until your vision sparks. The gate does not rise a finger's breadth. The chain is fouled and the counterweight is dead weight; no man alive could lift this alone.",
+      "text": "unused"
+    },
+    {
+      "id": "talk-silver",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "envoy-host",
+      "location": "gate",
+      "label": "Ask the silver stranger what it wants in return",
+      "priority": 5,
+      "npc": "envoy-host",
+      "aliases": [
+        "silver",
+        "stranger",
+        "angel",
+        "ask",
+        "price",
+        "return",
+        "terms"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "faction": {
+                "id": "host",
+                "pact": true
+              }
+            }
+          }
+        ]
+      },
+      "text": "“And the price?”\n\nThe silver figure considers you as a scholar considers a footnote. “A deed,” it says. “Of my choosing, when I have need of it. You will not be asked to do anything you could not do.” It pauses. “You may be asked to do something you would not.”",
+      "facts": [
+        "The silver stranger's price is one deed of its choosing, to be named later."
+      ],
+      "effects": [
+        {
+          "set": "heard-host-terms"
+        },
+        {
+          "faction": {
+            "id": "host",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "accept-host",
+      "actor": "veteran",
+      "verb": "accept",
+      "target": "envoy-host",
+      "location": "gate",
+      "label": "Take the silver stranger's hand",
+      "priority": 4,
+      "major": true,
+      "npc": "envoy-host",
+      "aliases": [
+        "take",
+        "hand",
+        "accept",
+        "silver",
+        "angel",
+        "yes"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "faction": {
+                "id": "hollow",
+                "pact": true
+              }
+            }
+          },
+          {
+            "not": {
+              "flag": "refused-host"
+            }
+          }
+        ]
+      },
+      "text": "You reach up, and the silver hand closes around yours, cool and dry in the pouring rain.\n\nLight comes down out of the storm like a blade. It strikes the Sluice Gate and runs along its bars until every one burns white, and the things in the water shriek and fall back. Slowly, as though lifted on the light itself, the gate rises. The people of the lower ward pour through beneath it—Liss among them, the child still on her hip—and none of them can stop looking at the figure on the gatehouse roof.\n\n“A deed,” says the stranger, as the gate settles behind the last of them. “Of my choosing, when I have need of it. Remember.” Something warm has settled into your hand and not left. Dawnward, it whispers, though it has no voice.",
+      "facts": [
+        "Corvan accepted the silver stranger's help and owes its masters one deed of their choosing.",
+        "The gate rose on a pillar of light; the lower ward was saved."
+      ],
+      "effects": [
+        {
+          "set": "rescue",
+          "value": "holy"
+        },
+        {
+          "faction": {
+            "id": "host",
+            "pact": true,
+            "standing": 2,
+            "attention": 2,
+            "gift": "dawnward"
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "hostile": true,
+            "attention": 1
+          }
+        },
+        {
+          "ability": {
+            "who": "veteran",
+            "id": "dawnward",
+            "source": "host"
+          }
+        },
+        {
+          "promise": {
+            "id": "host-debt",
+            "by": "veteran",
+            "to": "envoy-host",
+            "summary": "Owe the silver stranger one deed of its choosing",
+            "status": "made"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "safe"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "wounded"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "status": "lost"
+              }
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "rescue-holy",
+            "kind": "witnessed",
+            "summary": "Saw a silver angel lift the gate on a pillar of light when Corvan took its hand."
+          }
+        },
+        {
+          "if": {
+            "flag": "wren-with-veteran"
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "wren",
+                "fact": "rescue-holy",
+                "kind": "witnessed",
+                "summary": "Watched Corvan take the silver angel's hand and the gate rise on a pillar of light."
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "rampart"
+          }
+        },
+        {
+          "phase": "rampart"
+        }
+      ]
+    },
+    {
+      "id": "refuse-host",
+      "actor": "veteran",
+      "verb": "refuse",
+      "target": "envoy-host",
+      "location": "gate",
+      "label": "Refuse the silver stranger",
+      "priority": 1,
+      "npc": "envoy-host",
+      "aliases": [
+        "refuse",
+        "no",
+        "decline",
+        "silver",
+        "angel"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "faction": {
+                "id": "host",
+                "pact": true
+              }
+            }
+          }
+        ]
+      },
+      "text": "“Keep your hand.”\n\nThe silver figure inclines its head, perfectly courteous, perfectly indifferent. “As you wish.” It does not leave. It goes on watching, the way you might watch a man try to swim a river in flood.",
+      "effects": [
+        {
+          "set": "refused-host"
+        },
+        {
+          "faction": {
+            "id": "host",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "talk-hollow",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "envoy-hollow",
+      "location": "gate",
+      "label": "Speak with the lantern-bearer",
+      "priority": 5,
+      "npc": "envoy-hollow",
+      "aliases": [
+        "lantern",
+        "bearer",
+        "green",
+        "demon",
+        "speak",
+        "price",
+        "offer"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "faction": {
+                "id": "hollow",
+                "pact": true
+              }
+            }
+          }
+        ]
+      },
+      "text": "The lantern-bearer doesn't get up. “Your dead are still strong,” it says, fond as a grandmother. “Stronger than the living, tonight. Lend them back their purpose and they'll haul your chain for you.” The green flame leans toward Hobb. “They'd walk with you after, of course. Until the debt is paid. That's only fair.”",
+      "facts": [
+        "The lantern-bearer offers to raise the fallen defenders to haul the chain; they would walk with Corvan until a debt is paid."
+      ],
+      "effects": [
+        {
+          "set": "heard-hollow-terms"
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "accept-hollow",
+      "actor": "veteran",
+      "verb": "accept",
+      "target": "envoy-hollow",
+      "location": "gate",
+      "label": "Accept the lantern-bearer's bargain",
+      "priority": 4,
+      "major": true,
+      "npc": "envoy-hollow",
+      "aliases": [
+        "accept",
+        "bargain",
+        "do it",
+        "lantern",
+        "raise",
+        "dead",
+        "yes"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "faction": {
+                "id": "host",
+                "pact": true
+              }
+            }
+          },
+          {
+            "not": {
+              "flag": "refused-hollow"
+            }
+          }
+        ]
+      },
+      "text": "“Do it,” you say.\n\nThe lantern-bearer smiles and opens its lantern. Green light spills across the fallen, and one by one the dead defenders of the Sluice Gate get to their feet—Hobb among them, his wound gone dark and dry—and walk without hurry to the slack chain. They take it in their grey hands and haul. The gate groans and rises. The people of the lower ward come through at a stumbling run, clutching each other, and not one of them will look at the dead who saved them.\n\nLiss looks. Liss looks at you.\n\n“They'll walk with you now,” murmurs the lantern-bearer. “Until the debt is paid. Don't fret. They don't mind. Mostly.” Something cold has settled into your hands and not left. Gravegrasp, it whispers, though it has no voice.",
+      "facts": [
+        "Corvan accepted the lantern-bearer's bargain; the fallen defenders were bound and hauled the gate open.",
+        "The lower ward was saved."
+      ],
+      "effects": [
+        {
+          "set": "rescue",
+          "value": "hollow"
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "pact": true,
+            "standing": 2,
+            "attention": 2,
+            "gift": "gravegrasp"
+          }
+        },
+        {
+          "faction": {
+            "id": "host",
+            "hostile": true,
+            "attention": 1
+          }
+        },
+        {
+          "ability": {
+            "who": "veteran",
+            "id": "gravegrasp",
+            "source": "hollow"
+          }
+        },
+        {
+          "promise": {
+            "id": "hollow-debt",
+            "by": "veteran",
+            "to": "envoy-hollow",
+            "summary": "The bound dead walk with Corvan until the lantern-bearer's debt is paid",
+            "status": "made"
+          }
+        },
+        {
+          "character": {
+            "id": "hobb",
+            "status": "bound"
+          }
+        },
+        {
+          "if": {
+            "flag": "hobb-consent"
+          },
+          "then": [
+            {
+              "event": {
+                "summary": "Hobb had given his consent before he died; Corvan honoured it."
+              }
+            }
+          ],
+          "else": [
+            {
+              "event": {
+                "summary": "The fallen defenders were bound without being asked.",
+                "pivotal": true
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "safe"
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "rescue-hollow",
+            "kind": "witnessed",
+            "summary": "Saw the dead defenders rise green-eyed and haul the gate open at Corvan's word."
+          }
+        },
+        {
+          "if": {
+            "flag": "wren-with-veteran"
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "wren",
+                "fact": "rescue-hollow",
+                "kind": "witnessed",
+                "summary": "Watched Sergeant Hobb stand up dead and haul the chain while Corvan gave the order."
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "rampart"
+          }
+        },
+        {
+          "phase": "rampart"
+        }
+      ]
+    },
+    {
+      "id": "refuse-hollow",
+      "actor": "veteran",
+      "verb": "refuse",
+      "target": "envoy-hollow",
+      "location": "gate",
+      "label": "Refuse the lantern-bearer",
+      "priority": 1,
+      "npc": "envoy-hollow",
+      "aliases": [
+        "refuse",
+        "no",
+        "decline",
+        "lantern",
+        "demon"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "not": {
+              "faction": {
+                "id": "hollow",
+                "pact": true
+              }
+            }
+          }
+        ]
+      },
+      "text": "“Leave my dead alone.”\n\nThe lantern-bearer shrugs and closes the shutter on its flame until only a green crack shows. “They're not yours,” it says mildly. “But as you like. I can wait. Waiting is most of what I do.”",
+      "effects": [
+        {
+          "set": "refused-hollow"
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "valve-by-hand",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "valve",
+      "location": "gate",
+      "label": "Try to turn the valve wheel",
+      "priority": 1,
+      "once": false,
+      "aliases": [
+        "turn",
+        "hands",
+        "wheel",
+        "open"
+      ],
+      "hidden": true,
+      "revealedBy": "seen:valve",
+      "when": {
+        "phase": "gate"
+      },
+      "requires": {
+        "flag": "never-satisfied"
+      },
+      "blocked": "You get both hands on the wheel and heave until your shoulders crack. It does not move a hair. Rust has welded it shut. You need something to lever it with.",
+      "text": "unused"
+    },
+    {
+      "id": "valve-with-spoke",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "valve",
+      "object": "winch-spoke",
+      "location": "gate",
+      "label": "Lever the valve open with the iron spoke",
+      "priority": 8,
+      "major": true,
+      "aliases": [
+        "lever",
+        "spoke",
+        "bar",
+        "iron",
+        "pry",
+        "open",
+        "turn"
+      ],
+      "hidden": true,
+      "revealedBy": "seen:valve",
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "has": {
+              "who": "veteran",
+              "item": "winch-spoke"
+            }
+          }
+        ]
+      },
+      "text": "You jam the iron spoke through the valve wheel and throw your whole weight on it. For a long moment nothing happens. Then something deep in the rust gives with a crack like a bone, the wheel turns, and water roars up the pipe.\n\nAbove you the counterweight's bucket begins to fill. The crooked weight shudders, straightens, and drops—and with a scream of old iron the Sluice Gate rises. The people of the lower ward come through beneath it in a flood of their own, Liss at the back, shoving the slowest ahead of her. When the last is through you kick the valve shut and the gate crashes down again on the things in the water.\n\nOn the gatehouse roof the silver figure tilts its head, as if at something unexpected. Among the dead, the lantern-bearer laughs softly and closes its lantern.",
+      "facts": [
+        "Corvan lifted the Sluice Gate with Master Ferrin's cistern valve; no power was bargained for.",
+        "The lower ward was saved."
+      ],
+      "effects": [
+        {
+          "set": "rescue",
+          "value": "mortal"
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "safe"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "wounded"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "status": "lost"
+              }
+            }
+          ]
+        },
+        {
+          "faction": {
+            "id": "host",
+            "attention": 1
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "attention": 1
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "rescue-mortal",
+            "kind": "witnessed",
+            "summary": "Saw Corvan open an old valve and lift the gate with nothing but water and iron."
+          }
+        },
+        {
+          "if": {
+            "flag": "wren-with-veteran"
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "wren",
+                "fact": "rescue-mortal",
+                "kind": "witnessed",
+                "summary": "Watched Corvan lift the gate with Master Ferrin's cistern trick."
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "wren-with-veteran"
+              },
+              {
+                "flag": "boy-told-cistern"
+              }
+            ]
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "wren",
+                "fact": "boy-remembered",
+                "kind": "witnessed",
+                "summary": "Heard Corvan shout that Aren had remembered her master's trick."
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "rampart"
+          }
+        },
+        {
+          "phase": "rampart"
+        }
+      ]
+    },
+    {
+      "id": "valve-with-sword",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "valve",
+      "object": "greatsword",
+      "location": "gate",
+      "label": "Lever the valve open with your greatsword",
+      "priority": 7,
+      "major": true,
+      "aliases": [
+        "lever",
+        "sword",
+        "greatsword",
+        "blade",
+        "pry",
+        "open"
+      ],
+      "hidden": true,
+      "revealedBy": "seen:valve",
+      "when": {
+        "all": [
+          {
+            "phase": "gate"
+          },
+          {
+            "has": {
+              "who": "veteran",
+              "item": "greatsword"
+            }
+          },
+          {
+            "not": {
+              "has": {
+                "who": "veteran",
+                "item": "winch-spoke"
+              }
+            }
+          }
+        ]
+      },
+      "text": "There is nothing else. You jam your greatsword through the valve wheel and throw your whole weight on it. Something gives with a crack—not all of it rust—and the wheel turns, and water roars up the pipe. When you pull the blade free there is a notch in it near the hilt you could lay a finger in.\n\nAbove you the counterweight's bucket fills. The crooked weight shudders, straightens, and drops—and with a scream of old iron the Sluice Gate rises. The people of the lower ward come through beneath it, Liss at the back, shoving the slowest ahead of her. When the last is through you kick the valve shut and the gate crashes down again on the things in the water.\n\nOn the gatehouse roof the silver figure tilts its head. Among the dead, the lantern-bearer laughs softly and closes its lantern.",
+      "facts": [
+        "Corvan lifted the Sluice Gate with the cistern valve, notching his greatsword; no power was bargained for.",
+        "The lower ward was saved."
+      ],
+      "effects": [
+        {
+          "set": "rescue",
+          "value": "mortal"
+        },
+        {
+          "take": {
+            "who": "veteran",
+            "item": "greatsword"
+          }
+        },
+        {
+          "give": {
+            "who": "veteran",
+            "item": "notched-greatsword"
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "lower-ward",
+            "status": "safe"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "hobb",
+              "is": "wounded"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hobb",
+                "status": "lost"
+              }
+            }
+          ]
+        },
+        {
+          "faction": {
+            "id": "host",
+            "attention": 1
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "attention": 1
+          }
+        },
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "rescue-mortal",
+            "kind": "witnessed",
+            "summary": "Saw Corvan lever an old valve open with his own sword and lift the gate with water and iron."
+          }
+        },
+        {
+          "if": {
+            "flag": "wren-with-veteran"
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "wren",
+                "fact": "rescue-mortal",
+                "kind": "witnessed",
+                "summary": "Watched Corvan lift the gate with Master Ferrin's cistern trick, ruining his sword to do it."
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "wren-with-veteran"
+              },
+              {
+                "flag": "boy-told-cistern"
+              }
+            ]
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "wren",
+                "fact": "boy-remembered",
+                "kind": "witnessed",
+                "summary": "Heard Corvan shout that Aren had remembered her master's trick."
+              }
+            }
+          ]
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "rampart"
+          }
+        },
+        {
+          "phase": "rampart"
+        }
+      ]
+    },
+    {
+      "id": "ring-bell",
+      "actor": "veteran",
+      "verb": "ring",
+      "target": "bell",
+      "location": "rampart",
+      "label": "Ring the evacuation bell",
+      "priority": 6,
+      "major": true,
+      "aliases": [
+        "ring",
+        "bell",
+        "rope",
+        "warn",
+        "signal",
+        "evacuate"
+      ],
+      "when": {
+        "phase": "rampart"
+      },
+      "text": "You throw your weight on the bell rope. The great bronze voice rolls out over Highcairn—once, twice, three times—and far below, at the mouth of Hearth Row, lanterns begin to move toward the postern.\n\nThe Stormcrowned turns at the sound. Its backhand catches you across the ribs before your blade comes up, and for a moment the world goes white. When it comes back, the thing is facing you, guard high, wary now. Whatever opening you had is gone.",
+      "facts": [
+        "The evacuation bell was rung; Hearth Row is fleeing to the postern.",
+        "Corvan was hurt by the Stormcrowned."
+      ],
+      "effects": [
+        {
+          "set": "bell-rung"
+        },
+        {
+          "unset": "opening"
+        },
+        {
+          "character": {
+            "id": "hearth-row",
+            "status": "safe"
+          }
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "wounded"
+          }
+        },
+        {
+          "deed": {
+            "kind": "courage",
+            "summary": "Corvan rang the evacuation bell with the Stormcrowned at his back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "brazier-blind",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "brazier",
+      "object": "champion",
+      "location": "rampart",
+      "label": "Kick the burning brazier at it",
+      "priority": 4,
+      "aliases": [
+        "brazier",
+        "kick",
+        "fire",
+        "oil",
+        "blind",
+        "coals",
+        "burn"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "rampart"
+          },
+          {
+            "not": {
+              "flag": "opening"
+            }
+          }
+        ]
+      },
+      "text": "You hook the brazier with your boot and send it skidding into the Stormcrowned's path. Burning oil sprays across its face in a sheet of fire and steam. It reels back, one hand clawing at its eyes—and for a heartbeat its guard is open.",
+      "effects": [
+        {
+          "set": "opening"
+        }
+      ]
+    },
+    {
+      "id": "dawnward-light",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "champion",
+      "object": "dawnward",
+      "location": "rampart",
+      "label": "Call down the Dawnward light",
+      "priority": 5,
+      "aliases": [
+        "dawnward",
+        "light",
+        "holy",
+        "silver",
+        "power",
+        "radiance"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "rampart"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "dawnward"
+            }
+          },
+          {
+            "not": {
+              "flag": "opening"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "ability": {
+          "who": "veteran",
+          "id": "dawnward"
+        }
+      },
+      "text": "You raise your free hand, and the warmth the stranger left in it answers. Light breaks from your palm like dawn through a shutter—white, merciless, clean. The Stormcrowned flinches from it with an arm across its eyes, and its guard is open.",
+      "effects": [
+        {
+          "set": "opening"
+        },
+        {
+          "faction": {
+            "id": "host",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravegrasp",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "champion",
+      "object": "gravegrasp",
+      "location": "rampart",
+      "label": "Call on Gravegrasp",
+      "priority": 5,
+      "aliases": [
+        "gravegrasp",
+        "dead",
+        "bound",
+        "seize",
+        "hands",
+        "grasp"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "rampart"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "gravegrasp"
+            }
+          },
+          {
+            "not": {
+              "flag": "opening"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "ability": {
+          "who": "veteran",
+          "id": "gravegrasp"
+        }
+      },
+      "text": "You close your cold hand into a fist. Grey hands come up out of the rampart stones around the Stormcrowned's feet—soldiers' hands, some of them with rings you recognise—and seize its ankles. It staggers, roaring, and its guard is open.",
+      "effects": [
+        {
+          "set": "opening"
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "iron-counter",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "champion",
+      "location": "rampart",
+      "label": "Wait for its swing and counter",
+      "priority": 3,
+      "once": false,
+      "aliases": [
+        "parry",
+        "counter",
+        "defend",
+        "block",
+        "wait",
+        "dodge",
+        "iron counter"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "rampart"
+          },
+          {
+            "not": {
+              "flag": "opening"
+            }
+          }
+        ]
+      },
+      "check": {
+        "label": "Iron Counter",
+        "modifier": 4,
+        "dc": 13,
+        "failText": "It swings and you meet it, but it is stronger than anything has a right to be. The blow drives you to one knee and opens your shoulder to the bone. Yet in recovering, it has overreached. Its guard is open.",
+        "failEffects": [
+          {
+            "set": "opening"
+          },
+          {
+            "character": {
+              "id": "veteran",
+              "status": "wounded"
+            }
+          }
+        ]
+      },
+      "text": "It swings. You are already moving—inside the arc, under it, steel ringing on iron as you turn the blow aside with the flat of your blade. Forty years of practice in one breath. Its guard is open.",
+      "effects": [
+        {
+          "set": "opening"
+        }
+      ]
+    },
+    {
+      "id": "strike-crown-cracked",
+      "actor": "veteran",
+      "verb": "attack",
+      "target": "crown",
+      "location": "rampart",
+      "label": "Strike at the crown",
+      "priority": 9,
+      "major": true,
+      "aliases": [
+        "strike",
+        "crown",
+        "attack",
+        "hit",
+        "cut",
+        "stormglass",
+        "break"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "rampart"
+          },
+          {
+            "flag": "bell-rung"
+          }
+        ]
+      },
+      "requires": {
+        "flag": "opening"
+      },
+      "blocked": "You cut at the crown and the Stormcrowned simply turns its head; your blade skids off its antlers in a shower of sparks. You will have to open its guard first.",
+      "text": "You go in low and come up high, and your blade bites the stormglass crown. A crack runs through it with a sound like river ice breaking. The lightning thread tears loose and whips away into the cloud, and all across the sky the storm staggers.\n\nThe Stormcrowned screams—a sound with no air in it—and seizes you by the cloak. Wounded as you are, you cannot break its grip. The parapet gives way beneath you both, and you fall together, locked, into the roaring dark of the flood channel.",
+      "facts": [
+        "Corvan cracked the Stormcrowned's crown; the storm faltered.",
+        "Corvan and the Stormcrowned fell together into the flood channel."
+      ],
+      "effects": [
+        {
+          "set": "champion-wound",
+          "value": "crown-cracked"
+        },
+        {
+          "character": {
+            "id": "champion",
+            "status": "missing"
+          }
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "missing"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "status": {
+                "who": "hearth-row",
+                "is": "safe"
+              }
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hearth-row",
+                "status": "lost"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "wren-with-veteran"
+            }
+          },
+          "then": [
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "holy"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say a silver angel lifted the gate on a pillar of light at Corvan's word."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "hollow"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors whisper that Corvan made the dead stand up and haul the chain."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "mortal"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say Corvan opened some old valve and the gate rose on its own."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "failed"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say the Sluice Gate burst and the lower ward was lost."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "promise": {
+              "id": "find-wren",
+              "status": "made"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "find-wren",
+                "by": "boy",
+                "to": "wren",
+                "summary": "Come and find Wren if the storm turns bad",
+                "status": "broken"
+              }
+            },
+            {
+              "character": {
+                "id": "wren",
+                "disposition": -1
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "postern"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "liss",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "liss",
+                "location": "postern"
+              }
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "veteran-fell",
+            "kind": "hearsay",
+            "summary": "Guards on the rampart saw Corvan and the Stormcrowned go over the wall together into the flood channel. No one saw either surface."
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "postern"
+          }
+        },
+        {
+          "phase": "aftermath"
+        }
+      ]
+    },
+    {
+      "id": "strike-crown-shattered",
+      "actor": "veteran",
+      "verb": "attack",
+      "target": "crown",
+      "location": "rampart",
+      "label": "Strike at the crown",
+      "priority": 9,
+      "major": true,
+      "aliases": [
+        "strike",
+        "crown",
+        "attack",
+        "hit",
+        "cut",
+        "stormglass",
+        "break"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "rampart"
+          },
+          {
+            "not": {
+              "flag": "bell-rung"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "flag": "opening"
+      },
+      "blocked": "You cut at the crown and the Stormcrowned simply turns its head; your blade skids off its antlers in a shower of sparks. You will have to open its guard first.",
+      "text": "You go in low and come up high with everything you have left, and the stormglass crown shatters.\n\nIt bursts like a lantern dropped on stone—a ring of light, a shriek of wind, shards spinning away into the dark. The lightning thread snaps and the whole storm convulses. The Stormcrowned reels, blind, its crown-hand clawing at a brow that is only iron now, and in its flailing it catches you by the cloak. The parapet gives way. You fall together into the roaring dark of the flood channel.\n\nFar below and far behind, nobody rings the bell.",
+      "facts": [
+        "Corvan shattered the Stormcrowned's crown; the storm convulsed.",
+        "Corvan and the Stormcrowned fell together into the flood channel.",
+        "The bell was never rung."
+      ],
+      "effects": [
+        {
+          "set": "champion-wound",
+          "value": "crown-shattered"
+        },
+        {
+          "character": {
+            "id": "champion",
+            "status": "missing"
+          }
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "missing"
+          }
+        },
+        {
+          "character": {
+            "id": "hearth-row",
+            "status": "lost"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "wren-with-veteran"
+            }
+          },
+          "then": [
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "holy"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say a silver angel lifted the gate on a pillar of light at Corvan's word."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "hollow"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors whisper that Corvan made the dead stand up and haul the chain."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "mortal"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say Corvan opened some old valve and the gate rose on its own."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "failed"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say the Sluice Gate burst and the lower ward was lost."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "promise": {
+              "id": "find-wren",
+              "status": "made"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "find-wren",
+                "by": "boy",
+                "to": "wren",
+                "summary": "Come and find Wren if the storm turns bad",
+                "status": "broken"
+              }
+            },
+            {
+              "character": {
+                "id": "wren",
+                "disposition": -1
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "postern"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "liss",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "liss",
+                "location": "postern"
+              }
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "veteran-fell",
+            "kind": "hearsay",
+            "summary": "Guards on the rampart saw Corvan and the Stormcrowned go over the wall together into the flood channel. No one saw either surface."
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "postern"
+          }
+        },
+        {
+          "phase": "aftermath"
+        }
+      ]
+    },
+    {
+      "id": "strike-champion",
+      "actor": "veteran",
+      "verb": "attack",
+      "target": "champion",
+      "location": "rampart",
+      "label": "Attack the Stormcrowned's sword-arm",
+      "priority": 2,
+      "major": true,
+      "suggest": false,
+      "aliases": [
+        "attack",
+        "arm",
+        "body",
+        "hit",
+        "strike",
+        "kill",
+        "stab"
+      ],
+      "when": {
+        "phase": "rampart"
+      },
+      "requires": {
+        "flag": "opening"
+      },
+      "blocked": "You drive at it and it turns your blade with a gauntlet the size of a shield. Its guard is too good to beat head-on. You need to draw it open first.",
+      "text": "Its guard is open and you take what is offered: the joint of its sword-arm, where iron meets water. Your blade goes through. The arm falls away and dissolves into rain before it reaches the stones.\n\nThe Stormcrowned does not scream. It looks at you with something like interest, and the crown on its brow pulses, and the storm pulses with it, undiminished. Then it seizes you with the hand it has left and steps backward off the rampart, taking you with it, down into the roaring dark of the flood channel.",
+      "facts": [
+        "Corvan severed the Stormcrowned's sword-arm, but its crown and the storm remain.",
+        "Corvan and the Stormcrowned fell together into the flood channel."
+      ],
+      "effects": [
+        {
+          "set": "champion-wound",
+          "value": "arm-severed"
+        },
+        {
+          "character": {
+            "id": "champion",
+            "status": "missing"
+          }
+        },
+        {
+          "character": {
+            "id": "veteran",
+            "status": "missing"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "status": {
+                "who": "hearth-row",
+                "is": "safe"
+              }
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "hearth-row",
+                "status": "lost"
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "not": {
+              "flag": "wren-with-veteran"
+            }
+          },
+          "then": [
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "holy"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say a silver angel lifted the gate on a pillar of light at Corvan's word."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "hollow"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors whisper that Corvan made the dead stand up and haul the chain."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "mortal"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say Corvan opened some old valve and the gate rose on its own."
+                  }
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "rescue",
+                "eq": "failed"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "wren",
+                    "fact": "rescue-hearsay",
+                    "kind": "hearsay",
+                    "summary": "Survivors say the Sluice Gate burst and the lower ward was lost."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "promise": {
+              "id": "find-wren",
+              "status": "made"
+            }
+          },
+          "then": [
+            {
+              "promise": {
+                "id": "find-wren",
+                "by": "boy",
+                "to": "wren",
+                "summary": "Come and find Wren if the storm turns bad",
+                "status": "broken"
+              }
+            },
+            {
+              "character": {
+                "id": "wren",
+                "disposition": -1
+              }
+            }
+          ]
+        },
+        {
+          "character": {
+            "id": "wren",
+            "location": "postern"
+          }
+        },
+        {
+          "if": {
+            "status": {
+              "who": "liss",
+              "is": "safe"
+            }
+          },
+          "then": [
+            {
+              "character": {
+                "id": "liss",
+                "location": "postern"
+              }
+            }
+          ]
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "veteran-fell",
+            "kind": "hearsay",
+            "summary": "Guards on the rampart saw Corvan and the Stormcrowned go over the wall together into the flood channel. No one saw either surface."
+          }
+        },
+        {
+          "place": {
+            "who": "boy",
+            "location": "postern"
+          }
+        },
+        {
+          "phase": "aftermath"
+        }
+      ]
+    },
+    {
+      "id": "liss-after-holy",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "location": "postern",
+      "label": "Talk to Liss",
+      "priority": 9,
+      "npc": "liss",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "status": {
+              "who": "liss",
+              "is": "safe"
+            }
+          },
+          {
+            "flag": "rescue",
+            "eq": "holy"
+          }
+        ]
+      },
+      "text": "Liss grabs you so hard your ribs creak. When she lets go she doesn't let go of your sleeve. “There was an angel, Aren. On the gatehouse. Corvan took its hand and the gate came up on light, actual light, and the things in the water just—” She stops. “He owes it something. I heard it say so. A deed of its choosing.” She looks up at the silver thread over the stair. “Where is he? Somebody must have seen where he went.”",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "rescue-told",
+            "kind": "hearsay",
+            "summary": "Liss says Corvan took a silver angel's hand to lift the gate and now owes it a deed of its choosing."
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "disposition": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "liss-after-hollow",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "location": "postern",
+      "label": "Talk to Liss",
+      "priority": 9,
+      "npc": "liss",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "status": {
+              "who": "liss",
+              "is": "safe"
+            }
+          },
+          {
+            "flag": "rescue",
+            "eq": "hollow"
+          }
+        ]
+      },
+      "text": "Liss grabs you so hard your ribs creak. When she pulls back her face is grey. “The dead got up,” she says flatly. “Hobb got up. Corvan told them to and they did. They hauled the chain and we ran under it and I could smell—” She swallows. “He saved us. I know he saved us.” Her eyes go to the quiet row at the edge of the light, and away again. “Where is he, Aren? They're waiting for him. Where is he?”",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "rescue-told",
+            "kind": "hearsay",
+            "summary": "Liss says Corvan made the dead defenders rise and haul the gate, and they are waiting for him."
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "disposition": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "liss-after-mortal",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "location": "postern",
+      "label": "Talk to Liss",
+      "priority": 9,
+      "npc": "liss",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "status": {
+              "who": "liss",
+              "is": "safe"
+            }
+          },
+          {
+            "flag": "rescue",
+            "eq": "mortal"
+          }
+        ]
+      },
+      "text": "Liss grabs you so hard your ribs creak. “He did it with a pipe,” she says into your hair, half laughing, half something else. “There was an angel on the roof and some horrible thing with a lantern and Corvan ignored them both and opened a valve. A valve, Aren. The gate came up on water.” She pulls back and looks at you. “Somebody told him where it was. He shouted something about it when he came up the stair.” Then her face falls. “Where is he?”",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "rescue-told",
+            "kind": "hearsay",
+            "summary": "Liss says Corvan refused both the angel and the lantern-bearer and lifted the gate with an old valve."
+          }
+        },
+        {
+          "character": {
+            "id": "liss",
+            "disposition": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "search-for-liss",
+      "actor": "boy",
+      "verb": "examine",
+      "target": "lower-ward-families",
+      "location": "postern",
+      "label": "Look for Liss among the survivors",
+      "priority": 9,
+      "aliases": [
+        "liss",
+        "sister",
+        "search",
+        "look for",
+        "find liss"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "status": {
+              "who": "liss",
+              "is": "missing"
+            }
+          }
+        ]
+      },
+      "text": "You go from face to face, then from face to face again, holding up your wrist with the blue scarf on it as though that will help. The cooper's boy says she went back for a child when the gate burst. Somebody else says they saw her on the gatehouse stair. Nobody saw her come up the postern.\n\nNobody saw her die, either. You hold on to that with both hands.",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "liss-missing",
+            "kind": "hearsay",
+            "summary": "Liss went back for a child when the gate burst. No one saw her die, and no one saw her escape."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wren-after-came",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "wren",
+      "location": "postern",
+      "label": "Talk to Wren",
+      "priority": 8,
+      "npc": "wren",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "flag": "wren-with-veteran"
+          }
+        ]
+      },
+      "text": "Wren is sitting on the bottom rung of the lean-to with her knees pulled up, grease and soot to the eyebrows. When you sit down next to her she leans on you, just slightly, which she has never once done in your life.\n\n“You came and got me,” she says. “In all that.” She is quiet for a while. “I was right there at the gate, Aren. I saw what he did. All of it.” She doesn't say what she thinks about it yet. You can tell she is turning it over and over, the way she turns a broken part until she understands it.",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "wren-saw",
+            "kind": "hearsay",
+            "summary": "Wren was at the gate and saw everything Corvan did there."
+          }
+        },
+        {
+          "character": {
+            "id": "wren",
+            "disposition": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "wren-after-broken",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "wren",
+      "location": "postern",
+      "label": "Talk to Wren",
+      "priority": 8,
+      "npc": "wren",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "promise": {
+              "id": "find-wren",
+              "status": "broken"
+            }
+          }
+        ]
+      },
+      "text": "Wren is sitting on the bottom rung of the lean-to, soot to the eyebrows. She looks at you, and then at the blue scarf on your wrist, and then away.\n\n“You said you'd come,” she says. She doesn't say it angrily, which is worse. “I hid in the well-house like a rat and listened to it all through the stones. I kept thinking, any minute now.” She shrugs one shoulder. “It's fine. Everyone says it was mad out there.” It is not fine, and you both know it.",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "wren-hurt",
+            "kind": "witnessed",
+            "summary": "Wren waited for Aren in the well-house; {he} did not come, and she remembers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wren-after-hid",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "wren",
+      "location": "postern",
+      "label": "Talk to Wren",
+      "priority": 8,
+      "npc": "wren",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "not": {
+              "flag": "wren-with-veteran"
+            }
+          },
+          {
+            "not": {
+              "promise": {
+                "id": "find-wren",
+                "status": "broken"
+              }
+            }
+          }
+        ]
+      },
+      "text": "Wren is sitting on the bottom rung of the lean-to, soot to the eyebrows. “Well-house,” she says, before you can ask. “Hid under the pulley-bench like a rat and listened to the whole thing through the stones. Then I came up the back stair when the bell—” She stops. “Everyone keeps telling me what happened at the gate. Everyone tells it different.”",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "wren-hid",
+            "kind": "hearsay",
+            "summary": "Wren hid in the well-house and only knows what happened at the gate from other people's stories."
+          }
+        }
+      ]
+    },
+    {
+      "id": "take-cloak",
+      "actor": "boy",
+      "verb": "take",
+      "target": "veteran-cloak-feature",
+      "location": "postern",
+      "label": "Free Corvan's cloak from the grate",
+      "priority": 7,
+      "aliases": [
+        "cloak",
+        "take",
+        "free",
+        "grab",
+        "corvan's cloak"
+      ],
+      "when": {
+        "phase": "aftermath"
+      },
+      "text": "It takes both hands to work the wool free of the rusted bars. It is heavy with water and torn half through and scorched along one edge. You turn it over twice, three times. There is no blood on it.\n\nYou hold on to that.",
+      "effects": [
+        {
+          "give": {
+            "who": "boy",
+            "item": "veteran-cloak"
+          }
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "cloak-no-blood",
+            "kind": "witnessed",
+            "summary": "Found Corvan's cloak caught on the flood-channel grate, torn and scorched but without blood."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nimble-flood-channel",
+      "actor": "boy",
+      "verb": "go",
+      "target": "veteran-cloak-feature",
+      "location": "postern",
+      "label": "Climb out along the rocks to look down the flood channel",
+      "priority": 6,
+      "aliases": [
+        "climb",
+        "rocks",
+        "flood channel",
+        "look down",
+        "channel",
+        "ledge"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "attr": {
+              "name": "nimbleness",
+              "gte": 3
+            }
+          }
+        ]
+      },
+      "text": "You go out over the lip of the postern stair where nobody else would, toes in the cracks, fingers in the cold rock, until you can see straight down the flood channel. The water has fallen. It runs brown and fast down the mountain, over the drowned terraces, all the way to the river and the old ferry landing.\n\nWhatever the flood carried, it carried that way.",
+      "facts": [
+        "The flood channel runs down the mountain to the river and the old ferry landing."
+      ],
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "channel-to-river",
+            "kind": "witnessed",
+            "summary": "Climbed out above the flood channel and saw that it runs down to the river and the old ferry landing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "take-shard",
+      "actor": "boy",
+      "verb": "take",
+      "target": "shard",
+      "location": "postern",
+      "label": "Pick up the glittering shard",
+      "priority": 6,
+      "aliases": [
+        "shard",
+        "glass",
+        "stormglass",
+        "take",
+        "pick up"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "flag": "champion-wound",
+            "eq": "crown-shattered"
+          }
+        ]
+      },
+      "text": "The moment your fingers close on it the hum climbs into your teeth. It is warm. It is listening. Very far away, in two different directions, you feel attention turn toward you like faces turning in a crowd.\n\nYou put it in your pocket anyway.",
+      "effects": [
+        {
+          "give": {
+            "who": "boy",
+            "item": "stormglass-shard"
+          }
+        },
+        {
+          "faction": {
+            "id": "host",
+            "attention": 1
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "attention": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "comfort-children",
+      "actor": "boy",
+      "verb": "comfort",
+      "target": "lower-ward-families",
+      "location": "postern",
+      "label": "Sit with the frightened children",
+      "priority": 4,
+      "aliases": [
+        "children",
+        "comfort",
+        "kids",
+        "sit with",
+        "help"
+      ],
+      "when": {
+        "phase": "aftermath"
+      },
+      "text": "There are children under the lean-to who have stopped crying in the way that is worse than crying. You sit down among them and, because you can't think of anything else, you tell them the story Liss used to tell you, the one about the goat who outwitted the mountain. You do the voices badly. By the end one of them is almost smiling.",
+      "effects": [
+        {
+          "deed": {
+            "kind": "mercy",
+            "summary": "Aren comforted frightened children at the Goat Postern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lead-down",
+      "actor": "boy",
+      "verb": "lead",
+      "target": "survivors",
+      "location": "postern",
+      "label": "Lead the survivors down the mountain",
+      "priority": 2,
+      "major": true,
+      "aliases": [
+        "lead",
+        "go down",
+        "descend",
+        "leave",
+        "stair",
+        "survivors",
+        "down the mountain"
+      ],
+      "when": {
+        "phase": "aftermath"
+      },
+      "text": "Someone has to go first. The grown-ups are looking at the stair and at each other and at the burning fortress, and none of them is moving, and you realise with a cold drop in your stomach that they are waiting for somebody to tell them what to do. Corvan would know.\n\nYou put your foot on the first step. Then the next.\n\nBehind you, one by one, the survivors of Highcairn follow.",
+      "facts": [
+        "Aren led the survivors down the Goat Postern stair."
+      ],
+      "effects": [
+        {
+          "set": "prologue-done"
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "id": "prologue-complete",
+      "when": {
+        "flag": "prologue-done"
+      },
+      "summary": "The survivors of Highcairn left the fortress by the Goat Postern, led by Aren.",
+      "continues": true
+    }
+  ],
+  "exclusive": [
+    [
+      "dawnward",
+      "gravegrasp"
+    ]
+  ],
+  "prebuild": {
+    "phase": "aftermath"
+  }
+}

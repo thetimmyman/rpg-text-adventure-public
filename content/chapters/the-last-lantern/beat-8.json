@@ -1,0 +1,1529 @@
+{
+  "phases": [
+    {
+      "id": "aftermath",
+      "title": "At the old bell",
+      "control": "boy",
+      "intro": "Your head is a drum, and somebody is still beating it.\n\nYou come up out of the dark in pieces: woodsmoke, wet stone, a blanket tucked under your chin. Corvan's pine-green cloak is round your shoulders, heavy with oil smoke, and you do not remember it being put there. Above you is a stone arch, and the light is the colour of ash.\n\nLiss kneels beside you and tells you the time you lost, plainly, in the order it happened. The gate arch came down in the courtyard, and a piece of it took you at the temple. Orrin carried you round with the lower ward to the barred gatehouse door, while Corvan and Wren went down under it, and Wren held the lantern for you until you woke. At the span you woke, swaying, and tried to go back toward the passage, and Corvan shouted at you to stay. Then you were over the span, though you do not remember the crossing, and you folded on the far bank, and the dust came down behind you.\n\nWren says only what Wren saw: \"Corvan stayed in the passage.\" Corvan is not here, and you do not know where he is.\n\nBy the fire a man is pointing across the circle at Dace, and the words go round: that one stood by the thing at the ash. Dace sits with her hands open on her knees and looks at no one.\n\nYou are alive. That is the first fact, and it takes a long time to be true.",
+      "objective": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "aren-own"
+              },
+              {
+                "flag": "lantern-hung"
+              }
+            ]
+          },
+          "text": "Wait for dawn."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "aren-own"
+              },
+              {
+                "not": {
+                  "has": {
+                    "who": "boy",
+                    "item": "lantern"
+                  }
+                }
+              }
+            ]
+          },
+          "text": "Hang the candle stub on the hook, then wait for dawn."
+        },
+        {
+          "when": {
+            "flag": "aren-own"
+          },
+          "text": "Hang the lantern on the hook, then wait for dawn."
+        },
+        {
+          "text": "Find your people, and choose one thing to do for yourself. Then wait for dawn."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "aren-own"
+              },
+              {
+                "flag": "lantern-hung"
+              }
+            ]
+          },
+          "text": "Wait for dawn."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "done": "talk-liss-bell"
+                }
+              },
+              {
+                "status": {
+                  "who": "liss",
+                  "is": [
+                    "present",
+                    "safe"
+                  ]
+                }
+              }
+            ]
+          },
+          "text": "Talk to Liss."
+        },
+        {
+          "when": {
+            "not": {
+              "done": "talk-wren-bell"
+            }
+          },
+          "text": "Talk to Wren."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "flag": "lantern-hung"
+                }
+              },
+              {
+                "not": {
+                  "has": {
+                    "who": "boy",
+                    "item": "lantern"
+                  }
+                }
+              }
+            ]
+          },
+          "text": "Hang the candle stub on the hook."
+        },
+        {
+          "when": {
+            "not": {
+              "flag": "lantern-hung"
+            }
+          },
+          "text": "Hang the lantern on the hook."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "flag": "aren-own"
+                }
+              },
+              {
+                "flag": "dace-accused"
+              }
+            ]
+          },
+          "text": "Do something of your own: tend the wounded, ask Orrin about Corvan, scout the road, or stand up for Dace."
+        },
+        {
+          "when": {
+            "not": {
+              "flag": "aren-own"
+            }
+          },
+          "text": "Do something of your own: tend the wounded, ask Orrin about Corvan, or scout the road."
+        },
+        {
+          "text": "Wait for dawn."
+        }
+      ],
+      "fade": {
+        "caption": "Aren"
+      },
+      "atmosphere": "Ash-grey pre-dawn at a stone crossroads arch. Woodsmoke and wet stone, a thin fire, people speaking low. The storm is a dark mass on the horizon; Aren's head throbs, and the world arrives in pieces, with the memory of dust and a roar.",
+      "wait": [
+        {
+          "when": {
+            "flag": "lantern-hung"
+          },
+          "text": "You sit a moment with Corvan's cloak pulled round your shoulders. The flame on the arch post holds steady against the grey, and nobody speaks louder than the fire."
+        },
+        {
+          "text": "You sit a moment in the woodsmoke and let your head quiet. Highcairn is a dark shape up the road behind you, and the iron hook on the arch post stands empty."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "bell-arch",
+      "name": "the bell arch",
+      "location": "old-bell",
+      "aliases": [
+        "bell arch",
+        "arch",
+        "bell",
+        "the old bell",
+        "old bell",
+        "bell rope",
+        "rope",
+        "stone arch"
+      ],
+      "descriptions": [
+        {
+          "text": "A stone arch with a slate cap green with moss. The bell inside it is old and small, no bigger than a cauldron, and the rope has been worn pale and soft by thirty years of hands. Someone has tied a rag to it for a handhold."
+        }
+      ],
+      "when": {
+        "phase": "aftermath"
+      }
+    },
+    {
+      "id": "crowd",
+      "name": "the crowd",
+      "location": "old-bell",
+      "aliases": [
+        "crowd",
+        "people",
+        "survivors",
+        "townsfolk",
+        "folk",
+        "the others"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "flag": "carried-child"
+          },
+          "text": "The child in the market apron sleeps against a stranger's shoulder, one fist closed on a wooden spoon, and the stranger does not seem to mind. Around them the others sit in the grey, and a few of them look at you as if you were someone."
+        },
+        {
+          "when": {
+            "flag": "storm-help",
+            "eq": "held"
+          },
+          "text": "Nobody here has a bruise they did not earn from the road. The people from the workshop door stand together, and a woman nods to you, once, the way you nod to someone who held a door."
+        },
+        {
+          "when": {
+            "flag": "storm-help",
+            "eq": "waved"
+          },
+          "text": "A few of the people who crowded in at the workshop door are here, scraped but whole. They look at you and look away, the way you look away from anyone you were frightened beside."
+        },
+        {
+          "text": "The survivors sit in shifts around the little light, and talk low, and do not say names."
+        }
+      ],
+      "when": {
+        "phase": "aftermath"
+      }
+    },
+    {
+      "id": "fire-pit",
+      "name": "the fire pit",
+      "location": "old-bell",
+      "aliases": [
+        "fire pit",
+        "fire",
+        "fireside",
+        "supplies",
+        "food",
+        "stores",
+        "the fire"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "flag": "lost-line"
+          },
+          "text": "A ring of stones with a thin fire in it, tended by people who have not done this before. Beside it, what was carried out: damp bark and one flask."
+        },
+        {
+          "when": {
+            "flag": "lost-crew"
+          },
+          "text": "A ring of stones with a thin fire in it. Beside it, what was carried out: a pot of water and half a loaf, divided with great care."
+        },
+        {
+          "text": "A ring of stones with a good fire in it. Beside it, what was carried out: two sacks of meal and a keg, and someone has already started counting how long they will last."
+        }
+      ],
+      "when": {
+        "phase": "aftermath"
+      }
+    },
+    {
+      "id": "wounded-row",
+      "name": "the row of the hurt",
+      "location": "old-bell",
+      "aliases": [
+        "wounded",
+        "the wounded",
+        "hurt",
+        "row of the hurt",
+        "injured",
+        "the hurt",
+        "wounded row",
+        "injured row"
+      ],
+      "descriptions": [
+        {
+          "text": "A row of the hurt along the lee of the arch, propped on sacks. A carter with a gashed arm tries to look as if he is not waiting for anyone to come and see to it."
+        }
+      ],
+      "when": {
+        "phase": "aftermath"
+      }
+    },
+    {
+      "id": "lantern-hook",
+      "name": "the lantern hook",
+      "location": "old-bell",
+      "aliases": [
+        "lantern hook",
+        "hook",
+        "post",
+        "iron hook",
+        "hook on the post",
+        "bell post"
+      ],
+      "descriptions": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "lantern-hung"
+              },
+              {
+                "not": {
+                  "has": {
+                    "who": "boy",
+                    "item": "lantern"
+                  }
+                }
+              }
+            ]
+          },
+          "text": "A candle stub burns in its rag on the hook, small and steady in the grey."
+        },
+        {
+          "when": {
+            "flag": "lantern-hung"
+          },
+          "text": "The lantern burns on its hook, and its light makes a small, steady room in the grey."
+        },
+        {
+          "text": "A hook of black iron set into the arch's post, where a lantern was always hung by whoever came last. It is empty."
+        }
+      ],
+      "when": {
+        "phase": "aftermath"
+      }
+    },
+    {
+      "id": "road-east",
+      "name": "the road east",
+      "location": "old-bell",
+      "aliases": [
+        "road east",
+        "road",
+        "east road",
+        "the road",
+        "dark road",
+        "valley"
+      ],
+      "descriptions": [
+        {
+          "text": "The road runs east and down into the valley, grey on grey. Past the last of the fires it is simply dark, and the storm stands over the far end of it."
+        }
+      ],
+      "when": {
+        "phase": "aftermath"
+      }
+    },
+    {
+      "id": "carrier",
+      "name": "the Wayroll carrier",
+      "location": "old-bell",
+      "aliases": [
+        "carrier",
+        "wayroll",
+        "the carrier",
+        "brass carrier",
+        "records",
+        "way carrier"
+      ],
+      "descriptions": [
+        {
+          "text": "The sealed brass carrier is heavy for its size, and warm, as though someone were still holding the other end."
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "has": {
+              "who": "boy",
+              "item": "way-carrier"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-place",
+      "name": "the empty place",
+      "location": "old-bell",
+      "aliases": [
+        "empty place",
+        "empty spot",
+        "kept place",
+        "place by the fire"
+      ],
+      "descriptions": [
+        {
+          "text": "A place by the fire is kept empty, a flat stone and a folded blanket, though nobody has said for whom."
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "not": {
+              "status": {
+                "who": "liss",
+                "is": [
+                  "present",
+                  "safe"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shard",
+      "name": "the stormglass shard",
+      "location": "old-bell",
+      "aliases": [
+        "shard",
+        "stormglass",
+        "splinter",
+        "stormglass shard",
+        "glass"
+      ],
+      "descriptions": [
+        {
+          "text": "A splinter of stormglass the length of a finger, steady blue in your pocket, warm as a held hand. It is the only thing within a mile that is not grey."
+        }
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "has": {
+              "who": "boy",
+              "item": "stormglass-shard"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "affordances": [
+    {
+      "id": "talk-liss-bell",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "liss",
+      "label": "Talk to Liss",
+      "aliases": [
+        "talk to liss",
+        "speak to liss",
+        "go to liss",
+        "find liss",
+        "sit with liss",
+        "greet liss"
+      ],
+      "location": "old-bell",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "status": {
+              "who": "liss",
+              "is": [
+                "present",
+                "safe"
+              ]
+            }
+          }
+        ]
+      },
+      "priority": 10,
+      "npc": "liss",
+      "effects": [
+        {
+          "learn": {
+            "who": "liss",
+            "fact": "boy-came-to-bell",
+            "kind": "witnessed",
+            "summary": "Aren came to the old bell, as promised."
+          }
+        }
+      ],
+      "text": "\"It doesn't matter,\" Liss says, in a voice that has decided it doesn't. \"You came.\"",
+      "variants": [
+        {
+          "when": {
+            "any": [
+              {
+                "promise": {
+                  "id": "old-bell",
+                  "status": "kept"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "promise": {
+                        "id": "old-bell",
+                        "status": "broken"
+                      }
+                    }
+                  },
+                  {
+                    "has": {
+                      "who": "boy",
+                      "item": "lantern"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "\"You brought it.\" Liss takes the lantern and turns it in the firelight, checking the frame and the pin the way she checks everything. She holds it to her chest for a moment. Then, because she is Liss, she hands it back. \"Hang it up. Somebody should see it burning.\""
+        }
+      ]
+    },
+    {
+      "id": "talk-wren-bell",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "wren",
+      "label": "Talk to Wren",
+      "aliases": [
+        "talk to wren",
+        "speak to wren",
+        "go to wren",
+        "find wren",
+        "sit with wren",
+        "greet wren"
+      ],
+      "location": "old-bell",
+      "when": {
+        "phase": "aftermath"
+      },
+      "priority": 9,
+      "npc": "wren",
+      "effects": [],
+      "text": "Wren sits with knees drawn up and a blanket over both shoulders, and for once is not walking backwards. \"At least you told it straight,\" Wren says. \"I do not think I will be walking backwards for a while.\"",
+      "variants": [
+        {
+          "when": {
+            "flag": "account",
+            "eq": "admitted"
+          },
+          "text": "Wren sits with knees drawn up and a blanket over both shoulders, and for once is not walking backwards. \"You didn't have to take it all,\" Wren says to the fire."
+        },
+        {
+          "when": {
+            "flag": "account",
+            "eq": "blamed"
+          },
+          "text": "Wren sits apart, a blanket over both shoulders, and does not look round. \"You said it was me,\" Wren says. \"I heard. I was in the room.\""
+        }
+      ]
+    },
+    {
+      "id": "talk-hobb-bell",
+      "actor": "boy",
+      "verb": "talk",
+      "target": "hobb",
+      "label": "Talk to Hobb",
+      "aliases": [
+        "talk to hobb",
+        "speak to hobb",
+        "go to hobb",
+        "talk to the sergeant",
+        "find hobb",
+        "sit with hobb"
+      ],
+      "location": "old-bell",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "status": {
+              "who": "hobb",
+              "is": [
+                "present",
+                "safe",
+                "wounded"
+              ]
+            }
+          }
+        ]
+      },
+      "priority": 8,
+      "npc": "hobb",
+      "effects": [
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "hobb-regard",
+            "kind": "hearsay",
+            "summary": "Hobb has not forgotten what happened at the gate."
+          }
+        }
+      ],
+      "text": "Hobb sits with a splint of tent-pole strapped to one shin. \"The stone should have had me,\" he says. \"Someone wedged it. Someone with a jack and a head.\" He looks at the dark road. \"I'll want to thank him.\"",
+      "variants": [
+        {
+          "when": {
+            "knows": {
+              "who": "hobb",
+              "fact": "fitting-withered"
+            }
+          },
+          "text": "Hobb sits with his back to the arch and will not look at the iron of the bell-rope. \"I saw what that did to the iron,\" he says. \"I'll not forget it.\""
+        },
+        {
+          "when": {
+            "flag": "rescue",
+            "eq": "holy"
+          },
+          "text": "Hobb sits with a splint of tent-pole strapped to one shin. \"The stone should have had me,\" he says. \"It stopped, and nobody touched it. A light like frost on glass. I'll not ask about it.\" He looks at the dark road. \"I'll want to thank whoever stood under it.\""
+        }
+      ]
+    },
+    {
+      "id": "tend-injury",
+      "actor": "boy",
+      "verb": "comfort",
+      "target": "wounded-row",
+      "label": "Kneel by the carter with the gashed arm and tend it",
+      "aliases": [
+        "tend the worst hurt",
+        "tend the wounded",
+        "help the wounded",
+        "bind the carter arm",
+        "comfort the hurt",
+        "tend the injured"
+      ],
+      "location": "old-bell",
+      "when": {
+        "phase": "aftermath"
+      },
+      "priority": 6,
+      "effects": [
+        {
+          "if": {
+            "not": {
+              "flag": "aren-own"
+            }
+          },
+          "then": [
+            {
+              "set": "aren-first",
+              "value": "tend"
+            }
+          ]
+        },
+        {
+          "set": "aren-own"
+        },
+        {
+          "set": "tended",
+          "value": "well"
+        },
+        {
+          "deed": {
+            "kind": "mercy",
+            "summary": "Tended the wounded at the old bell"
+          }
+        },
+        {
+          "learn": {
+            "who": "lower-ward",
+            "fact": "boy-tended",
+            "kind": "witnessed",
+            "summary": "Aren tended the wounded at the old bell, steadily and well."
+          }
+        }
+      ],
+      "check": {
+        "label": "Tend the injured",
+        "modifier": 0,
+        "attr": "heart",
+        "dc": 8,
+        "failText": "You do what you can, and what you can do is clumsy. The bandage slips and you start again. The carter pretends it does not hurt, which is worse, and in the end you tie it off crooked and he thanks you anyway.",
+        "failEffects": [
+          {
+            "if": {
+              "not": {
+                "flag": "aren-own"
+              }
+            },
+            "then": [
+              {
+                "set": "aren-first",
+                "value": "tend"
+              }
+            ]
+          },
+          {
+            "set": "aren-own"
+          },
+          {
+            "set": "tended",
+            "value": "rough"
+          },
+          {
+            "deed": {
+              "kind": "mercy",
+              "summary": "Tried to tend the wounded at the old bell, clumsily"
+            }
+          },
+          {
+            "learn": {
+              "who": "lower-ward",
+              "fact": "boy-tended",
+              "kind": "witnessed",
+              "summary": "Aren tended the wounded at the old bell, clumsily but without stopping."
+            }
+          }
+        ]
+      },
+      "text": "You kneel by the worst of them, a carter with a gashed arm, and do what Liss does: clean it, bind it, talk the whole time about nothing. By the end the carter is telling you about his mule."
+    },
+    {
+      "id": "ask-orrin-corvan",
+      "actor": "boy",
+      "verb": "ask",
+      "target": "orrin",
+      "label": "Ask Orrin about Corvan",
+      "aliases": [
+        "ask orrin about corvan",
+        "ask the carter about corvan",
+        "ask orrin what happened to corvan",
+        "ask who saw corvan last",
+        "ask orrin about the gatehouse",
+        "ask around about corvan"
+      ],
+      "location": "old-bell",
+      "when": {
+        "phase": "aftermath"
+      },
+      "priority": 7,
+      "npc": "orrin",
+      "effects": [
+        {
+          "if": {
+            "not": {
+              "flag": "aren-own"
+            }
+          },
+          "then": [
+            {
+              "set": "aren-first",
+              "value": "ask"
+            }
+          ]
+        },
+        {
+          "set": "aren-own"
+        },
+        {
+          "if": {
+            "flag": "corvan-last",
+            "eq": "collapse"
+          },
+          "then": [
+            {
+              "learn": {
+                "who": "boy",
+                "fact": "corvan-last-known",
+                "kind": "hearsay",
+                "summary": "Orrin heard the gatehouse go, with the span's far end coming down under the weight. Nobody saw Corvan come out, and nobody saw him not.",
+                "source": "orrin",
+                "certainty": "rumour"
+              }
+            }
+          ],
+          "else": [
+            {
+              "if": {
+                "flag": "corvan-last",
+                "eq": "pursuit"
+              },
+              "then": [
+                {
+                  "learn": {
+                    "who": "boy",
+                    "fact": "corvan-last-known",
+                    "kind": "hearsay",
+                    "summary": "Orrin heard that a big man with a sword went down the cistern stair with the gatehouse coming in behind him, and whether the stair held, nobody says.",
+                    "source": "orrin",
+                    "certainty": "rumour"
+                  }
+                }
+              ],
+              "else": [
+                {
+                  "if": {
+                    "flag": "corvan-last",
+                    "eq": "gate"
+                  },
+                  "then": [
+                    {
+                      "learn": {
+                        "who": "boy",
+                        "fact": "corvan-last-known",
+                        "kind": "hearsay",
+                        "summary": "Orrin heard that Corvan went down in the passage under the thing's first blows, and then there was dust.",
+                        "source": "orrin",
+                        "certainty": "rumour"
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "learn": {
+                        "who": "boy",
+                        "fact": "corvan-last-known",
+                        "kind": "hearsay",
+                        "summary": "Orrin heard that Corvan stayed behind at the gate. Nobody can say how it ended.",
+                        "source": "orrin",
+                        "certainty": "rumour"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "check": {
+        "label": "Draw out what Orrin heard",
+        "modifier": 0,
+        "attr": "wits",
+        "dc": 8,
+        "failText": "Orrin turns his hat round and round. \"Dust, friend,\" he says. \"Everyone was shouting. Ask me in the morning.\" You can tell there is more, and that it will not come out tonight.",
+        "failEffects": [
+          {
+            "if": {
+              "not": {
+                "flag": "aren-own"
+              }
+            },
+            "then": [
+              {
+                "set": "aren-first",
+                "value": "ask"
+              }
+            ]
+          },
+          {
+            "set": "aren-own"
+          },
+          {
+            "learn": {
+              "who": "boy",
+              "fact": "corvan-last-known",
+              "kind": "hearsay",
+              "summary": "Orrin would not say what he heard about Corvan, only that there was dust and shouting.",
+              "source": "orrin",
+              "certainty": "rumour"
+            }
+          }
+        ]
+      },
+      "text": "Orrin pulls his hat off and turns it in his hands. \"Heard the gatehouse go,\" he says. \"The span's far end came down with the weight on it. Nobody saw him come out. Nobody saw him not.\"",
+      "variants": [
+        {
+          "when": {
+            "flag": "corvan-last",
+            "eq": "pursuit"
+          },
+          "text": "Orrin pulls his hat off and turns it in his hands. \"A big man with a sword went down the cistern stair with the gatehouse coming in behind him,\" he says. \"Whether the stair held, nobody says.\""
+        },
+        {
+          "when": {
+            "flag": "corvan-last",
+            "eq": "gate"
+          },
+          "text": "Orrin pulls his hat off and turns it in his hands. \"He went down in the passage, under the thing's first blows,\" he says. \"Then the dust.\""
+        }
+      ]
+    },
+    {
+      "id": "defend-dace",
+      "actor": "boy",
+      "verb": "defend",
+      "target": "dace",
+      "label": "Step in and speak up for Dace against the accusation",
+      "aliases": [
+        "stand up for dace",
+        "defend dace",
+        "speak up for dace",
+        "protect dace",
+        "say dace did nothing wrong",
+        "answer the man about dace"
+      ],
+      "location": "old-bell",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "flag": "dace-accused"
+          }
+        ]
+      },
+      "priority": 7,
+      "npc": "dace",
+      "effects": [
+        {
+          "if": {
+            "not": {
+              "flag": "aren-own"
+            }
+          },
+          "then": [
+            {
+              "set": "aren-first",
+              "value": "defend"
+            }
+          ]
+        },
+        {
+          "set": "aren-own"
+        },
+        {
+          "set": "dace",
+          "value": "defended"
+        },
+        {
+          "deed": {
+            "kind": "courage",
+            "summary": "Stood up for Dace when the circle turned on her"
+          }
+        },
+        {
+          "learn": {
+            "who": "lower-ward",
+            "fact": "boy-defended-dace",
+            "kind": "witnessed",
+            "summary": "Aren stood up for Dace when a man by the fire accused her, and the man looked away."
+          }
+        }
+      ],
+      "check": {
+        "label": "Stand up for Dace",
+        "modifier": 0,
+        "attr": "grit",
+        "dc": 9,
+        "failText": "The man by the fire is still pointing at Dace. \"That one stood by the thing at the ash. I saw.\" You step out and say your piece, and your voice cracks in the middle of it. The man laughs, not unkindly, and the circle goes on whispering. Dace thanks you with the face of someone who will hear it all night.",
+        "failEffects": [
+          {
+            "if": {
+              "not": {
+                "flag": "aren-own"
+              }
+            },
+            "then": [
+              {
+                "set": "aren-first",
+                "value": "defend"
+              }
+            ]
+          },
+          {
+            "set": "aren-own"
+          },
+          {
+            "deed": {
+              "kind": "courage",
+              "summary": "Stood up for Dace when the circle turned on her, and was not believed"
+            }
+          },
+          {
+            "learn": {
+              "who": "lower-ward",
+              "fact": "boy-defended-dace",
+              "kind": "witnessed",
+              "summary": "Aren stood up for Dace when a man by the fire accused her, but was not believed."
+            }
+          }
+        ]
+      },
+      "text": "The man by the fire is still pointing at Dace. \"That one stood by the thing at the ash. I saw.\" The words go round the circle and come back colder. You step out before you have decided to.\n\n\"Dace stood where the rest of us stood,\" you say. \"Hands empty, eyes open. If that is a crime, I have done it too.\"\n\nNobody answers. After a while the man looks away.",
+      "variants": [
+        {
+          "when": {
+            "knows": {
+              "who": "boy",
+              "fact": "dace-at-fire"
+            }
+          },
+          "text": "The man by the fire is still pointing at Dace. \"That one stood by the thing at the ash. I saw.\" You saw it too: the figure at the ash, and Dace a few paces from it, hands empty, as frightened as you were. You step out before you have decided to.\n\n\"Dace stood where the rest of us stood,\" you say. \"I was there. Hands empty, eyes open. If that is a crime, I have done it too.\"\n\nNobody answers. After a while the man looks away."
+        }
+      ]
+    },
+    {
+      "id": "scout-road",
+      "actor": "boy",
+      "verb": "use",
+      "target": "road-east",
+      "label": "Walk out along the east road and watch for anyone coming",
+      "aliases": [
+        "scout the road",
+        "scout the road east",
+        "walk out along the road",
+        "look down the road",
+        "check the road",
+        "go out and look at the road"
+      ],
+      "location": "old-bell",
+      "when": {
+        "phase": "aftermath"
+      },
+      "priority": 5,
+      "effects": [
+        {
+          "if": {
+            "not": {
+              "flag": "aren-own"
+            }
+          },
+          "then": [
+            {
+              "set": "aren-first",
+              "value": "scout"
+            }
+          ]
+        },
+        {
+          "set": "aren-own"
+        },
+        {
+          "set": "scouted",
+          "value": "clear"
+        },
+        {
+          "learn": {
+            "who": "boy",
+            "fact": "road-two-lights",
+            "kind": "witnessed",
+            "summary": "Two lights far down the road, moving apart, neither coming this way."
+          }
+        }
+      ],
+      "check": {
+        "label": "Scout the road",
+        "modifier": 0,
+        "attr": "nimbleness",
+        "dc": 8,
+        "failText": "You walk out until the dark gets too thick and your own breathing too loud. There is nothing you can be sure of, and you come back with only that.",
+        "failEffects": [
+          {
+            "if": {
+              "not": {
+                "flag": "aren-own"
+              }
+            },
+            "then": [
+              {
+                "set": "aren-first",
+                "value": "scout"
+              }
+            ]
+          },
+          {
+            "set": "aren-own"
+          },
+          {
+            "set": "scouted",
+            "value": "blind"
+          }
+        ]
+      },
+      "text": "You walk out past the last of the fires along the east road, far enough that the dark closes behind you and the thunder, where there is any, comes up through your feet. Two lights, far down the road, moving apart. Neither is coming this way. You stand there until you are sure, and then you go back to tell no one, because there is nothing to tell."
+    },
+    {
+      "id": "hang-lantern",
+      "actor": "boy",
+      "verb": "use",
+      "target": "lantern-hook",
+      "object": "lantern",
+      "label": "Hang the lantern on the hook",
+      "aliases": [
+        "hang the lantern on the hook",
+        "hang the lantern",
+        "hang up the lantern",
+        "put the lantern on the hook",
+        "light the lantern on the hook",
+        "hook the lantern on the post"
+      ],
+      "location": "old-bell",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "not": {
+              "flag": "lantern-hung"
+            }
+          },
+          {
+            "has": {
+              "who": "boy",
+              "item": "lantern"
+            }
+          }
+        ]
+      },
+      "priority": 15,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "lantern-hung"
+        }
+      ],
+      "text": "The frame sits true. The little door shuts with a click like a tongue behind teeth, and the flame stands straight.",
+      "variants": [
+        {
+          "when": {
+            "flag": "lantern-chipped"
+          },
+          "text": "The chip in the glass throws a star of light across the grass, and the flame wavers and holds."
+        },
+        {
+          "when": {
+            "flag": "lantern-squeak"
+          },
+          "text": "The door squeaks, and the flame stands straight."
+        }
+      ]
+    },
+    {
+      "id": "hang-candle",
+      "actor": "boy",
+      "verb": "use",
+      "target": "lantern-hook",
+      "label": "Hang the candle stub on the hook",
+      "aliases": [
+        "hang the candle stub on the hook",
+        "hang the candle stub",
+        "hang the candle",
+        "hang up the candle",
+        "hang the lantern on the hook",
+        "hang the lantern",
+        "put the candle on the hook"
+      ],
+      "location": "old-bell",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "not": {
+              "flag": "lantern-hung"
+            }
+          },
+          {
+            "not": {
+              "has": {
+                "who": "boy",
+                "item": "lantern"
+              }
+            }
+          }
+        ]
+      },
+      "priority": 15,
+      "npc": "liss",
+      "effects": [
+        {
+          "set": "lantern-hung"
+        }
+      ],
+      "text": "You wedge the candle stub into the rag, light it from the fire and hook it on the post. It is not the lantern, but the little flame stands straight.",
+      "variants": []
+    },
+    {
+      "id": "ring-bell",
+      "actor": "boy",
+      "verb": "ring",
+      "target": "bell-arch",
+      "label": "Ring the old bell",
+      "aliases": [
+        "ring the bell",
+        "ring the old bell",
+        "pull the bell rope",
+        "toll the bell",
+        "sound the old bell",
+        "give the bell one pull"
+      ],
+      "location": "old-bell",
+      "when": {
+        "phase": "aftermath"
+      },
+      "priority": 2,
+      "effects": [
+        {
+          "set": "bell-rung"
+        },
+        {
+          "learn": {
+            "who": "lower-ward",
+            "fact": "boy-rang-bell",
+            "kind": "witnessed",
+            "summary": "Aren rang the old bell once, and nobody answered it."
+          }
+        }
+      ],
+      "text": "One pull. The note rolls down the road toward Highcairn. It does not come back."
+    },
+    {
+      "id": "wait-dawn",
+      "actor": "boy",
+      "verb": "wait",
+      "target": "dawn",
+      "label": "Wait for dawn",
+      "aliases": [
+        "wait for dawn",
+        "wait until dawn",
+        "wait until morning",
+        "sit and wait for the light",
+        "stay till morning",
+        "watch for the dawn"
+      ],
+      "location": "old-bell",
+      "when": {
+        "all": [
+          {
+            "phase": "aftermath"
+          },
+          {
+            "flag": "aren-own"
+          },
+          {
+            "flag": "lantern-hung"
+          }
+        ]
+      },
+      "priority": 50,
+      "effects": [
+        {
+          "set": "prologue-done"
+        }
+      ],
+      "text": "Nobody says Corvan's name for a while. The road goes on behind you, and the light comes up grey and then gold.",
+      "variants": [
+        {
+          "when": {
+            "flag": "corvan-last",
+            "eq": "collapse"
+          },
+          "text": "Nobody says Corvan's name for a while. The road goes on behind you, and the light comes up grey and then gold. Someone settles a blanket over a sleeping child. The silence that follows is a settled one, the kind that has decided what it knows, and no one mentions the gatehouse, or what the far end of the span carried down with it."
+        },
+        {
+          "when": {
+            "flag": "corvan-last",
+            "eq": "pursuit"
+          },
+          "text": "Nobody says Corvan's name for a while. The road goes on behind you, and the light comes up grey and then gold. Someone sits facing the dark road, watching it, and does not lie down. Now and then a head lifts at a sound, and falls again."
+        },
+        {
+          "when": {
+            "flag": "corvan-last",
+            "eq": "gate"
+          },
+          "text": "Nobody says Corvan's name for a while. The road goes on behind you, and the light comes up grey and then gold. Someone has left a place at the fire, a flat stone with a heel of bread on it. Nobody sits there."
+        }
+      ]
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "old-bell",
+      "descriptions": [
+        {
+          "when": {
+            "all": [
+              {
+                "phase": "aftermath"
+              },
+              {
+                "any": [
+                  {
+                    "has": {
+                      "who": "boy",
+                      "item": "lantern"
+                    }
+                  },
+                  {
+                    "not": {
+                      "has": {
+                        "who": "boy",
+                        "item": "lantern"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "parts": [
+            {
+              "one": [
+                {
+                  "when": {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "flag": "rescue",
+                            "eq": "failed"
+                          },
+                          {
+                            "flag": "lost-crew"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "rescue",
+                            "eq": "failed"
+                          },
+                          {
+                            "flag": "lost-line"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "lost-crew"
+                          },
+                          {
+                            "flag": "lost-line"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "The old bell hangs in a stone arch at the crossroads below Highcairn, a slate cap green with moss over it and a rope frayed by thirty years of hands. The road runs east down into the valley, grey on grey, and back west up toward the fortress, a dark shape against a paler dark. A handful of people sit a careful distance apart, as if closeness would have to be explained."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "not": {
+                          "flag": "rescue",
+                          "eq": "failed"
+                        }
+                      },
+                      {
+                        "not": {
+                          "flag": "lost-crew"
+                        }
+                      },
+                      {
+                        "not": {
+                          "flag": "lost-line"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "The old bell hangs in a stone arch at the crossroads below Highcairn, a slate cap green with moss over it and a rope frayed by thirty years of hands. The road runs east down into the valley, grey on grey, and back west up toward the fortress, a dark shape against a paler dark. There are people everywhere: dozens, more than you dared count, blankets shared between three, children asleep in heaps."
+                },
+                {
+                  "text": "The old bell hangs in a stone arch at the crossroads below Highcairn, a slate cap green with moss over it and a rope frayed by thirty years of hands. The road runs east down into the valley, grey on grey, and back west up toward the fortress, a dark shape against a paler dark. A couple of dozen sit close together, counting each other with their eyes."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "flag": "lantern-hung"
+                      },
+                      {
+                        "has": {
+                          "who": "boy",
+                          "item": "lantern"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "The lantern hangs lit on the hook of black iron on the arch's post, a small, steady room of light in the grey."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "flag": "lantern-hung"
+                      },
+                      {
+                        "not": {
+                          "has": {
+                            "who": "boy",
+                            "item": "lantern"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "text": "A candle stub burns in a rag on the hook of black iron on the arch's post, small and steady in the grey."
+                },
+                {
+                  "when": {
+                    "has": {
+                      "who": "boy",
+                      "item": "lantern"
+                    }
+                  },
+                  "text": "The mended lantern is in your hands. On the arch's post is a hook of black iron, empty, where a lantern was always hung by whoever came last."
+                },
+                {
+                  "when": {
+                    "not": {
+                      "has": {
+                        "who": "boy",
+                        "item": "lantern"
+                      }
+                    }
+                  },
+                  "text": "Your hands are empty. On the arch's post is a hook of black iron, empty, where a lantern was always hung by whoever came last, and someone has left a rag and a candle stub on the ground beneath it."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "champion-wound",
+                    "eq": "crown-shattered"
+                  },
+                  "text": "Over the valley the storm has come apart: the green and silver lightning gutters in torn pieces, and the cloud drifts east in rags."
+                },
+                {
+                  "when": {
+                    "flag": "champion-wound",
+                    "eq": "crown-cracked"
+                  },
+                  "text": "Over the valley the storm has drawn back east, a long dark wall with the thunder far off inside it, and the lightning comes only now and then."
+                },
+                {
+                  "text": "Over the mountains the storm still stands, black from edge to edge, and the green lightning walks along its underside."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "status": {
+                      "who": "hobb",
+                      "is": [
+                        "present",
+                        "safe",
+                        "wounded"
+                      ]
+                    }
+                  },
+                  "text": "Liss sits close to the fire with the baby against her shoulder, and Wren a little apart in a blanket. Hobb sits with his back to a sack, a splint of tent-pole strapped to one shin. Orrin stands at the arch with his hat turning in his hands, looking up the road for someone who is not on it. Along the lee of the arch the hurt lie propped on sacks, a carter with a gashed arm among them, trying not to wait for anyone."
+                },
+                {
+                  "text": "Liss sits close to the fire with the baby against her shoulder, and Wren a little apart in a blanket. Orrin stands at the arch with his hat turning in his hands, looking up the road for someone who is not on it. Along the lee of the arch the hurt lie propped on sacks, a carter with a gashed arm among them, trying not to wait for anyone."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "has": {
+                          "who": "boy",
+                          "item": "way-carrier"
+                        }
+                      },
+                      {
+                        "has": {
+                          "who": "boy",
+                          "item": "stormglass-shard"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "Under your arm is a sealed brass carrier you do not remember being handed, and in your pocket a splinter of stormglass you do not remember taking thrums, warm and steady, blue where the fire catches it."
+                },
+                {
+                  "when": {
+                    "has": {
+                      "who": "boy",
+                      "item": "way-carrier"
+                    }
+                  },
+                  "text": "Under your arm is a sealed brass carrier you do not remember being handed."
+                },
+                {
+                  "when": {
+                    "has": {
+                      "who": "boy",
+                      "item": "stormglass-shard"
+                    }
+                  },
+                  "text": "In your pocket a splinter of stormglass you do not remember taking thrums, warm and steady, blue where the fire catches it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

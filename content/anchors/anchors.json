@@ -1,0 +1,31 @@
+{
+  "$comment": "Story anchors: the milestones every campaign must pass through and the invariants no generated chapter may break. Canon is read-only at runtime; edit this file by hand. Names and cosmology are provisional (see content/drafts/open-decisions.md).",
+  "milestones": [
+    {
+      "id": "prologue",
+      "summary": "Highcairn falls. Corvan holds the gate so the lower ward can cross the span and is separated; Aren, carrying the family lantern, reaches the old bell with whoever survived.",
+      "allowedOutcomes": ["prologue-complete"],
+      "when": { "flag": "prologue-done" }
+    },
+    {
+      "id": "chapter-2",
+      "summary": "Two days down the mountain: the camp, the broken crossing, and a first real lead on what happened to Corvan.",
+      "allowedOutcomes": ["lead-found"],
+      "when": { "flag": "lead-found" }
+    }
+  ],
+  "invariants": [
+    "Corvan survives the fall of Highcairn, but no chapter yet says where he is. His fate stays an open question, and the reports of his last moments are rumour that disagree.",
+    "Nobody marked lost or missing comes back without a cause shown in play.",
+    "The Host does not care about ordinary suffering and the Hollow is busy with its own business. Neither one rescues anyone for free.",
+    "Any problem that one power's help solves can also be solved, with more effort, by mortal means that can be found in play.",
+    "Deeds are remembered one by one. A kindness never cancels a cruelty, and standing with a power is a separate record from the deeds.",
+    "No character gains a power or an item that was not given or found in play.",
+    "Characters know only what they saw, were told, or worked out. Hearsay stays hearsay.",
+    "Aren has not yet chosen a side. No chapter decides Aren's allegiance for Aren.",
+    "A brass records-keeper, if one appears, keeps its records and takes no orders from a crown or a champion. No chapter says who made it.",
+    "A gift lent by an envoy is lent, never free, and costs what the envoy said it would. A gift alone never records standing with a power; that comes only from repeated acceptance or an explicit, plainly confirmed covenant.",
+    "Narration and dialogue never name the powers outright (\"the Host\" and \"the Hollow\" are authors' working names). People speak of them obliquely, if at all.",
+    "A character's hidden allegiance is never stated before play reveals it. Signs may be subtle, but no label, costume or narrator gives it away."
+  ]
+}

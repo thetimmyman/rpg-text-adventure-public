@@ -1,0 +1,84 @@
+{
+  "phases": [
+    {
+      "id": "quiet-overlook",
+      "title": "Lanterns on the Overlook",
+      "control": "boy",
+      "intro": "Night settles cleanly over the river below. Tovin unfolds his survey sheet beside your hooded lantern.",
+      "objective": [
+        { "text": "Share a quiet word with Tovin and mark how the valley remembers Ashford Crossing." }
+      ]
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "overlook",
+      "descriptions": [
+        {
+          "when": { "phase": "quiet-overlook" },
+          "parts": [
+            {
+              "text": "Lantern light pools across a flat milestone on the Switchback Overlook. Below, the Ashford river runs dark beneath the arch. Tovin Rook sits with his folded valley sheet across his knees, waiting without hurry."
+            },
+            {
+              "one": [
+                {
+                  "when": { "flag": "patron-chosen", "eq": "revoked" },
+                  "text": "Tovin sets a tin mug beside your lantern. \"You handed back what was lent and still brought us across on iron and rope,\" he says quietly. \"That was yours the whole time.\""
+                },
+                {
+                  "when": { "encounter": { "id": "ashford-pier", "initiation": "assault" } },
+                  "text": "Tovin keeps his charcoal stub still over the page. \"We are across, Aren, and I will not lie about what I saw on the pier. Striking before terms were set leaves a mark that outlasts the bridge.\""
+                },
+                {
+                  "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "braced" } },
+                  "text": "Tovin traces the dry riverbanks along his chart with quiet satisfaction. \"Proper timber, dry meadow, and carts rolling by morning. Half the time I wonder if maps keep folk safe or just show toll-collectors where to stand.\""
+                },
+                {
+                  "text": "Tovin folds the damp corner of his map. \"We made it across without losing our footing, even if the carts must wait on sturdier sills. Tell me honestly how we mark this ford.\""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "overlook-mark-honest-atlas",
+      "verb": "promise",
+      "target": "tovin",
+      "npc": "tovin",
+      "label": "Mark the honest flood-lines with Tovin and turn west toward the Grace Table",
+      "location": "overlook",
+      "when": { "phase": "quiet-overlook" },
+      "priority": 95,
+      "effects": [
+        {
+          "promise": {
+            "id": "ashford:tovin-honest-atlas",
+            "by": "boy",
+            "to": "tovin",
+            "summary": "Keep Tovin's valley road chart honest—hazards, sills, and water rights alike.",
+            "status": "made",
+            "payoff": "carries"
+          }
+        },
+        {
+          "queueCallback": {
+            "id": "cb:ashford-honest-atlas",
+            "promiseId": "ashford:tovin-honest-atlas",
+            "factId": "ashford:crossing-marked",
+            "summary": "Tovin and Aren marked Ashford Crossing's true flood-lines and sills on the valley chart.",
+            "triggerAct": 3,
+            "priority": 10
+          }
+        },
+        { "set": "ashford-complete", "value": true },
+        { "event": { "summary": "Aren and Tovin marked Ashford Crossing honestly on the valley chart and set their sights west toward the Grace Table.", "location": "overlook", "factId": "ashford:crossing-marked", "pivotal": true } }
+      ],
+      "text": "Beside the steady lantern flame, you and Tovin ink the true high-water mark, the drainage sill, and the meadow boundary onto the valley sheet. No patron wrote a line of it. Tomorrow the road runs west toward the Grace Table."
+    }
+  ]
+}

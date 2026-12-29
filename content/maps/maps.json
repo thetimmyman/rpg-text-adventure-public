@@ -1,0 +1,175 @@
+{
+  "mapSchemaVersion": 1,
+  "chapters": {
+    "the-last-lantern": {
+      "local": {
+        "title": "Highcairn",
+        "places": [
+          {
+            "location": "courtyard",
+            "x": 44,
+            "y": 48,
+            "notes": [
+              { "text": "The market yard at the heart of Highcairn, under the gate counterweight." }
+            ]
+          },
+          {
+            "location": "workshop",
+            "x": 14,
+            "y": 18,
+            "notes": [
+              { "text": "Liss's lamp workshop: lamp oil, brass polish and a vice." }
+            ]
+          },
+          {
+            "location": "cistern",
+            "x": 30,
+            "y": 82,
+            "notes": [
+              { "text": "A vaulted cellar of still black water, reached by two stairs." }
+            ]
+          },
+          {
+            "location": "gatehouse",
+            "x": 74,
+            "y": 24,
+            "notes": [
+              { "text": "The stone throat of the gate, loud with the counterweight's chain." }
+            ]
+          },
+          {
+            "location": "old-bell",
+            "x": 88,
+            "y": 46,
+            "told": "start",
+            "notes": [
+              { "text": "Its note carries from beyond the east wall at the changing of the watch." },
+              { "when": { "knows": { "who": "boy", "fact": "corvan-asked-bell" } }, "text": "It stands at the crossroads, past the east wall." },
+              { "when": { "knows": { "who": "boy", "fact": "old-bell-rule" } }, "text": "Liss's rule: if you are ever separated, meet at the old bell, and bring the lantern." }
+            ]
+          }
+        ],
+        "routes": [
+          { "from": "courtyard", "to": "workshop" },
+          { "from": "courtyard", "to": "gatehouse" },
+          { "from": "workshop", "to": "cistern" },
+          { "from": "cistern", "to": "gatehouse" },
+          { "from": "gatehouse", "to": "old-bell", "name": "The span", "walked": { "all": [{ "phase": "aftermath" }, { "at": "old-bell" }] } }
+        ]
+      },
+      "region": {
+        "title": "The valley",
+        "places": [
+          {
+            "id": "highcairn",
+            "name": "Highcairn",
+            "x": 36,
+            "y": 34,
+            "contains": ["courtyard", "workshop", "cistern", "gatehouse"],
+            "notes": [
+              { "text": "A mountain fortress above a river valley, and home." }
+            ]
+          },
+          {
+            "id": "old-bell",
+            "name": "The Old Bell",
+            "x": 76,
+            "y": 38,
+            "contains": ["old-bell"],
+            "told": "start",
+            "notes": [
+              { "text": "Its note carries from beyond the east wall at the changing of the watch." },
+              { "when": { "knows": { "who": "boy", "fact": "corvan-asked-bell" } }, "text": "It stands at the crossroads, past the east wall." }
+            ]
+          }
+        ],
+        "routes": [
+          { "from": "highcairn", "to": "old-bell", "name": "The span", "walked": { "all": [{ "phase": "aftermath" }, { "at": "old-bell" }] } }
+        ]
+      }
+    },
+    "ashford-crossing": {
+      "local": {
+        "title": "Ashford Crossing",
+        "places": [
+          {
+            "location": "bridgehead",
+            "x": 20,
+            "y": 54,
+            "notes": [
+              { "text": "Stone road-terrace above the swollen river where Mara Vell keeps her joinery camp." },
+              { "when": { "settlement": { "id": "ashford", "tradeLink": "carts-open" } }, "text": "Mara's joinery bench stands finished and Varrow supply carts may cross at dawn." },
+              { "when": { "settlement": { "id": "ashford", "tradeLink": "disrupted" } }, "text": "Mara packed her irons west; the chalk board warns carts away." }
+            ]
+          },
+          {
+            "location": "overlook",
+            "x": 22,
+            "y": 18,
+            "notes": [
+              { "text": "Windy limestone shelf with wide sightlines across camp, meadow, weir, and arch." }
+            ]
+          },
+          {
+            "location": "meadow",
+            "x": 44,
+            "y": 82,
+            "notes": [
+              { "text": "Low eastern pasture holding Maren's timber ferry house." },
+              { "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "flooded" } }, "text": "Brown spill water stands waist-deep across the pasture." }
+            ]
+          },
+          {
+            "location": "weir",
+            "x": 76,
+            "y": 80,
+            "notes": [
+              { "text": "Two timber sluice gates: a jammed diversion axle and an emergency spill gate." },
+              { "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "diverted" } }, "text": "The diversion axle channels surge water cleanly into the retention basin." }
+            ]
+          },
+          {
+            "location": "broken-arch",
+            "x": 54,
+            "y": 46,
+            "notes": [
+              { "text": "Cantilevered near arch whose bearing sill cracked under highland meltwater." },
+              { "when": { "flag": "seen:culvert-vault" }, "text": "A dry maintenance vault hides beneath the dripping arch rib." }
+            ]
+          },
+          {
+            "location": "pier",
+            "x": 84,
+            "y": 42,
+            "notes": [
+              { "text": "Central bridge apron where the Brass Waykeeper bars unsafe crossings." }
+            ]
+          }
+        ],
+        "routes": [
+          { "from": "bridgehead", "to": "overlook" },
+          { "from": "bridgehead", "to": "meadow" },
+          { "from": "bridgehead", "to": "broken-arch" },
+          { "from": "meadow", "to": "weir" },
+          { "from": "broken-arch", "to": "pier" }
+        ]
+      },
+      "region": {
+        "title": "Lowland Corridor",
+        "places": [
+          {
+            "id": "ashford-bridgehead",
+            "name": "Ashford Crossing",
+            "x": 44,
+            "y": 48,
+            "contains": ["bridgehead", "overlook", "meadow", "weir", "broken-arch", "pier"],
+            "notes": [
+              { "text": "River crossing two days east of the Grace Table." }
+            ]
+          }
+        ],
+        "routes": []
+      }
+    }
+  }
+}

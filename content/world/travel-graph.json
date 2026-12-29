@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "source": "content/canon/world.md & docs/design/world-beyond-highcairn.md",
+  "nodes": [
+    { "id": "highcairn", "name": "Highcairn", "region": "highlands" },
+    { "id": "ashford", "name": "Ashford Bridgehead", "region": "ashford" },
+    { "id": "amber-cloister", "name": "Amber Cloister", "region": "lowland-corridor" },
+    { "id": "varrow", "name": "Varrow", "region": "varrow" },
+    { "id": "grace-table", "name": "The Grace Table", "region": "grace-table" },
+    { "id": "saltings", "name": "The Saltings", "region": "saltings" }
+  ],
+  "edges": [
+    { "from": "highcairn", "to": "ashford", "days": 2, "exposedToStorm": true, "cartPassable": true },
+    { "from": "ashford", "to": "amber-cloister", "days": 1, "exposedToStorm": false, "cartPassable": true },
+    { "from": "amber-cloister", "to": "varrow", "days": 1, "exposedToStorm": false, "cartPassable": true },
+    { "from": "ashford", "to": "grace-table", "days": 2, "exposedToStorm": false, "cartPassable": true },
+    { "from": "varrow", "to": "grace-table", "days": 1, "exposedToStorm": false, "cartPassable": true },
+    { "from": "varrow", "to": "saltings", "days": 2, "exposedToStorm": true, "cartPassable": true }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "phases": [
+    {
+      "id": "homecoming",
+      "title": "Return to Ashford Bridgehead",
+      "control": "boy",
+      "intro": "With passage settled, you return to Ashford Bridgehead to see how the terrace, the bench, and the valley folk answer for what was done.",
+      "objective": [
+        { "text": "See to the bridgehead camp, settle Maren's water-right promise if made, and join Tovin on the Overlook at dusk." }
+      ],
+      "stagedHints": [
+        { "stage": "observation_cue", "text": "You can tend the bridgehead lanterns or read the board without any fight, then walk up to the quiet Overlook with Tovin." }
+      ]
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "bridgehead",
+      "descriptions": [
+        {
+          "when": { "phase": "homecoming" },
+          "parts": [
+            {
+              "text": "Dusk gathers over the stone terrace of Ashford Bridgehead, where the wet road bends west toward the Grace Table."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "any": [
+                      { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "flooded" } },
+                      { "encounter": { "id": "ashford-pier", "initiation": "assault" } }
+                    ]
+                  },
+                  "text": "Mara's timber frame stands stripped to bare trestles. A folded sheet is nailed straight into the post in her neat square hand: she packed her irons west toward the Grace Table after seeing what happened here, refusing to build on coerced ground. The kettle hangs cold over damp embers, and the road board warns carts away."
+                },
+                {
+                  "when": { "entityState": { "id": "crossing:pier", "key": "support", "eq": "braced" } },
+                  "text": "Mara Vell works calmly at her finished joinery bench, her brass maker's mark already stamped into the rail. A kettle of hot stew steams over dry wood, and the notice board carries fresh chalk: Varrow supply carts may cross at dawn."
+                },
+                {
+                  "text": "Mara Vell has lashed waxed canvas over her half-finished bench and begun strapping her chisels into her cart. She keeps her voice plain and level: no mortal wedges hold the sill out there, so the carters will not risk heavy axles on it. A chalk notice warns foot traffic only."
+                }
+              ]
+            },
+            {
+              "when": { "flag": "upkeep-done" },
+              "text": "The terrace lanterns burn trimmed and even along the posts, casting steady light down the wet cobbles."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "homecoming-tell-mara-weir",
+      "verb": "tell",
+      "target": "mara",
+      "npc": "mara",
+      "label": "Tell Mara honestly about crumbling the weir pawl",
+      "location": "bridgehead",
+      "when": {
+        "all": [
+          { "phase": "homecoming" },
+          { "knows": { "who": "boy", "fact": "covert-weir-rot" } },
+          { "not": { "knows": { "who": "mara", "fact": "saw-rot" } } },
+          { "not": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "flooded" } } }
+        ]
+      },
+      "priority": 75,
+      "effects": [
+        {
+          "learn": {
+            "who": "mara",
+            "fact": "saw-rot",
+            "kind": "hearsay",
+            "source": "boy",
+            "certainty": "sure",
+            "corroborated": true,
+            "summary": "Aren told Mara plainly that the weir pawl crumbled under a borrowed edge."
+          }
+        },
+        { "relation": { "who": "mara", "respect": 1 } },
+        { "deed": { "kind": "honesty", "summary": "Told Mara Vell plainly about the ruined weir pawl instead of hiding it." } }
+      ],
+      "text": "Mara listens with her mallet quiet in her lap. \"I would rather hear ugly truth from you than find rotted iron myself next week,\" she says. \"I will pack a spare collar when the carts come back.\""
+    },
+    {
+      "id": "homecoming-keep-maren-promise",
+      "verb": "promise",
+      "target": "maren",
+      "label": "Deliver Maren's unamended water-right ledger to the crossing post",
+      "location": "bridgehead",
+      "when": { "all": [{ "phase": "homecoming" }, { "promise": { "id": "ashford:protect-maren-claim", "status": "made" } }] },
+      "priority": 90,
+      "effects": [
+        {
+          "promise": {
+            "id": "ashford:protect-maren-claim",
+            "by": "boy",
+            "to": "maren",
+            "summary": "Keep Maren's meadow water-right unamended in the crossing record.",
+            "status": "kept"
+          }
+        },
+        {
+          "obligation": {
+            "id": "ob:maren-water-right",
+            "debtor": "boy",
+            "creditor": "maren",
+            "summary": "Deliver Maren's water-right entry unamended.",
+            "status": "fulfilled",
+            "promiseId": "ashford:protect-maren-claim"
+          }
+        },
+        { "deed": { "kind": "honesty", "summary": "Kept Maren's water-right unamended in the Ashford crossing post." } },
+        { "character": { "id": "maren", "disposition": 2 } },
+        { "relation": { "who": "maren", "trust": 2, "respect": 2 } }
+      ],
+      "text": "You pin the sealed copy of Maren's original water-right cleanly inside the post box with every meadow boundary intact. Word travels down the lane before the kettle cools."
+    },
+    {
+      "id": "homecoming-break-maren-promise",
+      "verb": "use",
+      "target": "maren's ledger",
+      "label": "Strike Maren's water-right line to speed road tolls",
+      "location": "bridgehead",
+      "when": { "all": [{ "phase": "homecoming" }, { "promise": { "id": "ashford:protect-maren-claim", "status": "made" } }] },
+      "priority": 25,
+      "suggest": false,
+      "confirm": "Altering Maren's ledger breaks your promise to her. Proceed?",
+      "effects": [
+        {
+          "promise": {
+            "id": "ashford:protect-maren-claim",
+            "by": "boy",
+            "to": "maren",
+            "summary": "Keep Maren's meadow water-right unamended in the crossing record.",
+            "status": "broken"
+          }
+        },
+        {
+          "obligation": {
+            "id": "ob:maren-water-right",
+            "debtor": "boy",
+            "creditor": "maren",
+            "summary": "Deliver Maren's water-right entry unamended.",
+            "status": "broken",
+            "promiseId": "ashford:protect-maren-claim"
+          }
+        },
+        { "deed": { "kind": "deceit", "summary": "Struck Maren's meadow water-right from the crossing record." } },
+        { "character": { "id": "maren", "disposition": -3 } },
+        { "relation": { "who": "maren", "trust": -4, "respect": -3 } },
+        { "grievance": { "who": "maren", "id": "altered-ledger", "summary": "Aren broke word and altered Maren's water-right.", "severity": "major" } }
+      ],
+      "text": "You draw ink across the meadow clause and leave the ledger in the toll box. Nobody cheers; Maren's shutters latch shut before dusk."
+    },
+    {
+      "id": "homecoming-upkeep-lanterns",
+      "verb": "repair",
+      "target": "terrace lanterns",
+      "label": "Trim the bridgehead lanterns and straighten the notice board",
+      "location": "bridgehead",
+      "when": { "phase": "homecoming" },
+      "free": true,
+      "priority": 70,
+      "effects": [
+        { "set": "upkeep-done", "value": true },
+        { "event": { "summary": "Aren trimmed the Ashford Bridgehead lanterns for the evening watch.", "location": "bridgehead", "pivotal": false } }
+      ],
+      "text": "You trim the three terrace wicks, wipe soot from the glass panes, and straighten the chalk notice board—small, ordinary upkeep that asks for no sword."
+    },
+    {
+      "id": "homecoming-walk-to-overlook",
+      "verb": "go",
+      "target": "overlook",
+      "label": "Walk up to the Overlook for a quiet word with Tovin",
+      "location": "bridgehead",
+      "when": { "phase": "homecoming" },
+      "priority": 85,
+      "effects": [
+        { "settlement": { "id": "ashford", "completeUpkeep": "terrace-lanterns" } },
+        { "move": "overlook" },
+        { "phase": "quiet-overlook" }
+      ],
+      "text": "Leaving the camp lanterns behind, you climb the switchback path up to the quiet milestone where Tovin waits with his chart."
+    }
+  ]
+}

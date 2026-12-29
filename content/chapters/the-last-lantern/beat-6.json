@@ -1,0 +1,2471 @@
+{
+  "phases": [
+    {
+      "id": "crossing",
+      "title": "The last crossing",
+      "control": "veteran",
+      "intro": "The gatehouse shakes with every blow the storm lands on the wall. The thunder comes up through the floor before it reaches your ears, and green and silver lightning stutters in the window slit and shows the room in pieces. Wind screams in the slit, and plaster sifts down from the ceiling.\n\nA drum as wide as a cartwheel fills half the room. Its chain runs down through a hatch to a pit where a counterweight the size of a cow hangs unmoving. A lever and a crank stand against the drum, and a foreman's chalk runs across its face.\n\nA pawl hangs on its pin beside the ratchet, ready to drop. On the drum's rim an iron collar has fused to the ratchet, and the chain will not turn.\n\nThe gatehouse crew, seven hands in all, crouch under the drum with their arms over their heads.\n\nThrough the window the span stands raised, a black wall across the cutting; each flash of lightning shows how far it has to fall, and the rain, gone to black grit, hisses against the glass. Behind the barred door the line from the lower ward is pushing.\n\nA wicket in the door, wide enough for one person at a time, stands open a hand's breadth. Through it you can see Liss at the front of the line with someone's baby held high.\n\nOrrin is close behind, carrying a door like a stretcher. Aren lies on it, still out, though one hand has begun to open and close on the blanket.\n\nWren stands at your elbow with the mended lantern, keeping it ready for Aren.",
+      "objective": [
+        {
+          "when": {
+            "flag": "span",
+            "eq": "down"
+          },
+          "text": "The span is down. Take what help you are offered, then step onto the span."
+        },
+        {
+          "text": "Lower the span so the line can cross. Then take what help you are offered, and step onto the span."
+        }
+      ],
+      "hints": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "gift"
+              },
+              {
+                "not": {
+                  "ability": {
+                    "who": "veteran",
+                    "id": "sanctuary"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "ability": {
+                    "who": "veteran",
+                    "id": "wither"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "flag": "renewed"
+                }
+              },
+              {
+                "not": {
+                  "flag": "span",
+                  "eq": "down"
+                }
+              },
+              {
+                "not": {
+                  "flag": "renewal-heard"
+                }
+              }
+            ]
+          },
+          "text": "Ask the figure at the stair to lend you the gift again, before you try to lower the span."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "renewal-heard"
+              },
+              {
+                "not": {
+                  "flag": "renewed"
+                }
+              },
+              {
+                "not": {
+                  "ability": {
+                    "who": "veteran",
+                    "id": "sanctuary"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "ability": {
+                    "who": "veteran",
+                    "id": "wither"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "flag": "span",
+                  "eq": "down"
+                }
+              }
+            ]
+          },
+          "text": "Take the second drawing, or find another way to lower the span."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "flag": "gift"
+              },
+              {
+                "not": {
+                  "flag": "covenant"
+                }
+              },
+              {
+                "not": {
+                  "flag": "covenant-heard"
+                }
+              }
+            ]
+          },
+          "text": "Listen to the figure at the stair, or take the span."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "flag": "covenant-heard"
+              },
+              {
+                "not": {
+                  "flag": "covenant"
+                }
+              }
+            ]
+          },
+          "text": "Accept the bargain, or decline it by taking the span."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "flag": "backup"
+              },
+              {
+                "not": {
+                  "flag": "ally"
+                }
+              },
+              {
+                "not": {
+                  "flag": "covenant"
+                }
+              },
+              {
+                "not": {
+                  "flag": "lost-crew"
+                }
+              }
+            ]
+          },
+          "text": "Take the span. Or take what help is offered first: the gate-guard, or the crew."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "not": {
+                  "flag": "ally"
+                }
+              },
+              {
+                "not": {
+                  "flag": "covenant"
+                }
+              },
+              {
+                "not": {
+                  "flag": "lost-crew"
+                }
+              }
+            ]
+          },
+          "text": "Take the span. Or ask the crew for help first."
+        },
+        {
+          "when": {
+            "flag": "span",
+            "eq": "down"
+          },
+          "text": "Take the span."
+        },
+        {
+          "when": {
+            "flag": "span",
+            "eq": "held"
+          },
+          "text": "Heave on the lever, or ask Orrin to take the crank, Wren to hammer the collar, or Liss to count the crew through it."
+        },
+        {
+          "when": {
+            "done": "examine:collar"
+          },
+          "text": "Drop the pawl."
+        },
+        {
+          "text": "Look at the drum, the collar, the crew."
+        }
+      ],
+      "clock": {
+        "id": "span",
+        "label": "Until the line breaks",
+        "start": 7,
+        "warnings": [
+          {
+            "at": 3,
+            "text": "Thunder drops plaster from the ceiling in sheets. The people at the barred door are pushing."
+          }
+        ],
+        "onZero": [
+          {
+            "if": {
+              "not": {
+                "flag": "span",
+                "eq": "down"
+              }
+            },
+            "then": [
+              {
+                "set": "span",
+                "value": "down"
+              },
+              {
+                "set": "span-by",
+                "value": "none"
+              },
+              {
+                "set": "lost-crew"
+              },
+              {
+                "character": {
+                  "id": "crew",
+                  "status": "lost"
+                }
+              }
+            ]
+          }
+        ],
+        "zeroText": "The collar splits, the chain runs out and the span drops across the cutting, and the crew at the drum is lost in the roar. The barred door gives behind you with a crack of splintering bar, and the line comes pouring through, with the rain and the grit blowing in behind it. There is no more time to be careful."
+      },
+      "atmosphere": "The storm is right overhead. Its rain has turned to black grit that rattles on the span's stones and hisses where it lands. Thunder is felt in the drum's iron and the floor before it is heard, green and silver lightning lights the cutting from one side and takes it away, and plaster sifts from the ceiling with every blow.",
+      "wait": [
+        {
+          "when": {
+            "clock": {
+              "id": "span",
+              "lte": 3
+            }
+          },
+          "text": "You wait. The chain groans on the drum with every gust, plaster sifts down onto your shoulders, and grit rattles across the span's stones like thrown gravel."
+        },
+        {
+          "text": "You hold still and listen. The storm is right overhead: the thunder comes through the drum's iron before your ears catch it, and each flash shows the cutting for a moment and takes it away."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "drum",
+      "name": "the drum",
+      "location": "gatehouse",
+      "aliases": [
+        "drum",
+        "ratchet",
+        "pawl",
+        "lever",
+        "chain",
+        "crank",
+        "winch",
+        "chalk marks",
+        "pin",
+        "counterweight"
+      ],
+      "when": {
+        "phase": "crossing"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "span",
+            "eq": "held"
+          },
+          "text": "The pawl sits in the ratchet and the chain hangs slack. The lever and the crank are ready against the drum. Chalk runs across its face in a foreman's hand: LIFT THE PIN BEFORE THE WEIGHT. NEVER BOTH CRANKS."
+        },
+        {
+          "when": {
+            "flag": "span",
+            "eq": "down"
+          },
+          "text": "The drum has turned its full length and the chain has run out through its hatch. The foreman's chalk is still on the face of it: NEVER BOTH CRANKS."
+        },
+        {
+          "text": "Chalk runs across the drum's face in a foreman's hand: LIFT THE PIN BEFORE THE WEIGHT. NEVER BOTH CRANKS. The chain is carrying the weight, and beside the ratchet a pawl hangs on its pin, ready to drop in. The lever and the crank wait against the drum, and the iron hums with every peal of thunder."
+        }
+      ]
+    },
+    {
+      "id": "collar",
+      "name": "the collar",
+      "location": "gatehouse",
+      "aliases": [
+        "collar",
+        "iron collar",
+        "fused collar",
+        "rust",
+        "fitting"
+      ],
+      "when": {
+        "phase": "crossing"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "span",
+            "eq": "down"
+          },
+          "text": "Whatever held the drum has let go. The ratchet turns clean."
+        },
+        {
+          "text": "Red with rust and welded by heat, a hand thick, and fused to the ratchet. Hit it wrong and a hammer would shatter it. Hit it where the rust has eaten deepest, and it might let go."
+        }
+      ]
+    },
+    {
+      "id": "crew-hands",
+      "name": "the crew",
+      "location": "gatehouse",
+      "aliases": [
+        "crew",
+        "the crew",
+        "hands",
+        "gatehouse hands",
+        "gatehouse crew",
+        "seven hands",
+        "foreman"
+      ],
+      "when": {
+        "phase": "crossing"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "lost-crew"
+          },
+          "text": "The drum stands empty of hands. The crew is lost."
+        },
+        {
+          "when": {
+            "flag": "span",
+            "eq": "down"
+          },
+          "text": "Seven hands, grey with plaster, waiting for the next thing you tell them."
+        },
+        {
+          "text": "Seven hands crouch under the drum, arms over their heads. They know the counterweight better than anyone alive, and every one of them is waiting for somebody to tell them what to do."
+        }
+      ]
+    },
+    {
+      "id": "span-window",
+      "name": "the window",
+      "location": "gatehouse",
+      "aliases": [
+        "window",
+        "span",
+        "bridge",
+        "cutting",
+        "line",
+        "barred door",
+        "wicket",
+        "door",
+        "storm",
+        "lightning"
+      ],
+      "when": {
+        "phase": "crossing"
+      },
+      "descriptions": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "flag": "lost-crew"
+              }
+            ]
+          },
+          "text": "The span lies across the cutting, and every flash of lightning shows grit hissing on its stones. The barred door hangs in splinters and the line is pouring through it. Liss is at the front with someone's baby, Orrin is close behind with Aren on the door, and Wren stays at your side with the lantern."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "flag": "span-by",
+                "eq": "crank"
+              }
+            ]
+          },
+          "text": "The span lies across the cutting, and every flash of lightning shows grit hissing on its stones. The line is pressing against the barred door to reach it. Liss is at the front with someone's baby, and Orrin stands at the drum with both hands on the crank. Wren stays at your side with the lantern."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span",
+                "eq": "down"
+              },
+              {
+                "flag": "span-by",
+                "eq": "count"
+              }
+            ]
+          },
+          "text": "The span lies across the cutting, and every flash of lightning shows grit hissing on its stones. The line is pressing against the barred door to reach it. Liss stands on the sill of the wicket with the baby in the nearest arms, Orrin is behind with Aren on the door, and Wren stays at your side with the lantern."
+        },
+        {
+          "when": {
+            "flag": "span",
+            "eq": "down"
+          },
+          "text": "The span lies across the cutting, and every flash of lightning shows grit hissing on its stones. The line is pressing against the barred door to reach it. Liss is at the front with someone's baby, Orrin is behind with Aren on the door, and Wren stays at your side with the lantern."
+        },
+        {
+          "text": "Liss is at the front of the line, holding someone's baby, and Orrin stands behind, carrying Aren on a door. Behind the barred door the line is pushing, and beyond the window the span stands raised, a black wall across the cutting. Lightning shows it and takes it away, and the rain has turned to black grit that hisses on the glass."
+        }
+      ]
+    },
+    {
+      "id": "envoy-at-stair",
+      "name": "the figure at the stair",
+      "location": "gatehouse",
+      "aliases": [
+        "figure",
+        "figure at the stair",
+        "envoy",
+        "stranger",
+        "tall figure",
+        "tall still figure",
+        "kneeling figure",
+        "kneeling one",
+        "tall one",
+        "thin figure"
+      ],
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "gift"
+          }
+        ]
+      },
+      "descriptions": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "The tall still figure stands at the foot of the stair. The plaster falls around it and does not touch it. It lent you the gift you carry, and it is waiting to be spoken to."
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "The thin figure kneels at the foot of the stair. The water on the stones runs around it. It lent you the gift you carry, and it is waiting to be spoken to."
+        },
+        {
+          "text": "A figure waits at the foot of the stair. It is waiting to be spoken to."
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "heave-early",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "drum",
+      "label": "Heave on the lever",
+      "aliases": [
+        "heave the lever",
+        "heave on the lever",
+        "pull the lever",
+        "throw the lever",
+        "lever the drum",
+        "lower the span now"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "not": {
+              "flag": "span"
+            }
+          }
+        ]
+      },
+      "once": false,
+      "free": true,
+      "suggest": false,
+      "text": "The chain is carrying the weight. If it lets go, so does everything. Support the weight before you release it."
+    },
+    {
+      "id": "set-pawl",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "drum",
+      "label": "Drop the pawl into the ratchet",
+      "aliases": [
+        "drop the pawl",
+        "set the pawl",
+        "engage the pawl",
+        "catch the ratchet",
+        "stop the chain",
+        "hold the weight",
+        "secure the drum",
+        "support the weight"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "not": {
+              "flag": "span"
+            }
+          }
+        ]
+      },
+      "priority": 30,
+      "effects": [
+        {
+          "set": "span",
+          "value": "held"
+        }
+      ],
+      "text": "You drop the pawl into the ratchet. The chain stops sagging. The weight is held.\n\nNow the drum can be turned without the weight running away."
+    },
+    {
+      "id": "heave-lever",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "drum",
+      "label": "Heave on the lever",
+      "aliases": [
+        "heave the lever",
+        "heave on the lever",
+        "pull the lever",
+        "throw your weight on the lever",
+        "lever the drum",
+        "lower the span",
+        "drop the span",
+        "release the pawl"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "span",
+            "eq": "held"
+          }
+        ]
+      },
+      "priority": 29,
+      "effects": [
+        {
+          "clock": {
+            "id": "span",
+            "delta": -1
+          }
+        },
+        {
+          "set": "span",
+          "value": "down"
+        },
+        {
+          "set": "trap-ready"
+        },
+        {
+          "set": "span-by",
+          "value": "lever"
+        },
+        {
+          "learn": {
+            "who": "crew",
+            "fact": "span-lowered",
+            "kind": "witnessed",
+            "summary": "Corvan took the weight of the span on a lever and counted the gatehouse hands through it."
+          }
+        },
+        {
+          "deed": {
+            "kind": "courage",
+            "summary": "Took the weight of the span on a lever and counted the crew through it"
+          }
+        }
+      ],
+      "text": "You set your shoulder to the lever and call the count. One, and the pawl shudders. Two, and the crew, shamed into moving, throws its weight beside yours. The pawl lifts out of the ratchet one tooth at a time, the drum turns, and the weight goes down slowly, link by link.\n\nOutside, the span comes down across the cutting and sits on its stones with a sound that rattles the plaster off the ceiling."
+    },
+    {
+      "id": "orrin-crank",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "drum",
+      "label": "Have Orrin put a shoulder to the crank",
+      "aliases": [
+        "have orrin crank the drum",
+        "let orrin crank it",
+        "call orrin to the crank",
+        "orrin cranks the drum",
+        "ask orrin to crank",
+        "orrin turns the crank"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "span",
+            "eq": "held"
+          }
+        ]
+      },
+      "priority": 28,
+      "effects": [
+        {
+          "set": "span",
+          "value": "down"
+        },
+        {
+          "set": "trap-ready"
+        },
+        {
+          "set": "span-by",
+          "value": "crank"
+        }
+      ],
+      "text": "Orrin hears you through the wicket, hands the head of the door to the woman behind, and turns sideways to come through it. The big carter sets a shoulder to the crank before you can say more, and the crew, shamed into moving, throw their weight beside Orrin's. The drum turns, the weight goes down, and the span follows it."
+    },
+    {
+      "id": "wren-hammer-fitting",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "collar",
+      "label": "Have Wren hammer the rusted collar",
+      "aliases": [
+        "have wren hammer the collar",
+        "let wren hammer it",
+        "wren hammers the collar",
+        "send wren under the drum",
+        "ask wren to hammer the fitting",
+        "wren knocks the rust off"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "span",
+            "eq": "held"
+          }
+        ]
+      },
+      "priority": 27,
+      "effects": [
+        {
+          "set": "span",
+          "value": "down"
+        },
+        {
+          "set": "trap-ready"
+        },
+        {
+          "set": "span-by",
+          "value": "hammer"
+        }
+      ],
+      "text": "Wren is under the drum with a hammer from the crew's rack before anyone can grab a sleeve. \"It's only rust!\" Wren strikes once, at the thin place, and the collar sheds its skin like a scab. The drum jerks free, and the span begins to fall."
+    },
+    {
+      "id": "liss-count-crew",
+      "actor": "veteran",
+      "verb": "command",
+      "target": "crew-hands",
+      "label": "Have Liss count the crew through the strokes",
+      "aliases": [
+        "have liss count the crew",
+        "let liss count the strokes",
+        "liss counts the crew",
+        "ask liss to count",
+        "liss calls the count",
+        "call liss to the crew"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "span",
+            "eq": "held"
+          }
+        ]
+      },
+      "priority": 26,
+      "effects": [
+        {
+          "set": "span",
+          "value": "down"
+        },
+        {
+          "set": "trap-ready"
+        },
+        {
+          "set": "span-by",
+          "value": "count"
+        }
+      ],
+      "text": "Liss hears you at the wicket, passes the baby back into the nearest arms, and does not wait to be asked twice. She climbs on the sill and counts the strokes aloud through the gap, loud and flat and steady, the way she counts out stitches at the workshop bench. The seven hands take hold of the crank together and find their rhythm under the count. The drum turns, the weight goes down, and the span follows it."
+    },
+    {
+      "id": "shelter-crew",
+      "actor": "veteran",
+      "verb": "defend",
+      "target": "crew-hands",
+      "label": "Spend what the tall still figure lent you to shelter the crew",
+      "aliases": [
+        "shelter the crew with the gift",
+        "shelter the crew",
+        "shelter the crew with sanctuary",
+        "use sanctuary on the crew",
+        "call on sanctuary",
+        "invoke sanctuary",
+        "ward the crew",
+        "pale roof"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "sanctuary"
+            }
+          },
+          {
+            "not": {
+              "flag": "span",
+              "eq": "down"
+            }
+          }
+        ]
+      },
+      "priority": 25,
+      "confirm": "Spend what the tall still figure lent you to shelter the crew? It will be spent, and the one who lent it will take note.",
+      "effects": [
+        {
+          "set": "span",
+          "value": "down"
+        },
+        {
+          "set": "trap-ready"
+        },
+        {
+          "set": "span-by",
+          "value": "sanctuary"
+        },
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "sanctuary"
+          }
+        },
+        {
+          "faction": {
+            "id": "host",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "crew",
+            "fact": "crew-saw-gift",
+            "kind": "witnessed",
+            "summary": "The gatehouse hands saw a pale roof stand over the drum and the shaking stop beneath it."
+          }
+        }
+      ],
+      "text": "You open your hand, and the gift answers. A pale roof stands over the crew and the drum. The shaking stops where they are, and the plaster stops where it touches the roof.\n\nUnder it the crew can think again. The drum turns, and the span comes down on its stones."
+    },
+    {
+      "id": "wither-fitting-gate",
+      "actor": "veteran",
+      "verb": "use",
+      "target": "collar",
+      "label": "Put what the thin figure lent you to the collar and let it rot",
+      "aliases": [
+        "call the gift on the collar",
+        "wither the collar",
+        "wither the fitting",
+        "use wither on the collar",
+        "invoke wither on the drum",
+        "call on wither",
+        "rot the collar",
+        "let the iron go to rust"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "ability": {
+              "who": "veteran",
+              "id": "wither"
+            }
+          },
+          {
+            "not": {
+              "flag": "span",
+              "eq": "down"
+            }
+          }
+        ]
+      },
+      "priority": 24,
+      "confirm": "Put what the thin figure lent you to the collar? The collar and the drum will be ruined, the crew will see how, and the one who lent it will take note.",
+      "effects": [
+        {
+          "set": "span",
+          "value": "down"
+        },
+        {
+          "set": "span-by",
+          "value": "wither"
+        },
+        {
+          "set": "witnesses-afraid"
+        },
+        {
+          "loseAbility": {
+            "who": "veteran",
+            "id": "wither"
+          }
+        },
+        {
+          "faction": {
+            "id": "hollow",
+            "standing": 1,
+            "attention": 2
+          }
+        },
+        {
+          "learn": {
+            "who": "crew",
+            "fact": "crew-saw-gift",
+            "kind": "witnessed",
+            "summary": "The gatehouse hands saw the iron collar go to rust-flakes under a hand, and the drum ruined."
+          }
+        }
+      ],
+      "text": "You lay your hand on the collar, and the gift answers. The iron goes to rust-flakes under your palm, and then to dust. The crew shrinks back from you.\n\nThe span crashes down, and it is not a clean fall. The drum will never be a drum again."
+    },
+    {
+      "id": "hear-renewal",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "envoy-at-stair",
+      "label": "Ask the figure at the stair to lend you the gift again",
+      "aliases": [
+        "ask the figure at the stair for a second drawing",
+        "ask for a second drawing",
+        "ask the figure for the gift again",
+        "ask for the gift again",
+        "ask the figure at the stair",
+        "talk to the figure",
+        "speak to the figure"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "gift"
+          },
+          {
+            "not": {
+              "ability": {
+                "who": "veteran",
+                "id": "sanctuary"
+              }
+            }
+          },
+          {
+            "not": {
+              "ability": {
+                "who": "veteran",
+                "id": "wither"
+              }
+            }
+          },
+          {
+            "not": {
+              "flag": "renewed"
+            }
+          },
+          {
+            "not": {
+              "flag": "renewal-heard"
+            }
+          },
+          {
+            "not": {
+              "flag": "span",
+              "eq": "down"
+            }
+          }
+        ]
+      },
+      "priority": 22,
+      "effects": [
+        {
+          "set": "renewal-heard"
+        }
+      ],
+      "text": "The figure at the stair answers without hurry. \"A second drawing,\" it says. \"The same gift, in the same measure. The debt grows by the same measure, and the other side will notice.\"",
+      "variants": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "The tall still figure turns its head by a finger's width, which is the most it has moved. \"A second drawing,\" it says. \"The same gift, in the same measure. The debt grows by the same measure, and the other side will notice.\""
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "The kneeling figure lifts its head. \"A second drawing,\" it says, softly. \"The same gift, in the same measure. The debt grows by the same measure, and the other side will notice.\""
+        }
+      ]
+    },
+    {
+      "id": "rehear-renewal",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "envoy-at-stair",
+      "label": "Ask the figure at the stair to repeat the second-drawing terms",
+      "once": false,
+      "free": true,
+      "suggest": false,
+      "aliases": [
+        "ask the figure at the stair to lend you the gift again",
+        "ask the figure at the stair for a second drawing",
+        "ask for a second drawing",
+        "ask the figure for the gift again",
+        "ask for the gift again",
+        "ask the figure at the stair",
+        "talk to the figure",
+        "speak to the figure"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "gift"
+          },
+          {
+            "not": {
+              "ability": {
+                "who": "veteran",
+                "id": "sanctuary"
+              }
+            }
+          },
+          {
+            "not": {
+              "ability": {
+                "who": "veteran",
+                "id": "wither"
+              }
+            }
+          },
+          {
+            "not": {
+              "flag": "renewed"
+            }
+          },
+          {
+            "flag": "renewal-heard"
+          },
+          {
+            "not": {
+              "flag": "span",
+              "eq": "down"
+            }
+          }
+        ]
+      },
+      "priority": 20,
+      "effects": [],
+      "text": "The figure at the stair does not hurry. \"The terms are unchanged,\" it says. \"A second drawing, in the same measure. The debt grows by the same measure, and the other side will notice. Take it, or leave it.\"",
+      "variants": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "The tall still figure does not shift. \"The terms are unchanged,\" it says. \"A second drawing, in the same measure. The debt grows by the same measure, and the other side will notice. Take it, or leave it.\""
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "The kneeling figure keeps its head lifted. \"The terms are unchanged,\" it says, softly. \"A second drawing, in the same measure. The debt grows by the same measure, and the other side will notice. Take it, or leave it.\""
+        }
+      ]
+    },
+    {
+      "id": "accept-renewal",
+      "actor": "veteran",
+      "verb": "accept",
+      "target": "envoy-at-stair",
+      "label": "Take the second drawing",
+      "aliases": [
+        "take the second drawing",
+        "accept the second drawing",
+        "accept the gift again",
+        "take the gift again",
+        "take it again",
+        "renew the gift"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "renewal-heard"
+          },
+          {
+            "not": {
+              "flag": "renewed"
+            }
+          },
+          {
+            "not": {
+              "ability": {
+                "who": "veteran",
+                "id": "sanctuary"
+              }
+            }
+          },
+          {
+            "not": {
+              "ability": {
+                "who": "veteran",
+                "id": "wither"
+              }
+            }
+          },
+          {
+            "not": {
+              "flag": "span",
+              "eq": "down"
+            }
+          }
+        ]
+      },
+      "priority": 21,
+      "confirm": "Take a second drawing of the gift? The debt grows by the same measure, and the other side will notice.",
+      "effects": [
+        {
+          "if": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "then": [
+            {
+              "ability": {
+                "who": "veteran",
+                "id": "sanctuary",
+                "source": "host"
+              }
+            },
+            {
+              "faction": {
+                "id": "host",
+                "standing": 1,
+                "attention": 2
+              }
+            }
+          ],
+          "else": [
+            {
+              "ability": {
+                "who": "veteran",
+                "id": "wither",
+                "source": "hollow"
+              }
+            },
+            {
+              "faction": {
+                "id": "hollow",
+                "standing": 1,
+                "attention": 2
+              }
+            }
+          ]
+        },
+        {
+          "set": "renewed"
+        }
+      ],
+      "text": "You hold out your hand, and the figure lays the gift in it again. It is yours once more, for this once.",
+      "variants": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "You hold out your hand, and the tall figure lays something weightless in it, the way you would lay down a key. The gift is yours again, for this once."
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "You hold out your hand, and the kneeling figure presses something cold into it, the way you would close a hand around a coin. The gift is yours again, for this once."
+        }
+      ]
+    },
+    {
+      "id": "hear-covenant",
+      "actor": "veteran",
+      "verb": "talk",
+      "target": "envoy-at-stair",
+      "label": "Hear what the figure at the stair offers",
+      "aliases": [
+        "listen to the envoy",
+        "listen to the figure",
+        "hear the offer",
+        "hear the bargain",
+        "hear what the figure offers",
+        "talk to the envoy"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "gift"
+          },
+          {
+            "flag": "span",
+            "eq": "down"
+          },
+          {
+            "not": {
+              "flag": "covenant"
+            }
+          },
+          {
+            "not": {
+              "flag": "covenant-heard"
+            }
+          }
+        ]
+      },
+      "priority": 15,
+      "effects": [
+        {
+          "set": "covenant-heard"
+        }
+      ],
+      "text": "The figure at the stair offers to stand with you in the passage tonight. In return, when the last bell has rung, you would carry one errand for it, and take no counsel from the other side.",
+      "variants": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "The tall still figure steps out of the shadow of the stair. \"You have done well,\" it says. \"We would have you stand in the passage tonight, and we will stand with you. What we ask is this: when the last bell has rung, you will carry one errand for us wherever it leads, and you will take no counsel from those below.\""
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "The kneeling figure rises, which it has not done before, and is taller than you thought. \"Stand in the passage tonight,\" it says, \"and nothing can be taken from you. When the last bell has rung, you carry one errand for us, and take no counsel from those above.\""
+        }
+      ]
+    },
+    {
+      "id": "rehear-covenant",
+      "actor": "veteran",
+      "verb": "talk",
+      "target": "envoy-at-stair",
+      "label": "Ask the figure at the stair to repeat the bargain",
+      "once": false,
+      "free": true,
+      "suggest": false,
+      "aliases": [
+        "hear what the figure at the stair offers",
+        "listen to the envoy",
+        "listen to the figure",
+        "hear the offer",
+        "hear the bargain",
+        "hear what the figure offers",
+        "talk to the envoy",
+        "ask the figure at the stair to repeat the bargain"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "gift"
+          },
+          {
+            "flag": "span",
+            "eq": "down"
+          },
+          {
+            "not": {
+              "flag": "covenant"
+            }
+          },
+          {
+            "flag": "covenant-heard"
+          }
+        ]
+      },
+      "priority": 13,
+      "effects": [],
+      "text": "The figure at the stair repeats its terms plainly. It will stand with you in the passage tonight; when the last bell has rung, you will carry one errand for it, and take no counsel from the other side.",
+      "variants": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "The tall still figure waits without impatience. \"The terms stand,\" it says. \"We stand with you in the passage tonight. When the last bell has rung, you carry one errand for us wherever it leads, and take no counsel from those below.\""
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "The kneeling figure stays on its feet. \"The terms stand,\" it says. \"Nothing can be taken from you in the passage tonight. When the last bell has rung, you carry one errand for us, and take no counsel from those above.\""
+        }
+      ]
+    },
+    {
+      "id": "accept-covenant",
+      "actor": "veteran",
+      "verb": "accept",
+      "target": "envoy-at-stair",
+      "label": "Accept the bargain",
+      "aliases": [
+        "accept the bargain",
+        "accept the covenant",
+        "accept the offer",
+        "strike the bargain",
+        "agree to the bargain",
+        "swear to the figure"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "covenant-heard"
+          },
+          {
+            "not": {
+              "flag": "covenant"
+            }
+          }
+        ]
+      },
+      "priority": 14,
+      "confirm": "Make this bargain? When the last bell has rung you will owe it one errand, wherever it leads, and you will take no counsel from the other side.",
+      "effects": [
+        {
+          "if": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "then": [
+            {
+              "set": "covenant",
+              "value": "host"
+            },
+            {
+              "faction": {
+                "id": "host",
+                "pact": true,
+                "standing": 2,
+                "attention": 2,
+                "gift": "sanctuary"
+              }
+            },
+            {
+              "ability": {
+                "who": "veteran",
+                "id": "sanctuary",
+                "source": "host"
+              }
+            },
+            {
+              "promise": {
+                "id": "host-covenant",
+                "by": "veteran",
+                "to": "envoy-host",
+                "summary": "Carry one errand for the tall figure when the last bell has rung, and take no counsel from those below.",
+                "status": "made",
+                "payoff": "carries"
+              }
+            },
+            {
+              "faction": {
+                "id": "hollow",
+                "hostile": true
+              }
+            }
+          ],
+          "else": [
+            {
+              "set": "covenant",
+              "value": "hollow"
+            },
+            {
+              "faction": {
+                "id": "hollow",
+                "pact": true,
+                "standing": 2,
+                "attention": 2,
+                "gift": "wither"
+              }
+            },
+            {
+              "ability": {
+                "who": "veteran",
+                "id": "wither",
+                "source": "hollow"
+              }
+            },
+            {
+              "promise": {
+                "id": "hollow-covenant",
+                "by": "veteran",
+                "to": "envoy-hollow",
+                "summary": "Carry one errand for the kneeling figure when the last bell has rung, and take no counsel from those above.",
+                "status": "made",
+                "payoff": "carries"
+              }
+            },
+            {
+              "faction": {
+                "id": "host",
+                "hostile": true
+              }
+            }
+          ]
+        }
+      ],
+      "text": "\"Agreed,\" you say. The figure inclines its head, and the gift is in your hand again, full.",
+      "variants": [
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "sanctuary"
+          },
+          "text": "\"Agreed,\" you say. The tall figure inclines its head. Something settles on your shoulders, light as a cloak, and the gift is in your hand again, full."
+        },
+        {
+          "when": {
+            "flag": "gift",
+            "eq": "wither"
+          },
+          "text": "\"Agreed,\" you say. The kneeling figure bows until its brow almost touches the stone. Something cold settles in your chest, and the gift is in your hand again, full."
+        }
+      ]
+    },
+    {
+      "id": "ally-trust",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "span-window",
+      "label": "Ask for the gate-guard's word",
+      "aliases": [
+        "ask for the sergeant's word",
+        "ask hobb to hold the line",
+        "ask the guard to stand behind you",
+        "ask the gate-guard to hold",
+        "call the guard",
+        "ask for the guard"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "backup"
+          },
+          {
+            "not": {
+              "flag": "ally"
+            }
+          },
+          {
+            "not": {
+              "flag": "covenant"
+            }
+          },
+          {
+            "flag": "span",
+            "eq": "down"
+          }
+        ]
+      },
+      "priority": 13,
+      "npc": "hobb",
+      "effects": [
+        {
+          "set": "ally",
+          "value": "trust"
+        },
+        {
+          "promise": {
+            "id": "hobb-oath",
+            "by": "veteran",
+            "to": "hobb",
+            "summary": "Hold the span, and the gate-guard stands behind you.",
+            "status": "made"
+          }
+        }
+      ],
+      "text": "Someone from the gate-guard steps up beside you. \"When you stand at the span,\" the guard says, \"my line stands behind you.\"",
+      "variants": [
+        {
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "status": {
+                      "who": "hobb",
+                      "is": "present"
+                    }
+                  },
+                  {
+                    "status": {
+                      "who": "hobb",
+                      "is": "safe"
+                    }
+                  },
+                  {
+                    "status": {
+                      "who": "hobb",
+                      "is": "wounded"
+                    }
+                  }
+                ]
+              },
+              {
+                "flag": "witnesses-afraid"
+              }
+            ]
+          },
+          "text": "Hobb looks up from the wall and does not quite look at you. \"I saw what you did to that iron,\" Hobb says, low. \"I'll not forget it. But I gave my word to the gate, and the gate is yours tonight. When you stand at the span, my line stands behind you.\""
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "status": {
+                  "who": "hobb",
+                  "is": "present"
+                }
+              },
+              {
+                "status": {
+                  "who": "hobb",
+                  "is": "safe"
+                }
+              },
+              {
+                "status": {
+                  "who": "hobb",
+                  "is": "wounded"
+                }
+              }
+            ]
+          },
+          "text": "Hobb shifts against the wall, the bad leg out straight. \"Sergeant's word,\" Hobb says. \"When you stand at the span, my line stands behind you.\""
+        },
+        {
+          "when": {
+            "flag": "witnesses-afraid"
+          },
+          "text": "The watchman keeps the good arm well away from you. \"I saw the iron die,\" the watchman says. \"I'll hold anyway. The others are out because of you. When you stand at the span, I'll hold the line behind you.\""
+        },
+        {
+          "text": "The watchman puts a good shoulder to the wall and takes a breath. \"I know how to hold a line,\" the watchman says. \"When you stand at the span, I'll hold it behind you.\""
+        }
+      ]
+    },
+    {
+      "id": "ally-knowledge",
+      "actor": "veteran",
+      "verb": "ask",
+      "target": "crew-hands",
+      "label": "Ask the crew how the span could be cut away",
+      "aliases": [
+        "ask the crew how the weight can be dropped",
+        "ask the crew how the span could be cut away",
+        "ask the crew about the weight",
+        "ask how the weight can be dropped",
+        "ask the crew what they know",
+        "ask the foreman",
+        "question the crew",
+        "ask the hands about the counterweight"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "not": {
+              "flag": "ally"
+            }
+          },
+          {
+            "not": {
+              "flag": "covenant"
+            }
+          },
+          {
+            "flag": "span",
+            "eq": "down"
+          },
+          {
+            "not": {
+              "flag": "lost-crew"
+            }
+          }
+        ]
+      },
+      "priority": 12,
+      "effects": [
+        {
+          "set": "ally",
+          "value": "knowledge"
+        },
+        {
+          "set": "trap-ready"
+        },
+        {
+          "promise": {
+            "id": "tell-crew",
+            "by": "veteran",
+            "to": "crew",
+            "summary": "Send word to the gatehouse hands if the weight ever has to fall.",
+            "status": "made",
+            "payoff": "dropped"
+          }
+        }
+      ],
+      "text": "You read the foreman's chalk again, slowly, and the crew reads it with you. A woman with a burnt forearm speaks first. \"The span can be cut away,\" the woman says, \"if anyone were mad enough. The weight hangs from one iron pin at the stair head. Pull the pin and the weight goes, and the span with it.\"\n\nYou tell the crew to stand by the stair. All seven nod, together."
+    },
+    {
+      "id": "take-span",
+      "actor": "veteran",
+      "verb": "go",
+      "target": "span-window",
+      "label": "Take the span",
+      "aliases": [
+        "take the span",
+        "cross the span",
+        "step onto the span",
+        "go onto the span",
+        "onto the span",
+        "out onto the span",
+        "go out to the span"
+      ],
+      "location": "gatehouse",
+      "when": {
+        "all": [
+          {
+            "phase": "crossing"
+          },
+          {
+            "flag": "span",
+            "eq": "down"
+          }
+        ]
+      },
+      "priority": 100,
+      "effects": [
+        {
+          "if": {
+            "flag": "covenant",
+            "eq": "host"
+          },
+          "then": [
+            {
+              "set": "champ-kind",
+              "value": "below"
+            }
+          ],
+          "else": [
+            {
+              "if": {
+                "flag": "covenant",
+                "eq": "hollow"
+              },
+              "then": [
+                {
+                  "set": "champ-kind",
+                  "value": "above"
+                }
+              ],
+              "else": [
+                {
+                  "if": {
+                    "flag": "gift",
+                    "eq": "sanctuary"
+                  },
+                  "then": [
+                    {
+                      "set": "champ-kind",
+                      "value": "below"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "if": {
+                        "flag": "gift",
+                        "eq": "wither"
+                      },
+                      "then": [
+                        {
+                          "set": "champ-kind",
+                          "value": "above"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "set": "champ-kind",
+                          "value": "commander"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "set": "guard",
+          "value": 1
+        },
+        {
+          "if": {
+            "flag": "backup",
+            "eq": 1
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "backup",
+            "eq": 2
+          },
+          "then": [
+            {
+              "set": "guard",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "ally",
+            "eq": "trust"
+          },
+          "then": [
+            {
+              "if": {
+                "flag": "guard",
+                "eq": 1
+              },
+              "then": [
+                {
+                  "set": "guard",
+                  "value": 2
+                }
+              ],
+              "else": [
+                {
+                  "set": "guard",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "set": "stage",
+          "value": "prepare"
+        },
+        {
+          "character": {
+            "id": "liss",
+            "status": "safe"
+          }
+        },
+        {
+          "place": {
+            "who": "veteran",
+            "location": "gatehouse"
+          }
+        },
+        {
+          "set": "aren-awake"
+        },
+        {
+          "phase": "passage"
+        }
+      ],
+      "text": "The span is down. The bar goes at last, with a crack like a branch breaking, and the barred door swings in on the wind. The line from the lower ward comes through in a rush, grey faces and bundles and children carried high, and the first of them are out onto the span with their heads bent against the grit.\n\nAt the front of the line Orrin has set the door down, and Aren is sitting up on it. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nYou step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone.",
+      "variants": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "lost-crew"
+              },
+              {
+                "flag": "ally",
+                "eq": "trust"
+              }
+            ]
+          },
+          "text": "The span is down, and the line is still coming through the broken door in a rush, grey faces and bundles and children carried high, the first of them out onto the span with their heads bent against the grit.\n\nAt the front of the line Orrin has set the door down, and Aren is sitting up on it. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nBehind you the gate-guard's line closes up across the stair end. You step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span-by",
+                "eq": "crank"
+              },
+              {
+                "flag": "ally",
+                "eq": "trust"
+              }
+            ]
+          },
+          "text": "The span is down. The bar goes at last, with a crack like a branch breaking, and the barred door swings in on the wind. The line from the lower ward comes through in a rush, grey faces and bundles and children carried high, and the first of them are out onto the span with their heads bent against the grit.\n\nAt the front of the line the door is set down, and Aren is sitting up on it while Orrin comes back through the wicket from the crank. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nBehind you the gate-guard's line closes up across the stair end. You step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "span-by",
+                "eq": "count"
+              },
+              {
+                "flag": "ally",
+                "eq": "trust"
+              }
+            ]
+          },
+          "text": "The span is down. The bar goes at last, with a crack like a branch breaking, and the barred door swings in on the wind. The line from the lower ward comes through in a rush, grey faces and bundles and children carried high, and the first of them are out onto the span with their heads bent against the grit.\n\nAt the front of the line Orrin has set the door down, and Aren is sitting up on it. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss gets down off the sill and takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nBehind you the gate-guard's line closes up across the stair end. You step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        },
+        {
+          "when": {
+            "flag": "ally",
+            "eq": "trust"
+          },
+          "text": "The span is down. The bar goes at last, with a crack like a branch breaking, and the barred door swings in on the wind. The line from the lower ward comes through in a rush, grey faces and bundles and children carried high, and the first of them are out onto the span with their heads bent against the grit.\n\nAt the front of the line Orrin has set the door down, and Aren is sitting up on it. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nBehind you the gate-guard's line closes up across the stair end. You step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        },
+        {
+          "when": {
+            "flag": "lost-crew"
+          },
+          "text": "The span is down, and the line is still coming through the broken door in a rush, grey faces and bundles and children carried high, the first of them out onto the span with their heads bent against the grit.\n\nAt the front of the line Orrin has set the door down, and Aren is sitting up on it. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nYou step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        },
+        {
+          "when": {
+            "flag": "span-by",
+            "eq": "crank"
+          },
+          "text": "The span is down. The bar goes at last, with a crack like a branch breaking, and the barred door swings in on the wind. The line from the lower ward comes through in a rush, grey faces and bundles and children carried high, and the first of them are out onto the span with their heads bent against the grit.\n\nAt the front of the line the door is set down, and Aren is sitting up on it while Orrin comes back through the wicket from the crank. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nYou step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        },
+        {
+          "when": {
+            "flag": "span-by",
+            "eq": "count"
+          },
+          "text": "The span is down. The bar goes at last, with a crack like a branch breaking, and the barred door swings in on the wind. The line from the lower ward comes through in a rush, grey faces and bundles and children carried high, and the first of them are out onto the span with their heads bent against the grit.\n\nAt the front of the line Orrin has set the door down, and Aren is sitting up on it. {He} puts a hand to the lump at {his} temple and looks at the fingers. Then {he} is on {his} feet, swaying, one hand on the door frame, searching the faces for yours. {He} finds you, and starts toward the drum and the open span.\n\n\"Stay back!\" you shout over the wind. \"Stay with Liss!\"\n\nWren is already gone from your side, ducking through the press, and puts the mended lantern back into Aren's hands. Liss gets down off the sill and takes hold of {him} by the shoulders. Whatever {he} shouts is lost in the thunder.\n\nYou step out onto the flagstones above the cutting, with the wind in your teeth and the black grit hissing on the stone."
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "locationVariants": [
+    {
+      "id": "gatehouse",
+      "descriptions": [
+        {
+          "when": {
+            "all": [
+              {
+                "phase": "crossing"
+              },
+              {
+                "flag": "span",
+                "eq": "down"
+              }
+            ]
+          },
+          "parts": [
+            {
+              "text": "The gatehouse shakes with every blow the storm lands on the wall. The thunder comes up through the floor before it reaches your ears, and green and silver lightning stutters in the window slit and shows the room in pieces. Wind screams in the slit, and plaster sifts down from the ceiling."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "lost-crew"
+                  },
+                  "text": "The collar has split and the chain has run wild through its hatch. The lever swings loose against the drum."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "not": {
+                          "flag": "span-by",
+                          "eq": "crank"
+                        }
+                      },
+                      {
+                        "not": {
+                          "flag": "span-by",
+                          "eq": "count"
+                        }
+                      },
+                      {
+                        "flag": "span-by",
+                        "eq": "wither"
+                      }
+                    ]
+                  },
+                  "text": "The drum is ruined. The collar is a heap of rust-flakes, and the chain has run out through its hatch."
+                },
+                {
+                  "text": "The drum has turned its full length and the chain has run out through its hatch. The lever and the crank stand idle, and the foreman's chalk is still across its face."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "lost-crew"
+                  },
+                  "text": "The crew is gone from the drum."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "not": {
+                          "flag": "span-by",
+                          "eq": "crank"
+                        }
+                      },
+                      {
+                        "not": {
+                          "flag": "span-by",
+                          "eq": "count"
+                        }
+                      },
+                      {
+                        "flag": "span-by",
+                        "eq": "wither"
+                      }
+                    ]
+                  },
+                  "text": "The gatehouse crew keep to the far wall, as far from you as the room allows."
+                },
+                {
+                  "text": "The gatehouse crew stand back from the drum, grey with plaster, their hands still shaking."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "lost-crew"
+                  },
+                  "text": "Lightning shows the span lying across the cutting, a flat black road where there was a wall, and the grit hisses on its stones. The barred door hangs in splinters, and the line is pouring through."
+                },
+                {
+                  "text": "Lightning shows the span lying across the cutting, a flat black road where there was a wall, and the grit hisses on its stones. Behind the barred door the line is pushing, and someone has found the bar."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "lost-crew"
+                  },
+                  "text": "Liss is swept to the front of the rush through the broken door, the baby held high."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "not": {
+                          "flag": "span-by",
+                          "eq": "crank"
+                        }
+                      },
+                      {
+                        "flag": "span-by",
+                        "eq": "count"
+                      }
+                    ]
+                  },
+                  "text": "Liss stands on the sill of the wicket with the baby in the nearest arms, counting under the thunder."
+                },
+                {
+                  "text": "A wicket in the door, wide enough for one person at a time, stands open a hand's breadth. Through it you can see Liss at the front of the line with someone's baby held high."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "not": {
+                          "flag": "lost-crew"
+                        }
+                      },
+                      {
+                        "flag": "span-by",
+                        "eq": "crank"
+                      }
+                    ]
+                  },
+                  "text": "Orrin stands at the drum with both hands on the crank. The woman and two others carry the door, and Aren lies on it, still out."
+                },
+                {
+                  "text": "Orrin is close behind, carrying a door like a stretcher. Aren lies on it, still out, though one hand has begun to open and close on the blanket."
+                }
+              ]
+            },
+            {
+              "text": "Wren stands at your elbow with the mended lantern, keeping it ready for Aren."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "gift",
+                    "eq": "sanctuary"
+                  },
+                  "text": "The tall still figure waits at the foot of the stair, untouched by the plaster."
+                },
+                {
+                  "when": {
+                    "flag": "gift",
+                    "eq": "wither"
+                  },
+                  "text": "The thin figure waits on its knees at the foot of the stair, the water running round it."
+                }
+              ]
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "flag": "backup"
+                      },
+                      {
+                        "any": [
+                          {
+                            "status": {
+                              "who": "hobb",
+                              "is": "present"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "hobb",
+                              "is": "safe"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "hobb",
+                              "is": "wounded"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "status": {
+                              "who": "watchman",
+                              "is": "present"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "watchman",
+                              "is": "safe"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "watchman",
+                              "is": "wounded"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "text": "Hobb, the gate-guard's sergeant, is propped against the wall with one leg out straight. Beside Hobb the watchman you pulled from under the fallen leaf stands bruised and upright."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "flag": "backup"
+                      },
+                      {
+                        "any": [
+                          {
+                            "status": {
+                              "who": "hobb",
+                              "is": "present"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "hobb",
+                              "is": "safe"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "hobb",
+                              "is": "wounded"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "status": {
+                                "who": "watchman",
+                                "is": "present"
+                              }
+                            },
+                            {
+                              "status": {
+                                "who": "watchman",
+                                "is": "safe"
+                              }
+                            },
+                            {
+                              "status": {
+                                "who": "watchman",
+                                "is": "wounded"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "text": "Hobb, the gate-guard's sergeant, is propped against the wall with one leg out straight, carried round with the line."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "flag": "backup"
+                      },
+                      {
+                        "any": [
+                          {
+                            "status": {
+                              "who": "watchman",
+                              "is": "present"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "watchman",
+                              "is": "safe"
+                            }
+                          },
+                          {
+                            "status": {
+                              "who": "watchman",
+                              "is": "wounded"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "status": {
+                                "who": "hobb",
+                                "is": "present"
+                              }
+                            },
+                            {
+                              "status": {
+                                "who": "hobb",
+                                "is": "safe"
+                              }
+                            },
+                            {
+                              "status": {
+                                "who": "hobb",
+                                "is": "wounded"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "text": "The gate-guard's watchman, the one you pulled from under the fallen leaf, stands against the wall, bruised and upright."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "phase": "crossing"
+              },
+              {
+                "flag": "span",
+                "eq": "held"
+              }
+            ]
+          },
+          "parts": [
+            {
+              "text": "The gatehouse shakes with every blow the storm lands on the wall. The thunder comes up through the floor before it reaches your ears, and green and silver lightning stutters in the window slit and shows the room in pieces. Wind screams in the slit, and plaster sifts down from the ceiling."
+            },
+            {
+              "text": "A drum as wide as a cartwheel fills half the room. Its chain runs down through a hatch to a pit where a counterweight the size of a cow hangs unmoving. A lever and a crank stand against the drum, and a foreman's chalk runs across its face."
+            },
+            {
+              "text": "The pawl sits in the ratchet and the chain hangs slack in its hatch. The weight is held, but the iron collar is still fused to the ratchet and the drum will not turn."
+            },
+            {
+              "text": "The gatehouse crew, seven hands in all, crouch under the drum with their arms over their heads."
+            },
+            {
+              "text": "Through the window the span stands raised, a black wall across the cutting; each flash of lightning shows how far it has to fall, and the rain, gone to black grit, hisses against the glass. Behind the barred door the line from the lower ward is pushing."
+            },
+            {
+              "text": "A wicket in the door, wide enough for one person at a time, stands open a hand's breadth. Through it you can see Liss at the front of the line with someone's baby held high."
+            },
+            {
+              "text": "Orrin is close behind, carrying a door like a stretcher. Aren lies on it, still out, though one hand has begun to open and close on the blanket."
+            },
+            {
+              "text": "Wren stands at your elbow with the mended lantern, keeping it ready for Aren."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "flag": "gift",
+                    "eq": "sanctuary"
+                  },
+                  "text": "The tall still figure has come in out of the storm without a sound and stands at the foot of the stair. The plaster falls around it and does not touch it. The gift it lent you serves once; when it is spent, the figure will lend a second, if you ask, at the same price."
+                },
+                {
+                  "when": {
+                    "flag": "gift",
+                    "eq": "wither"
+                  },
+                  "text": "The thin figure has come in out of the storm without a sound and kneels at the foot of the stair. The water on the stones runs around it. The gift it lent you serves once; when it is spent, the figure will lend a second, if you ask, at the same price."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "phase": "crossing"
+          },
+          "parts": [
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "crossing"
+                      },
+                      {
+                        "not": {
+                          "clock": {
+                            "id": "span",
+                            "lte": 6
+                          }
+                        }
+                      },
+                      {
+                        "flag": "route",
+                        "eq": "service"
+                      },
+                      {
+                        "not": {
+                          "flag": "span"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "The service stair opens behind the crew, a low door nobody has used in years, and you come up through it into the noise."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "crossing"
+                      },
+                      {
+                        "not": {
+                          "clock": {
+                            "id": "span",
+                            "lte": 6
+                          }
+                        }
+                      },
+                      {
+                        "flag": "route",
+                        "eq": "repaired"
+                      },
+                      {
+                        "not": {
+                          "flag": "span"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "The main stair brings you out a minute late and soaking, and the crew look round at the sound of your boots."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "crossing"
+                      },
+                      {
+                        "not": {
+                          "clock": {
+                            "id": "span",
+                            "lte": 6
+                          }
+                        }
+                      },
+                      {
+                        "flag": "route",
+                        "eq": "damaged"
+                      },
+                      {
+                        "not": {
+                          "flag": "span"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "You crawl out of a collapsed stairwell on your hands and knees. The crew screams, and then sees you are only a man."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "crossing"
+                      },
+                      {
+                        "not": {
+                          "clock": {
+                            "id": "span",
+                            "lte": 6
+                          }
+                        }
+                      },
+                      {
+                        "flag": "route",
+                        "eq": "flooded"
+                      },
+                      {
+                        "not": {
+                          "flag": "span"
+                        }
+                      }
+                    ]
+                  },
+                  "text": "You come up the stair waist-deep in cold water, which runs off you across the stones."
+                }
+              ]
+            },
+            {
+              "text": "The gatehouse shakes with every blow the storm lands on the wall. The thunder comes up through the floor before it reaches your ears, and green and silver lightning stutters in the window slit and shows the room in pieces. Wind screams in the slit, and plaster sifts down from the ceiling."
+            },
+            {
+              "text": "A drum as wide as a cartwheel fills half the room. Its chain runs down through a hatch to a pit where a counterweight the size of a cow hangs unmoving. A lever and a crank stand against the drum, and a foreman's chalk runs across its face."
+            },
+            {
+              "text": "A pawl hangs on its pin beside the ratchet, ready to drop. On the drum's rim an iron collar has fused to the ratchet, and the chain will not turn."
+            },
+            {
+              "text": "The gatehouse crew, seven hands in all, crouch under the drum with their arms over their heads."
+            },
+            {
+              "text": "Through the window the span stands raised, a black wall across the cutting; each flash of lightning shows how far it has to fall, and the rain, gone to black grit, hisses against the glass. Behind the barred door the line from the lower ward is pushing."
+            },
+            {
+              "text": "A wicket in the door, wide enough for one person at a time, stands open a hand's breadth. Through it you can see Liss at the front of the line with someone's baby held high."
+            },
+            {
+              "text": "Orrin is close behind, carrying a door like a stretcher. Aren lies on it, still out, though one hand has begun to open and close on the blanket."
+            },
+            {
+              "text": "Wren stands at your elbow with the mended lantern, keeping it ready for Aren."
+            },
+            {
+              "one": [
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "crossing"
+                      },
+                      {
+                        "flag": "gift",
+                        "eq": "sanctuary"
+                      }
+                    ]
+                  },
+                  "text": "The tall still figure has come in out of the storm without a sound and stands at the foot of the stair. The plaster falls around it and does not touch it. The gift it lent you serves once; when it is spent, the figure will lend a second, if you ask, at the same price."
+                },
+                {
+                  "when": {
+                    "all": [
+                      {
+                        "phase": "crossing"
+                      },
+                      {
+                        "flag": "gift",
+                        "eq": "wither"
+                      }
+                    ]
+                  },
+                  "text": "The thin figure has come in out of the storm without a sound and kneels at the foot of the stair. The water on the stones runs around it. The gift it lent you serves once; when it is spent, the figure will lend a second, if you ask, at the same price."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": []
+    }
+  ]
+}

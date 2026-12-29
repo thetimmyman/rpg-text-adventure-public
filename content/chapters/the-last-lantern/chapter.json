@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "id": "the-last-lantern",
+  "title": "The Last Lantern",
+  "kind": "authored",
+  "premise": "A {boy} carries the gate lantern home to {his} sister on the last quiet evening in Highcairn. Then a storm that moves against the wind breaks on the fortress, and a gruff veteran has to hold the gate long enough for the people of the lower ward to reach the old bell.",
+  "provenance": {
+    "source": "authored"
+  },
+  "start": {
+    "phase": "among-friends",
+    "locations": {
+      "boy": "courtyard",
+      "veteran": "courtyard"
+    }
+  },
+  "setup": [
+    { "character": { "id": "boy", "status": "present" } },
+    { "character": { "id": "veteran", "status": "present" } },
+    { "character": { "id": "liss", "status": "present", "location": "workshop" } },
+    { "character": { "id": "wren", "status": "present", "location": "courtyard" } },
+    { "character": { "id": "orrin", "status": "present", "location": "courtyard" } },
+    { "character": { "id": "dace", "status": "present", "location": "courtyard" } },
+    { "character": { "id": "lower-ward", "status": "present", "location": "courtyard" } },
+    { "character": { "id": "hobb", "status": "present", "location": "gatehouse" } },
+    { "character": { "id": "watchman", "status": "present", "location": "gatehouse" } },
+    { "character": { "id": "crew", "status": "present", "location": "gatehouse" } },
+    { "character": { "id": "waykeeper", "status": "unknown", "location": "cistern" } },
+    { "character": { "id": "champion", "status": "unknown" } },
+    { "character": { "id": "envoy-host", "status": "unknown" } },
+    { "character": { "id": "envoy-hollow", "status": "unknown" } },
+    { "give": { "who": "boy", "item": "lantern" } },
+    { "give": { "who": "veteran", "item": "sword" } },
+    { "give": { "who": "veteran", "item": "veteran-cloak" } },
+    { "set": "lantern", "value": "damaged" },
+    {
+      "learn": {
+        "who": "boy",
+        "fact": "corvan-cameo",
+        "kind": "witnessed",
+        "summary": "Aren dropped a bent screw by the cistern kerb, and Corvan handed it back without being asked."
+      }
+    },
+    {
+      "learn": {
+        "who": "veteran",
+        "fact": "corvan-cameo",
+        "kind": "witnessed",
+        "summary": "Aren dropped a bent screw by the cistern kerb, and Corvan handed it back without being asked."
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "boy",
+      "name": "Aren",
+      "role": "the protagonist, twelve years old",
+      "description": "A fortress {boy}, quick and stubborn, carrying the gate lantern home to {his} sister.",
+      "aliases": ["aren"],
+      "recurring": true
+    },
+    {
+      "id": "veteran",
+      "name": "Corvan",
+      "role": "a gruff veteran of the fortress",
+      "description": "A weathered mortal in a pine-green cloak, a masterwork greatsword always within reach. A fixture of the cistern kerb, who has watched over Aren and Liss for as long as either can remember. The knuckles of both his hands are split and cracked by the cold, the skin gone white at the edges, and he does not mention it.",
+      "aliases": ["corvan", "veteran", "old man"],
+      "voice": "Few words, all of them load-bearing. Gruff and dry; never wastes a sentence on comfort, and never misses a detail.",
+      "recurring": true
+    },
+    {
+      "id": "liss",
+      "name": "Liss",
+      "role": "Aren's sister, sixteen, a lamp-mender",
+      "description": "Practical and sharp-tongued, oil in the creases of both hands and a rule for every job.",
+      "aliases": ["liss", "sister"],
+      "voice": "Brisk and exact; says things in the order they must be done. Scolds when frightened.",
+      "recurring": true
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "role": "Aren's friend",
+      "description": "Thirteen, grease to the elbows, never without a plan and never walking forwards while explaining it. Wren knows the cistern better than anyone. In the storm Wren holds the lantern for Aren while Aren is out, and stays at Corvan's side through the cistern and the gatehouse.",
+      "aliases": ["wren", "friend"],
+      "voice": "Quick and playful, full of plans; deflects with jokes when frightened; remembers everything.",
+      "recurring": true
+    },
+    {
+      "id": "hobb",
+      "name": "Hobb",
+      "role": "sergeant of the gate-guard",
+      "description": "A square, tired sergeant who has lit the last lamp at the gate every night for twenty years, and who is found under the gatehouse counterweight with a thumb on the chain.",
+      "aliases": ["hobb", "sergeant"]
+    },
+    {
+      "id": "orrin",
+      "name": "Orrin",
+      "role": "a salt-cart driver",
+      "description": "A big, plain mortal, asleep under a hat on the cart bench until something wakes the whole yard. In the storm Orrin is the one who lifts Aren, knocked out cold, and carries Aren with the people of the lower ward.",
+      "aliases": ["orrin", "carter", "driver"]
+    },
+    {
+      "id": "dace",
+      "name": "Dace",
+      "role": "a tinker's daughter",
+      "description": "A plain mortal girl minding the family cart at the edge of the market, with a tinker's quick eyes.",
+      "aliases": ["dace", "tinker"]
+    },
+    {
+      "id": "watchman",
+      "name": "the gate-watchman",
+      "role": "a watchman of the gate-guard",
+      "description": "A watchman who has stood under the gate arch long enough to feel the stone tick when it is near to moving.",
+      "aliases": ["watchman", "gate-watchman", "guard"]
+    },
+    {
+      "id": "waykeeper",
+      "name": "the Brass Waykeeper",
+      "role": "a brass records-keeper of the old fortress",
+      "description": "A jointed brass figure, patient and precise, that carries the Wayroll of Highcairn and wants it delivered to the warden of the gate.",
+      "aliases": ["waykeeper", "brass waykeeper", "keeper", "automaton", "brass figure"],
+      "recurring": true
+    },
+    {
+      "id": "crew",
+      "name": "the gatehouse hands",
+      "role": "seven hands who work the gatehouse",
+      "description": "Seven gatehouse hands who know the counterweight and wait to be told what to do.",
+      "aliases": ["crew", "hands", "gatehouse hands", "gatehouse crew"]
+    },
+    {
+      "id": "lower-ward",
+      "name": "the people of the lower ward",
+      "role": "the townsfolk of the lower ward",
+      "description": "The people of the lower ward: stallholders, carters, children and the old, with the road in their minds and little else.",
+      "aliases": ["lower ward", "people", "townsfolk", "crowd", "survivors"]
+    },
+    {
+      "id": "envoy-host",
+      "name": "the tall still figure",
+      "role": "an otherworldly envoy",
+      "description": "A tall figure in a long silver-grey coat that rain, grit and ash will not touch. It stands perfectly still with its hands folded, courteous and in no hurry, and it looks at mortal trouble the way a clerk looks at a ledger. It is openly not mortal. It arrives without sound and waits to be spoken to, and it is always \"it\".",
+      "aliases": ["tall figure", "still figure", "tall one", "tall still figure"]
+    },
+    {
+      "id": "envoy-hollow",
+      "name": "the kneeling figure",
+      "role": "an otherworldly envoy",
+      "description": "A thin figure that kneels with its head bowed at the dead fire, where the ash will not settle on it. It is patient and plain-spoken, and openly not mortal. It arrives kneeling and waits to be spoken to, and it is always \"it\".",
+      "aliases": ["kneeling figure", "kneeling one"]
+    },
+    {
+      "id": "champion",
+      "name": "the Stormcrowned",
+      "role": "the storm's champion",
+      "description": "An antlered figure in black iron plate that runs with water, a band of stormglass for a crown.",
+      "aliases": ["stormcrowned", "champion", "antlered figure"]
+    }
+  ],
+  "items": [
+    {
+      "id": "lantern",
+      "name": "the gate lantern",
+      "description": "A brass lantern, older than you, its frame bent at the hinge so the little door hangs a finger's width open.",
+      "aliases": ["lantern", "lamp", "gate lantern"]
+    },
+    {
+      "id": "sword",
+      "name": "Corvan's greatsword",
+      "description": "A plain-hilted masterwork greatsword, older than Aren.",
+      "aliases": ["sword", "greatsword", "blade"]
+    },
+    {
+      "id": "brace-kit",
+      "name": "the cart jack and timber",
+      "description": "A cart jack and a length of stout timber: enough to hold a weight up, if there is time to set them.",
+      "aliases": ["jack", "cart jack", "timber", "plank", "beam", "kit", "brace", "bracing"]
+    },
+    {
+      "id": "way-carrier",
+      "name": "the Wayroll carrier",
+      "description": "A sealed brass carrier, the length of a forearm, with the Waykeeper's records inside.",
+      "aliases": ["carrier", "case", "wayroll", "roll", "records"]
+    },
+    {
+      "id": "veteran-cloak",
+      "name": "Corvan's pine-green cloak",
+      "description": "A heavy pine-green cloak, patched and re-patched, that has outlasted most of the fortress.",
+      "aliases": ["cloak", "pine-green cloak", "green cloak"]
+    },
+    {
+      "id": "stormglass-shard",
+      "name": "a shard of stormglass",
+      "description": "A palm-sized shard of dark glass that holds a little weather. It is cold, and it hums faintly when held still.",
+      "aliases": ["shard", "stormglass", "glass"]
+    }
+  ],
+  "locations": [
+    {
+      "id": "courtyard",
+      "name": "The Courtyard",
+      "aliases": ["courtyard", "yard", "square", "market"],
+      "descriptions": [
+        {
+          "text": "Stalls line the yard, their awnings half folded, and two carts of lamp oil wait by the arch for the evening lighting. The workshop's iron-banded door stands on the north side of the yard, and the gate arch opens in the far wall.\n\nOrrin sleeps on the bench of his salt cart with a hat over his eyes. Dace, a tinker's daughter, minds her family's cart at the edge of the market.\n\nCorvan's seat is the cistern kerb, worn smooth by years of it."
+        }
+      ],
+      "exits": [
+        {
+          "to": "workshop",
+          "label": "Go in through the workshop door",
+          "text": "You cross to the workshop's iron-banded door and go in.",
+          "when": { "phase": ["among-friends", "lantern", "storm"] }
+        },
+        {
+          "to": "gatehouse",
+          "label": "Walk through the gate arch into the gatehouse",
+          "text": "You walk in under the gate arch and climb the turning steps to the gatehouse above.",
+          "when": { "phase": ["among-friends", "lantern", "storm", "gate"] },
+          "requires": { "phase": ["among-friends", "lantern", "storm"] },
+          "blocked": "The gatehouse yard-door is barred from inside, and the fallen gate leaf lies across the arch. There is no way through."
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Liss's Workshop",
+      "aliases": ["workshop", "liss's workshop", "shop"],
+      "descriptions": [
+        {
+          "when": {"phase": "lantern"}, "text": "A low room that smells of lamp oil and brass polish, which is the smell of home. The courtyard door is at your back.\n\nLiss, your sister, stands at the bench, oil in the creases of both palms. Tools hang in rows above it.\n\nA rag rug covers the hatch in the floor, the way down to the cistern."
+   },
+   {
+    "text": "A low room that smells of lamp oil and brass polish, which is the smell of home. The courtyard door is at your back.\n\nLiss, your sister, sits at the bench with a file in her hand and oil in the creases of both palms. Tools hang in rows above it.\n\nA rag rug covers the hatch in the floor, the way down to the cistern."
+        }
+      ],
+      "exits": [
+        {
+          "to": "courtyard",
+          "label": "Go back out to the courtyard",
+          "text": "You push out through the workshop door and stand in the courtyard again.",
+          "requires": { "not": { "phase": "lantern" } },
+          "blocked": "Liss's hand finds your sleeve. \"Not yet. The lantern first.\""
+        },
+        {
+          "to": "cistern",
+          "label": "Climb down through the floor hatch to the cistern",
+          "text": "You roll back the rug, lift the hatch and climb down the iron rungs into the cold of the cistern.",
+          "when": { "phase": ["among-friends", "lantern", "storm"] }
+        }
+      ]
+    },
+    {
+      "id": "cistern",
+      "name": "The Cistern",
+      "aliases": ["cistern", "cellar", "vault"],
+      "descriptions": [
+        {
+          "text": "A vaulted cellar under the fortress, the water in it still and black. An iron ladder climbs to the workshop hatch above, and a stone stair rises into the gatehouse."
+        }
+      ],
+      "exits": [
+        {
+          "to": "workshop",
+          "label": "Climb the iron ladder up to the workshop",
+          "text": "You climb the iron ladder rung by rung and push up through the hatch into the workshop.",
+          "when": { "phase": ["among-friends", "lantern", "storm"] }
+        },
+        {
+          "to": "gatehouse",
+          "label": "Climb the stone stair up to the gatehouse",
+          "text": "You climb the stone stair, worn into dips by a century of boots, up into the gatehouse.",
+          "when": { "phase": ["among-friends", "lantern", "storm"] }
+        }
+      ]
+    },
+    {
+      "id": "gatehouse",
+      "name": "The Gatehouse",
+      "aliases": ["gatehouse", "gate house", "gate", "tower"],
+      "descriptions": [
+        {
+          "text": "A stone throat above the gate passage, loud with the counterweight. Chain runs through the floor, a stair drops to the cistern, and the arch opens on the courtyard.\n\nHobb, the gate sergeant, stands under the weight with a thumb on the chain, listening to it. A watchman leans in the arch behind him.\n\nBeside the weight an iron hook stands empty: the gate lantern's place, where the last lamp is hung each night."
+        }
+      ],
+      "exits": [
+        {
+          "to": "courtyard",
+          "label": "Go back out through the gate arch to the courtyard",
+          "text": "You leave the gatehouse by the arch and come down into the courtyard.",
+          "when": { "phase": ["among-friends", "lantern", "storm"] }
+        },
+        {
+          "to": "cistern",
+          "label": "Go down the stone stair to the cistern",
+          "text": "You go down the stone stair, one hand on the cold wall, to the cistern.",
+          "when": { "phase": ["among-friends", "lantern", "storm"] }
+        }
+      ]
+    },
+    {
+      "id": "old-bell",
+      "name": "The Old Bell",
+      "aliases": ["old bell", "bell", "the bell", "crossroads"],
+      "descriptions": [
+        {
+          "text": "The old bell hangs in a stone arch at the crossroads beyond the walls, a slate cap over it green with moss and a rope frayed by thirty years of hands. The road runs on in both directions, and Highcairn is dark behind you."
+        }
+      ],
+      "exits": []
+    }
+  ],
+  "terminals": [
+    {
+      "id": "prologue-complete",
+      "when": { "flag": "prologue-done" },
+      "summary": "The survivors of Highcairn gathered at the old bell, and Aren chose {his} own first step.",
+      "continues": true
+    }
+  ],
+  "exclusive": [["sanctuary", "wither"]],
+  "prebuild": { "phase": "aftermath" }
+}

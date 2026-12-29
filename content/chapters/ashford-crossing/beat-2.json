@@ -1,0 +1,163 @@
+{
+  "phases": [
+    {
+      "id": "guardian-bout",
+      "title": "Measure on the Pier",
+      "control": "boy",
+      "intro": "The Brass Waykeeper raises its lantern-arm in a slow, readable arc—warning before every sweep while the loose pier prop shudders beside its heel.",
+      "objective": [
+        { "text": "Read the Brass Waykeeper's telegraph: anchor the slipping pier prop mid-bout to call a ceasefire, hold steady measure for a non-lethal yield, break guard with a lent gift, or withdraw cleanly." }
+      ],
+      "stagedHints": [
+        { "stage": "observation_cue", "text": "Watch the lantern-arm dip and the shuddering timber prop under the Waykeeper's heel." },
+        { "stage": "relevant_rule", "text": "Every stance has a clear mortal break: bracing the slipping prop protects Tovin and proves the span safe, opening an immediate ceasefire." },
+        { "stage": "explicit_help", "text": "Anchor the slipping pier prop, Hold the Measure for a clean yield, or withdraw safely back to camp." }
+      ]
+    }
+  ],
+  "locationVariants": [
+    {
+      "id": "pier",
+      "descriptions": [
+        {
+          "when": { "phase": "guardian-bout" },
+          "parts": [
+            {
+              "text": "Rain beads on the brass plates of the Brass Waykeeper as it sets its lantern-arm in a wide sweeping arc across the Central Pier. Below its heel, a loose timber prop shudders against the cracked sill."
+            },
+            {
+              "one": [
+                {
+                  "when": { "entityState": { "id": "crossing:weir", "key": "flow", "eq": "diverted" } },
+                  "text": "Because the upstream weir is already diverted into the basin, the stone underfoot stays steady and free of surge."
+                },
+                {
+                  "text": "Unchecked river surge hammers the underside of the pier, sending spray across the stones."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": [
+    {
+      "id": "bout-brace-ceasefire",
+      "verb": "anchor",
+      "target": "slipping pier prop",
+      "npc": "waykeeper",
+      "label": "Anchor the slipping pier prop mid-bout to protect Tovin and call ceasefire",
+      "location": "pier",
+      "when": { "phase": "guardian-bout" },
+      "priority": 95,
+      "effects": [
+        { "entityState": { "id": "crossing:pier", "key": "support", "value": "braced" } },
+        { "worldMark": { "id": "ashford:mortal-brace" } },
+        { "encounter": { "id": "ashford-pier", "outcome": "ceasefire", "resolutionKind": "full", "engaged": false, "manner": ["environmental", "restrained"] } },
+        { "deed": { "kind": "courage", "summary": "Braced the slipping pier prop mid-bout instead of taking an open strike." } },
+        { "relation": { "who": "tovin", "trust": 2, "respect": 2 } },
+        { "relation": { "who": "waykeeper", "respect": 2, "stance": "truce" } },
+        { "advancePeriod": { "steps": 1, "runAutonomy": true } },
+        { "move": "bridgehead" },
+        { "phase": "homecoming" }
+      ],
+      "text": "As the Brass Waykeeper telegraphs its sweeping arc, you duck under the reach—not to strike, but to jam the shuddering prop square beneath the cracked sill and shield Tovin from loose stone. The Waykeeper halts its arm mid-swing, tests the steady masonry, and lowers its lantern in ceasefire."
+    },
+    {
+      "id": "bout-hold-measure-yield",
+      "verb": "defend",
+      "target": "waykeeper",
+      "npc": "waykeeper",
+      "label": "Read the telegraph and hold steady measure for a clean yield",
+      "location": "pier",
+      "when": { "phase": "guardian-bout" },
+      "priority": 88,
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "outcome": "yield", "resolutionKind": "full", "engaged": false, "manner": ["martial", "restrained"] } },
+        { "character": { "id": "waykeeper", "disposition": 1 } },
+        { "relation": { "who": "waykeeper", "respect": 2, "stance": "truce" } },
+        { "advancePeriod": { "steps": 1, "runAutonomy": true } },
+        { "move": "bridgehead" },
+        { "phase": "homecoming" }
+      ],
+      "text": "Watching the lantern-arm dip before the swing, you shift into cover, turn the brass haft aside with steady leverage, and hold your ground without overreaching. The Brass Waykeeper clicks twice and lowers its guard in formal yield."
+    },
+    {
+      "id": "bout-patron-win",
+      "verb": "interrupt",
+      "target": "waykeeper",
+      "npc": "waykeeper",
+      "label": "Break the Waykeeper's locked guard with your lent gift",
+      "location": "pier",
+      "when": {
+        "all": [
+          { "phase": "guardian-bout" },
+          {
+            "any": [
+              { "ability": { "who": "boy", "id": "still-span", "hasUses": true } },
+              { "ability": { "who": "boy", "id": "wither-edge", "hasUses": true } }
+            ]
+          }
+        ]
+      },
+      "priority": 75,
+      "confirm": "Invoking a lent gift directly on the pier will be seen by Tovin and leave visible marks. Invoke it?",
+      "effects": [
+        {
+          "if": { "ability": { "who": "boy", "id": "wither-edge", "hasUses": true } },
+          "then": [
+            { "spendAbility": { "who": "boy", "id": "wither-edge", "amount": 1 } },
+            { "encounter": { "id": "ashford-pier", "outcome": "win", "resolutionKind": "full", "engaged": false, "manner": ["patron_below"], "addDamageFlag": "capstan-corroded" } },
+            { "faction": { "id": "hollow", "standing": 1, "attention": 1 } },
+            { "reputation": { "region": "ashford", "delta": -1, "addTag": "witnessed-rot" } },
+            { "learn": { "who": "tovin", "fact": "saw-pier-rot", "kind": "witnessed", "certainty": "sure", "summary": "Tovin saw Aren corrode the Waykeeper's lock-plate grey." } }
+          ],
+          "else": [
+            { "spendAbility": { "who": "boy", "id": "still-span", "amount": 1 } },
+            { "encounter": { "id": "ashford-pier", "outcome": "win", "resolutionKind": "full", "engaged": false, "manner": ["patron_above"] } },
+            { "faction": { "id": "host", "standing": 1, "attention": 1 } },
+            { "learn": { "who": "tovin", "fact": "saw-pier-stillness", "kind": "witnessed", "certainty": "sure", "summary": "Tovin saw pale stillness freeze the Waykeeper's joints." } }
+          ]
+        },
+        { "advancePeriod": { "steps": 1, "runAutonomy": true } },
+        { "move": "bridgehead" },
+        { "phase": "homecoming" }
+      ],
+      "text": "The borrowed force snaps through the Brass Waykeeper's braced lock-plate, staggering it back a pace along the stones. It does not press a broken guard, stepping aside in tense silence."
+    },
+    {
+      "id": "bout-withdraw-flee",
+      "verb": "withdraw",
+      "target": "bridgehead",
+      "label": "Withdraw cleanly from the pier back to camp",
+      "location": "pier",
+      "when": { "phase": "guardian-bout" },
+      "priority": 60,
+      "once": false,
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "outcome": "flee", "resolutionKind": "retreat", "engaged": false } },
+        { "move": "bridgehead" },
+        { "phase": "crossing" }
+      ],
+      "text": "You step back out of sweep-reach and disengage down the Broken Arch. The Brass Waykeeper holds its post without pursuit, leaving all your work on the crossing intact."
+    },
+    {
+      "id": "bout-overextend-lose",
+      "verb": "attack",
+      "target": "waykeeper",
+      "label": "Rush headlong into the Waykeeper's braced guard",
+      "location": "pier",
+      "when": { "phase": "guardian-bout" },
+      "priority": 15,
+      "suggest": false,
+      "once": false,
+      "effects": [
+        { "encounter": { "id": "ashford-pier", "outcome": "lose", "resolutionKind": "failure", "engaged": false } },
+        { "move": "bridgehead" },
+        { "phase": "crossing" }
+      ],
+      "text": "You rush straight into the flat of the brass lantern-staff and lose your footing on the slick stone. Tovin catches your collar and hauls you back to the bridgehead fire, bruised and winded, while the crossing still waits for a steadier plan."
+    }
+  ]
+}
